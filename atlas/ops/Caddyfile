@@ -1,0 +1,35 @@
+{
+	# Loopback only so the container healthcheck can probe Caddy without touching TLS.
+	admin 127.0.0.1:2019
+}
+
+{$ATLAS_DOMAIN} {
+	log {
+		output stdout
+		format filter {
+			wrap json
+			fields {
+				request>uri regexp [?].* ""
+				request>headers>Cookie delete
+				request>headers>Authorization delete
+				request>headers>Proxy-Authorization delete
+				resp_headers>Set-Cookie delete
+			}
+		}
+	}
+
+	@metrics path /api/v1/metrics /api/v1/metrics/*
+	handle @metrics {
+		respond "Not found" 404
+	}
+
+	handle {
+		request_body {
+			max_size 22MiB
+		}
+		reverse_proxy app:8000 {
+			# Always replace any client-supplied X-Forwarded-For with the direct peer address.
+			header_up X-Forwarded-For {remote_host}
+		}
+	}
+}

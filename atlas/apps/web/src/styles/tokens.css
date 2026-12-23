@@ -1,0 +1,123 @@
+/* Brand tokens and theme definitions for ATLAS */
+
+:root {
+  /* Brand colors */
+  --obsidian: #101820;
+  --cobalt: #2457E6;
+  --cobalt-hover: #1d47c4;
+  --silver: #A7B0BE;
+  --ivory: #F7F8FA;
+
+  /* Spacing scale (0.25rem increments) */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-9: 2.25rem;
+  --space-10: 2.5rem;
+
+  /* Border radius scale */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-full: 9999px;
+
+  /* Font stacks */
+  --font-display: "Space Grotesk Variable", system-ui, -apple-system, sans-serif;
+  --font-body: "Manrope Variable", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", "Courier New", monospace;
+
+  /* Focus ring */
+  --focus-ring: 3px solid var(--focus);
+  --focus-ring-offset: 2px;
+
+  /* Movement: quick to start, soft to stop */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Every tint is mixed from the four brand colours. Status colours are the only others. */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark; /* also colours the browser's own parts: calendar icon, scrollbars, number arrows */
+  --bg-primary: var(--obsidian);
+  --bg-secondary: #161f29;
+  --bg-tertiary: #212c39;
+  --bg-table: transparent;
+  --bg-table-row: #1a2430;
+  --bg-input: #18222d;
+  --text-primary: var(--ivory);
+  --text-secondary: #b4bcc9;
+  --border-color: #2f3b4a;
+  --border-strong: var(--silver);
+  --border-input: #7c8797;
+  --link: #8fadff; /* cobalt is too dark on obsidian */
+  --focus: #8fadff;
+  --ok: #7fd8c8;
+  --warn: #f4c37a;
+  --err: #ffb0ac;
+  --bg-ok: #12332f;
+  --bg-warn: #38290f;
+  --bg-err: #40191d;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-primary: var(--ivory);
+  --bg-secondary: #eef0f4;
+  --bg-tertiary: #e4e8ee;
+  --bg-table: transparent;
+  --bg-table-row: #eef1f8;
+  --bg-input: #ffffff;
+  --text-primary: var(--obsidian);
+  --text-secondary: #4a5563; /* silver on ivory is only 2.1:1; this is 7:1 */
+  --border-color: #d3d9e1;
+  --border-strong: var(--obsidian);
+  --border-input: #6b7686;
+  --link: var(--cobalt);
+  --focus: var(--cobalt);
+  --ok: #0b5f58;
+  --warn: #8a3f06;
+  --err: #991b1b;
+  --bg-ok: #d9efec;
+  --bg-warn: #fbeecb;
+  --bg-err: #fbe3e2;
+}
+
+/* The person asked the system for more contrast */
+@media (prefers-contrast: more) {
+  :root,
+  [data-theme] {
+    --text-secondary: var(--text-primary);
+    --border-color: var(--border-input);
+    --border-input: var(--text-primary);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* Visible focus ring */
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Remove default focus outline for non-focus-visible states */
+:focus:not(:focus-visible) {
+  outline: none;
+}

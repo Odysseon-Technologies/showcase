@@ -1,0 +1,64 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: atlas-db
+    environment:
+      POSTGRES_USER: atlas
+      POSTGRES_PASSWORD: ${ATLAS_DB_PASSWORD:-atlas}  # read only when the volume is first created
+      POSTGRES_DB: atlas
+    ports:
+      - "127.0.0.1:5433:5432"  # this computer only
+    volumes:
+      - atlas-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atlas -d atlas"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # The whole product, for a demo or a small server: docker compose --profile app up -d --build --wait
+  # The defaults suit this computer only. Outside dev and test the API refuses to start with any of them.
+  migrate:
+    profiles: ["app"]
+    build: .
+    environment:
+      ATLAS_ENV: ${ATLAS_ENV:-dev}
+      ATLAS_SESSION_SECRET: ${ATLAS_SESSION_SECRET:-dev-secret-do-not-use-in-production}
+      ATLAS_DATA_KEY: ${ATLAS_DATA_KEY:-dev-secret-do-not-use-in-production}
+      ATLAS_DATABASE_URL: postgresql+psycopg://atlas_app:${ATLAS_APP_DB_PASSWORD:-atlas-app-dev}@db:5432/atlas
+      ATLAS_OWNER_DATABASE_URL: postgresql+psycopg://atlas:${ATLAS_DB_PASSWORD:-atlas}@db:5432/atlas
+      ATLAS_APP_DB_PASSWORD: ${ATLAS_APP_DB_PASSWORD:-atlas-app-dev}
+    command: sh -c "alembic upgrade head && python scripts/db_role.py"
+    healthcheck:
+      disable: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    profiles: ["app"]
+    build: .
+    environment:  # no owner password here: a break-in through the API must not reach past the restricted role
+      ATLAS_ENV: ${ATLAS_ENV:-dev}
+      ATLAS_SESSION_SECRET: ${ATLAS_SESSION_SECRET:-dev-secret-do-not-use-in-production}
+      ATLAS_DATA_KEY: ${ATLAS_DATA_KEY:-dev-secret-do-not-use-in-production}
+      ATLAS_DATABASE_URL: postgresql+psycopg://atlas_app:${ATLAS_APP_DB_PASSWORD:-atlas-app-dev}@db:5432/atlas
+      ATLAS_METRICS_TOKEN: ${ATLAS_METRICS_TOKEN:-}
+      FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-127.0.0.1}  # the address of your HTTPS proxy, as this container sees it
+    ports:
+      - "127.0.0.1:8000:8000"
+    read_only: true
+    tmpfs: ["/tmp:size=256m,noexec,nosuid"]  # uploads pass through here
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    pids_limit: 200
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  atlas-pg:

@@ -1,0 +1,12 @@
+*
+!apps/api/app
+!apps/api/migrations
+!apps/api/scripts
+!apps/api/alembic.ini
+!apps/api/pyproject.toml
+!apps/api/uv.lock
+!apps/web
+apps/web/node_modules
+apps/web/dist
+**/__pycache__
+**/.env*
