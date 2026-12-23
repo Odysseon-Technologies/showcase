@@ -1,0 +1,12 @@
+target
+/tags
+
+.classpath
+.project
+.settings
+
+/.idea
+/.idea_modules
+*.iml
+*.ipr
+*.iws

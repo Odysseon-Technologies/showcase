@@ -1,0 +1,119 @@
+.workflow { container: appointment-workflow / inline-size; }
+.workflow-heading { position: relative; min-height: 6.15rem; padding: .6rem 0 1.6rem; overflow: hidden; }
+.workflow-heading > div { position: relative; z-index: 1; }
+.workflow-heading h1 { font-size: clamp(1.85rem, 4vw, 2.7rem); }
+.workflow-heading p { margin-top: .5rem; color: var(--muted); font-size: .92rem; }
+.workflow-linework { position: absolute; inset: 0 0 auto auto; width: min(33%, 17.5rem); height: auto; }
+.workflow-linework path { fill: none; stroke: var(--blue); stroke-width: .9; opacity: .78; }
+
+.workflow-figure { margin: 0; background: var(--paper); border: 1px solid var(--line); border-top-color: var(--silver); }
+.workflow-route-map { position: relative; height: 6.4rem; }
+.workflow-route-map svg { width: 100%; height: 100%; display: block; color: var(--blue); overflow: visible; }
+.workflow-route-map path { stroke: currentColor; fill: none; stroke-width: 1.4; }
+.workflow-route-map path.workflow-bypass { stroke-dasharray: 4 4; }
+.workflow-route-map circle { stroke: currentColor; fill: var(--paper); stroke-width: 1.5; }
+.workflow-route-label, .workflow-bypass-label {
+  position: absolute; transform: translateX(-50%); text-align: center; color: var(--blue-deep);
+  font: .68rem/1.3 var(--mono); white-space: nowrap; background: var(--paper); padding-inline: .28rem;
+}
+.workflow-route-label { bottom: 1.12rem; }
+.workflow-bypass-label { top: .65rem; }
+.workflow-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0; margin: 0; list-style: none; }
+.workflow-stages li { padding: .48rem clamp(.75rem, 2vw, 1.25rem) 1.25rem; text-align: center; }
+.workflow-stages p { color: var(--muted); font-size: .84rem; margin-top: .38rem; }
+.workflow-mobile-route { display: none; }
+
+.workflow-today {
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.35fr); gap: 1.35rem 2rem;
+  padding: clamp(1.1rem, 3vw, 1.8rem); margin-top: .9rem; background: var(--ink); color: var(--paper);
+}
+.workflow-today-heading h2 { font-size: 1.45rem; }
+.workflow-today-heading p { margin-top: .35rem; max-width: 19rem; color: var(--silver); font-size: .88rem; }
+.workflow-today-link {
+  margin-top: .55rem; padding-inline: 0; color: var(--paper); background: transparent; border: 0;
+}
+.workflow-today-link:hover:not(:disabled) { background: transparent; text-decoration: underline; }
+.workflow-today-link:focus-visible { outline-color: var(--paper); }
+.workflow-today ul {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1.15rem;
+  padding: 0; margin: 0; list-style: none;
+}
+.workflow-today li { border-top: 1px solid #526173; padding-top: .4rem; }
+.workflow-today li span { display: block; margin-bottom: .22rem; color: var(--silver); font-size: .75rem; }
+.workflow-today li strong { display: block; font-size: .84rem; line-height: 1.45; }
+
+@container appointment-workflow (max-width: 43rem) {
+  .workflow-route-map { display: none; }
+  .workflow-heading { padding-bottom: 1.15rem; min-height: auto; }
+  .workflow-heading > div { max-width: 85%; }
+  .workflow-linework { opacity: .38; width: 30%; }
+  .workflow-stages { grid-template-columns: minmax(0, 1fr); padding: 1rem 1rem 1.15rem 2rem; }
+  .workflow-stages li { position: relative; padding: 0 0 1rem .95rem; text-align: left; border-inline-start: 1px solid var(--blue); }
+  .workflow-stages li:last-child { padding-bottom: 0; border-image: linear-gradient(var(--blue) 52%, transparent 52%) 1; }
+  .workflow-stages li::before {
+    content: ""; position: absolute; inset-inline-start: -.28rem; top: .2rem;
+    width: .5rem; height: .5rem; border: 1px solid var(--blue); background: var(--paper); border-radius: 50%;
+  }
+  .workflow-stages .workflow-mobile-route { display: block; color: var(--blue-deep); font: .68rem/1.5 var(--mono); }
+  .workflow-stages .workflow-mobile-route:first-child { margin: 0 0 .22rem; }
+  .workflow-today { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+}
+
+
+.workflow-linework { height: 7rem; object-fit: cover; }
+.workflow-route-map svg > path[data-linked="false"] { opacity: .42; }
+.workflow-route-map circle[data-selected="true"] { fill: var(--blue); }
+.workflow-stage-button {
+  width: 100%;
+  justify-content: center;
+  border-color: transparent;
+  background: transparent;
+  white-space: normal;
+  min-height: 2.5rem;
+  padding: .42rem .38rem;
+}
+.workflow-stage-button strong { font: 600 clamp(1.02rem, 2vw, 1.2rem)/1.2 var(--heading); }
+.workflow-stage-button .icon { color: var(--blue-deep); width: .88rem; height: .88rem; }
+.workflow-stage-button[aria-pressed="true"] { border-color: var(--blue); }
+.workflow-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr);
+  gap: 1rem 1.8rem;
+  padding: 1.15rem clamp(.95rem, 3vw, 1.6rem);
+  margin-top: .9rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-inline-start: 2px solid var(--blue);
+  text-align: left;
+}
+.workflow-details-inline { display: none; }
+.workflow-detail-copy h2 { font-size: 1.28rem; }
+.workflow-detail-copy > p { margin-top: .4rem; font-size: .9rem; color: var(--muted); }
+.workflow-destination { margin-top: .8rem; }
+.workflow-detail-links { list-style: none; margin: 0; padding: 0; }
+.workflow-detail-links > li, .workflow-stages .workflow-detail-links > li {
+  padding: 0;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.workflow-detail-links button {
+  display: flex; width: 100%; gap: .6rem; justify-content: space-between; white-space: normal; text-align: left;
+  border: 0; border-radius: 0; padding: .52rem .15rem; background: transparent;
+}
+.workflow-detail-links button strong, .workflow-detail-links button small { display: block; }
+.workflow-detail-links button small { margin-top: .16rem; font-size: .75rem; font-weight: 400; }
+.workflow-detail-links button .icon { color: var(--blue-deep); }
+
+.workflow-today-link { margin-top: 0; }
+.workflow-today-link strong { font: 600 1.45rem/1.2 var(--heading); }
+.workflow-today-link[aria-pressed="true"] { color: var(--paper); background: transparent; text-decoration: underline; }
+
+@container appointment-workflow (max-width: 43rem) {
+  .workflow-stage-button { width: auto; justify-content: flex-start; text-align: left; padding-inline: .55rem; }
+  .workflow-stages .workflow-stage-button + p { margin-inline-start: .55rem; }
+  .workflow-details { grid-template-columns: minmax(0, 1fr); }
+  .workflow-details-wide { display: none; }
+  .workflow-details-inline { display: grid; padding: .8rem; }
+  .workflow-stages .workflow-detail-links > li { border-inline-start: 0; border-image: none; }
+  .workflow-stages .workflow-detail-links > li::before { content: none; }
+}

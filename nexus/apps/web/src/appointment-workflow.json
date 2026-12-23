@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {"id": "booking", "label": "Booking confirmed", "description": "The appointment is reserved and added to the schedule.", "detail": "The booking enters Schedule after the customer confirms the held time. If they reschedule, the same booking keeps its reference.", "screen": "schedule"},
+    {"id": "reminders", "label": "Reminder", "description": "The customer can confirm attendance, change the time or cancel.", "detail": "NEXUS queues a reminder in the 24 hours before the visit. Staff can check attendance responses in Today. A confirmed cancellation can release the time to the waitlist.", "screen": "today"},
+    {"id": "waitlist", "label": "Waitlist", "description": "The next matching customer has up to 10 minutes to claim the slot.", "detail": "A cancellation checks for a matching verified request. If a customer passes or the hold expires, the next eligible customer can receive an offer.", "screen": "waitlist"},
+    {"id": "replacement", "label": "Slot rebooked", "description": "The customer accepts the offer and receives a new booking reference.", "detail": "When the customer confirms the offer, Schedule shows a new appointment at the released time. The original booking stays cancelled.", "screen": "schedule"},
+    {"id": "today", "label": "Staff Today", "description": "The team sees the current schedule and what changed.", "detail": "Today brings together upcoming appointments, open time, cancellations, attendance responses and customer messages that need a reply.", "screen": "today"}
+  ],
+  "links": [
+    {"from": "booking", "to": "reminders", "type": "step", "label": "Up to 24h before"},
+    {"from": "booking", "to": "waitlist", "type": "direct", "label": "Direct cancellation"},
+    {"from": "booking", "to": "today", "type": "staff", "label": "Appointments, cancellations and gaps"},
+    {"from": "reminders", "to": "waitlist", "type": "step", "label": "If cancelled"},
+    {"from": "reminders", "to": "today", "type": "staff", "label": "Attendance and time changes"},
+    {"from": "waitlist", "to": "replacement", "type": "step", "label": "Offer accepted"},
+    {"from": "waitlist", "to": "today", "type": "staff", "label": "Offer or claim status"},
+    {"from": "replacement", "to": "today", "type": "staff", "label": "Replacement appointment"}
+  ]
+}

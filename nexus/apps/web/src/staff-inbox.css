@@ -1,0 +1,38 @@
+.staff-inbox { min-width: 0; }
+.staff-inbox-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 11.5rem; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: clamp(1.25rem, 3vw, 2rem); background: var(--ink); color: var(--paper); }
+.staff-inbox-hero > div:first-of-type, .staff-inbox-hero button { position: relative; z-index: 1; }
+.staff-inbox-hero h1 { font-size: clamp(2.1rem, 4vw, 3.5rem); }
+.staff-inbox-hero p { margin-top: .45rem; color: var(--silver); }
+.staff-inbox-hero button { flex: 0 0 auto; border: 1px solid #6b7c91; background: var(--ink); color: var(--paper); }
+.staff-inbox-hero button:hover:not(:disabled) { background: #213045; color: var(--paper); }
+.staff-inbox-hero button:focus-visible { outline-color: var(--paper); }
+.staff-inbox-linework { position: absolute; right: -2%; top: -5%; height: 120%; width: min(50%, 34rem); opacity: .7; }
+.staff-inbox-linework path { fill: none; stroke: var(--blue); stroke-width: 1.15; }
+.staff-inbox .staff-inbox-filter { margin: 0 0 1rem; border-top: 0; border-radius: 0; }
+.staff-inbox .staff-inbox-filter label { width: min(18rem, 100%); }
+.staff-inbox-layout { grid-template-columns: minmax(0, .78fr) minmax(0, 1.12fr); gap: 1.15rem; }
+.staff-inbox .inbox-list { gap: 0; max-height: 44rem; overflow: auto; border-top: 1px solid var(--ink); }
+.staff-inbox .inbox-list li { border-bottom: 1px solid var(--line); }
+.staff-inbox .inbox-list button { border: 0; border-radius: 0; padding: .85rem .7rem; }
+.staff-inbox .inbox-list button:hover:not(:disabled) { background: var(--blue-wash); border-color: transparent; }
+.staff-inbox .inbox-list button[aria-pressed="true"] { box-shadow: inset 3px 0 var(--blue); color: var(--ink); background: var(--blue-wash); }
+.staff-inbox .inbox-list strong { font: 600 .96rem/1.3 var(--heading); }
+.staff-inbox .inbox-list span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .82rem; }
+.staff-inbox .inbox-list em { color: var(--blue-deep); font-size: .7rem; font-style: normal; }
+.staff-inbox .inbox-list small { color: var(--muted); }
+.staff-inbox .thread { border: 0; border-top: 2px solid var(--blue); border-radius: 0; padding: 1rem; background: var(--paper); }
+.staff-inbox .thread-placeholder { border-top-color: var(--ink); padding: 0; background: transparent; }
+.staff-inbox .thread > .section-head { align-items: flex-start; }
+.staff-inbox .thread h4 { font-size: 1.35rem; }
+.staff-inbox .messages { max-height: 36rem; overflow: auto; padding-right: .25rem; }
+.staff-inbox .message { border-radius: .2rem; background: var(--white); }
+.staff-inbox .message.customer { background: var(--blue-wash); }
+@media (max-width: 56rem) {
+  .staff-inbox-layout { grid-template-columns: minmax(0, 1fr); }
+  .staff-inbox .inbox-list { max-height: 19rem; }
+}
+@media (max-width: 40rem) {
+  .staff-inbox-hero { display: block; }
+  .staff-inbox-hero button { margin-top: 1rem; }
+  .staff-inbox-linework { width: 72%; right: -20%; opacity: .2; }
+}

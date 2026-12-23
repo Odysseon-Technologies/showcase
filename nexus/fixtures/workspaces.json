@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "auto", "name": "Cobalt Bay Motor Works", "industry": "auto_service", "timezone": "Asia/Kolkata",
+    "days": [0, 1, 2, 3, 4, 5], "opens": "09:00", "closes": "17:00", "resource": "Service Bay A",
+    "escalation_topics": ["warranty", "safety", "unavailable service"],
+    "services": [
+      {"slug": "oil-service", "name": "Oil and filter service", "duration_minutes": 60},
+      {"slug": "inspection", "name": "Routine inspection", "duration_minutes": 30}
+    ]
+  },
+  {
+    "slug": "hospitality", "name": "Ivory Quay Guesthouse", "industry": "hospitality", "timezone": "Europe/London",
+    "days": [0, 1, 2, 3, 4, 5, 6], "opens": "10:00", "closes": "16:00", "resource": "Guest Services Desk",
+    "escalation_topics": ["rate dispute", "refund request", "payment request"],
+    "services": [
+      {"slug": "property-tour", "name": "Guesthouse tour", "duration_minutes": 45},
+      {"slug": "dining-enquiry", "name": "Dining planning appointment", "duration_minutes": 30}
+    ]
+  }
+]

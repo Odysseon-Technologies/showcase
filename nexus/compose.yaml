@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:18.7
+    environment:
+      POSTGRES_USER: nexus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nexus_local}
+      POSTGRES_DB: nexus_demo
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - nexus-postgres:/var/lib/postgresql
+      - ./scripts/compose-init.sql:/docker-entrypoint-initdb.d/01-nexus.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "nexus", "-d", "nexus_demo"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  nexus-postgres:

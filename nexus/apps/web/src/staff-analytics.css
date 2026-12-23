@@ -1,0 +1,27 @@
+.staff-analytics { min-width: 0; }
+.staff-analytics-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 12rem; padding: clamp(1.25rem, 3vw, 2rem); background: var(--ink); color: var(--paper); }
+.staff-analytics-hero > div { position: relative; z-index: 1; }
+.staff-analytics-hero h1 { max-width: 15ch; font-size: clamp(2rem, 3.5vw, 3.3rem); }
+.staff-analytics-hero p { margin-top: .45rem; color: var(--silver); }
+.staff-analytics-linework { position: absolute; right: -2%; top: -5%; height: 120%; width: min(50%, 34rem); opacity: .7; }
+.staff-analytics-linework path { fill: none; stroke: var(--blue); stroke-width: 1.15; }
+.staff-analytics > .filters { margin-top: 0; border-top: 0; border-radius: 0; }
+.staff-analytics .activity-summary { border: 0; border-top: 1px solid var(--ink); border-radius: 0; padding: .8rem 0; }
+.staff-analytics .activity-summary figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
+.staff-analytics .activity-summary figcaption span { display: inline; }
+.staff-analytics .activity-row { padding: .65rem 0; border-bottom: 1px solid var(--line); }
+.staff-analytics .activity-row strong { font: 600 1.08rem/1 var(--heading); }
+.staff-analytics .staff-analytics-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.25rem; }
+.staff-analytics .staff-analytics-metrics > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .7rem; padding: .7rem .1rem; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; }
+.staff-analytics .staff-analytics-metrics dt { align-self: center; }
+.staff-analytics .staff-analytics-metrics dd { margin: 0; text-align: right; font-size: 1.25rem; }
+.staff-analytics .staff-analytics-metrics small { grid-column: 1 / -1; }
+.staff-analytics .staff-analytics-evaluation { border: 0; border-top: 1px solid var(--ink); border-radius: 0; padding: 1rem 0 0; background: transparent; }
+.staff-analytics .staff-analytics-evaluation > h4 { font-size: 1.2rem; }
+@media (max-width: 48rem) { .staff-analytics .staff-analytics-metrics { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 40rem) {
+  .staff-analytics-linework { width: 72%; right: -20%; opacity: .2; }
+  .staff-analytics .activity-summary figcaption { display: block; }
+  .staff-analytics .activity-summary figcaption span { display: block; }
+  .staff-analytics .activity-row { grid-template-columns: minmax(0, 1fr) minmax(4rem, .8fr) auto; }
+}

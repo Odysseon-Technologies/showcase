@@ -1,0 +1,49 @@
+{
+  "auto": [
+    [
+      "Shuttle and parking",
+      "shuttle",
+      "parking"
+    ],
+    [
+      "Service visit",
+      "arrive",
+      "check in",
+      "check-in",
+      "arrival"
+    ],
+    [
+      "Routine inspection",
+      "inspection",
+      "tyres",
+      "fluid levels",
+      "repair work"
+    ]
+  ],
+  "hospitality": [
+    [
+      "Amenities",
+      "wi-fi",
+      "wifi",
+      "wi fi",
+      "wireless",
+      "breakfast"
+    ],
+    [
+      "Dining",
+      "dining",
+      "dietary"
+    ],
+    [
+      "Guesthouse tours",
+      "guesthouse tour",
+      "property tour",
+      "tour meeting",
+      "tour arrive",
+      "before my tour",
+      "before your tour",
+      "courtyard",
+      "lounge"
+    ]
+  ]
+}

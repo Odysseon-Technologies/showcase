@@ -1,0 +1,117 @@
+.customer-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  min-height: clamp(18rem, 30vw, 24rem);
+  padding: clamp(1.7rem, 6vw, 5rem);
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom: 2px solid var(--blue);
+}
+
+.customer-hero .hero-copy { position: relative; z-index: 1; max-width: 37rem; }
+.customer-hero h1 { max-width: 13ch; font-size: clamp(2.4rem, 6vw, 5.5rem); text-wrap: balance; }
+.customer-hero .hero-copy > p:not(.error):not(.progress) {
+  color: var(--silver);
+  max-width: 23rem;
+  margin-top: 1rem;
+  font-size: clamp(.94rem, 1.4vw, 1.1rem);
+}
+.customer-hero .customer-book { margin-top: 1.45rem; padding: .7rem 1rem; min-height: 2.85rem; }
+.customer-hero .customer-book:focus-visible { outline-color: var(--paper); }
+.customer-hero .progress { color: var(--paper); }
+.customer-linework {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 55%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+.customer-linework path { stroke: var(--blue); stroke-width: 1.28; fill: none; }
+
+.customer-current-booking {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1rem;
+  padding: .75rem clamp(.9rem, 2.4vw, 1.6rem); background: var(--white);
+  border: 1px solid var(--line); border-top: 0; border-left: 3px solid var(--blue);
+  font-size: .82rem;
+}
+.customer-current-label { color: var(--muted); font: .65rem/1.4 var(--mono); letter-spacing: .05em; }
+.customer-current-booking strong { font-family: var(--heading); }
+.customer-current-booking > span:nth-of-type(2) { flex: 1 1 13rem; }
+.customer-current-booking button { border: 0; background: transparent; color: var(--blue-deep); min-height: 2rem; padding: .25rem; }
+.customer-current-booking button:hover:not(:disabled) { border: 0; }
+
+.customer-task-rail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 0;
+}
+.customer-task-rail button {
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  display: flex;
+  justify-content: space-between;
+  gap: .7rem;
+  padding: 1rem clamp(.9rem, 2.4vw, 1.6rem);
+  text-align: left;
+  white-space: normal;
+}
+.customer-task-rail button + button { border-inline-start: 1px solid var(--line); }
+.customer-task-rail button:focus-visible { z-index: 1; outline-offset: -3px; }
+.customer-task-rail button[aria-expanded="true"], .customer-task-rail button:hover:not(:disabled) { background: var(--blue-wash); }
+.customer-task-rail strong { display: block; font: 600 1.04rem/1.25 var(--heading); }
+.customer-task-rail small { display: block; margin-top: .25rem; font-size: .78rem; font-weight: 400; line-height: 1.4; }
+.customer-task-rail .icon, .customer-next-link .icon { color: var(--blue-deep); }
+
+.customer-workspace .booking-panel, .customer-workspace .chat-panel, .customer-view > .recovery-panel {
+  border-radius: .25rem;
+  box-shadow: none;
+}
+.customer-workspace .booking-panel { border-top: 2px solid var(--blue); }
+.customer-workspace .chat-panel { border-top: 2px solid var(--ink); }
+
+.booking-progress {
+  list-style: none;
+  margin: 0 0 1.15rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .4rem;
+}
+.booking-progress li {
+  padding: .43rem .45rem;
+  border-top: 2px solid var(--line);
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.booking-progress li[aria-current="step"] {
+  border-color: var(--blue);
+  background: var(--blue-wash);
+  color: var(--blue-deep);
+}
+.customer-review { border-inline-start: 2px solid var(--blue); }
+.customer-next-link { margin-top: .6rem; text-align: left; white-space: normal; }
+
+@media (max-width: 56rem) {
+  .customer-hero { min-height: 17rem; }
+  .customer-linework { width: 58%; opacity: .75; }
+}
+@media (max-width: 49rem) {
+  .customer-task-rail { grid-template-columns: minmax(0, 1fr); }
+  .customer-task-rail button + button { border-inline-start: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 39rem) {
+  .customer-hero { min-height: 15rem; }
+  .customer-hero .hero-copy { max-width: min(100%, 21rem); }
+  .customer-linework { width: 58%; opacity: .38; }
+}

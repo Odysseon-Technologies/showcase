@@ -1,0 +1,53 @@
+.staff-schedule { min-width: 0; }
+.staff-schedule-hero { position: relative; isolation: isolate; overflow: hidden; min-height: 11.5rem; padding: clamp(1.25rem, 3vw, 2rem); background: var(--ink); color: var(--paper); }
+.staff-schedule-hero > div { position: relative; z-index: 1; }
+.staff-schedule-hero h2 { font-size: clamp(2.1rem, 4vw, 3.5rem); }
+.staff-schedule-hero p { margin-top: .45rem; color: var(--silver); }
+.staff-schedule-linework { position: absolute; right: -2%; top: -5%; height: 120%; width: min(52%, 36rem); opacity: .7; }
+.staff-schedule-linework path { fill: none; stroke: var(--blue); stroke-width: 1.15; }
+.staff-schedule-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-top: 0; background: var(--paper); }
+.staff-schedule-facts > div { min-width: 0; padding: .75rem 1rem; }
+.staff-schedule-facts > div + div { border-left: 1px solid var(--line); }
+.staff-schedule-facts span, .staff-schedule-facts strong { display: block; }
+.staff-schedule-facts span { color: var(--muted); font-size: .75rem; }
+.staff-schedule-facts strong { margin-top: .2rem; font: 600 1rem/1.35 var(--heading); overflow-wrap: anywhere; }
+.staff-schedule-availability { margin-top: 1.5rem; border-top: 1px solid var(--ink); padding-top: .75rem; }
+.staff-schedule-availability > h3 { margin-bottom: .7rem; }
+.staff-schedule .filters { border-radius: 0; background: var(--paper); }
+.staff-schedule .bookings-head { border-top: 1px solid var(--ink); padding-top: .75rem; }
+.staff-schedule .booking-controls { margin-bottom: .8rem; }
+.staff-schedule .booking-controls label { min-width: min(14rem, 100%); }
+.staff-schedule .table-scroll { border-radius: 0; border-left: 0; border-right: 0; }
+.staff-schedule table { font-size: .81rem; }
+.staff-schedule th { background: transparent; color: var(--muted); border-bottom: 1px solid var(--ink); }
+.staff-schedule td { padding-block: .78rem; }
+.staff-schedule tbody tr[data-selected="true"] { background: var(--blue-wash); }
+.staff-schedule td .actions { gap: .25rem; }
+.staff-schedule td .actions button { min-height: 2.2rem; border-color: transparent; background: transparent; color: var(--blue-deep); }
+.staff-schedule td .actions button[aria-pressed="true"] { background: var(--blue-wash); border-color: var(--blue); }
+.staff-schedule td .actions button.danger { color: #9b2e39; }
+.staff-schedule > .detail { border-radius: 0; border-left: 3px solid var(--blue); }
+.staff-schedule-more { display: none; margin-top: .7rem; }
+@media (max-width: 40rem) {
+  .staff-schedule-linework { width: 72%; right: -20%; opacity: .2; }
+  .staff-schedule-facts > div { padding: .65rem .45rem; }
+  .staff-schedule-facts span { font-size: .67rem; }
+  .staff-schedule-facts strong { font-size: .82rem; }
+  .staff-schedule .table-scroll { overflow: visible; }
+  .staff-schedule table, .staff-schedule tbody { display: block; width: 100%; min-width: 0; }
+  .staff-schedule thead { display: none; }
+  .staff-schedule tbody tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem .35rem;
+    padding: .75rem .35rem; border-bottom: 1px solid var(--line);
+  }
+  .staff-schedule tbody td { display: block; border: 0; min-width: 0; padding: .1rem 0; }
+  .staff-schedule tbody td:nth-child(1) { grid-column: 1; grid-row: 1; font-size: .9rem; }
+  .staff-schedule tbody td:nth-child(2) { grid-column: 1; grid-row: 3; color: var(--muted); font-weight: 400; font-size: .74rem; }
+  .staff-schedule tbody td:nth-child(3) { grid-column: 1; grid-row: 2; color: var(--muted); font-size: .74rem; }
+  .staff-schedule tbody td:nth-child(4) { grid-column: 2; grid-row: 1; }
+  .staff-schedule tbody td:nth-child(5) { grid-column: 2; grid-row: 2 / 4; align-self: center; }
+  .staff-schedule td .actions { display: grid; justify-items: end; }
+  .staff-schedule td .actions button { min-height: 1.8rem; padding: .2rem .35rem; }
+  .staff-schedule[data-show-all="false"] tbody tr:nth-child(n + 11) { display: none; }
+  .staff-schedule-more { display: inline-flex; }
+}
