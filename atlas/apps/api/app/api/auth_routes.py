@@ -117,6 +117,8 @@ def _locked(db: Session, user_id: int) -> User:
 def _use_code(user: User, code: str) -> bool:
     """True for a current code or an unused recovery code, which is then used up. The caller holds the lock on the user."""
     code = code.strip()
+    if (digits := code.replace(" ", "")).isdigit():  # many apps show the code as 123 456
+        code = digits
     if len(code) == 6:
         if not user.second_factor_secret:
             return False

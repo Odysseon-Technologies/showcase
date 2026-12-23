@@ -6,6 +6,7 @@ import math
 from datetime import date, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from itertools import accumulate
+from threading import BoundedSemaphore
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -25,6 +26,7 @@ from app.services.planning_service import Policies, preferred_suppliers
 router = APIRouter(prefix="/api/v1/simulations", tags=["simulations"])
 
 MIN_HISTORY = 56
+_slots = BoundedSemaphore(4)  # each replay tests every model, which takes a processor for a moment
 
 
 class SimulationIn(BaseModel):
@@ -118,8 +120,13 @@ def simulate(body: SimulationIn, principal: Principal = Depends(get_principal), 
     review, _ = Policies(db, tenant).get(sku.id, location.id)
     lead = item.lead_time_days + body.supplier_delay_days
     protection = lead + review
-    model = select_model(series, 14).chosen
-    forecast = CANDIDATES[model](series, body.holdout_days + protection)
+    if not _slots.acquire(blocking=False):
+        raise HTTPException(503, "Other replays are still running. Try again in a few seconds.", headers={"Retry-After": "5"})
+    try:
+        model = select_model(series, 14).chosen
+        forecast = CANDIDATES[model](series, body.holdout_days + protection)
+    finally:
+        _slots.release()
     if forecast.status != "ok":
         raise HTTPException(422, forecast.reason or "There is not enough history to forecast")
 

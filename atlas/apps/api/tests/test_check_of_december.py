@@ -114,6 +114,7 @@ def test_the_trend_model_follows_half_of_a_slope():
 def test_the_trend_model_needs_enough_days_and_weekdays():
     assert weekday_trend(_series(lambda i: 5, days=13), 7).status == "insufficient_history"
     assert weekday_trend(_series(lambda i: 0 if i % 7 == 0 else 5), 7).status == "insufficient_history"
+    assert weekday_trend(_series(lambda i: (i % 28 == 0) if i % 7 == 0 else 50), 7).status == "insufficient_history"  # one sale in four Mondays
     assert weekday_trend(_series(lambda i: 5 if i % 5 < 2 else None), 7).status == "insufficient_history"
 
 

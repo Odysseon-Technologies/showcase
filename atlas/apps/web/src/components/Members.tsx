@@ -55,11 +55,11 @@ function AdminMembers({
   useSignal(people?.filter((member) => member.second_factor).length, people?.length, "people use two-step sign-in");
   const action = useAction();
   const [shownLink, setShownLink] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [copyLabel, setCopyLabel] = useState("Copy");
   const [confirm, setConfirm] = useState<{ kind: "reset" | "off"; member: Member } | null>(null);
 
   function showLink(linkPath: string) {
-    setCopied(false);
+    setCopyLabel("Copy");
     setShownLink(window.location.origin + linkPath);
   }
 
@@ -123,9 +123,9 @@ function AdminMembers({
   async function copyLink(url: string) {
     try {
       await navigator.clipboard.writeText(url);
-      setCopied(true);
+      setCopyLabel("Copied");
     } catch {
-      setCopied(false);
+      setCopyLabel("Not copied: select the text");
     }
   }
 
@@ -251,7 +251,7 @@ function AdminMembers({
             </p>
             <div className="toolbar">
               <Button variant="secondary" onClick={() => void copyLink(shownLink)}>
-                {copied ? "Copied" : "Copy"}
+                {copyLabel}
               </Button>
             </div>
           </div>

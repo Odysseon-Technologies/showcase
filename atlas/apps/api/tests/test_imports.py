@@ -153,7 +153,7 @@ def test_bad_date_and_future_sales_date():
     report = validate_csv("sales", csv_bad, KNOWN_SKUS, KNOWN_LOCATIONS, TODAY)
     assert report.rows_total == 1
     assert report.rows_valid == 0
-    assert any(err.code == "invalid_date" for err in report.errors)
+    assert any(err.code == "ambiguous_date" for err in report.errors)
 
     # Future sales date (after today)
     future = TODAY + timedelta(days=10)

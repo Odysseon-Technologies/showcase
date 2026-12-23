@@ -44,7 +44,7 @@ A pack sets units, days between orders, safety stock and the default horizon. Tw
 - Unmet demand counts as lost, not delivered later.
 - A supplier's minimum and most per order count for each SKU and location on its own. Together, the orders of several locations can exceed what the supplier delivers.
 - One supplier per SKU, the cheapest. Orders are not split.
-- Shelf life, storage space, substitutes, price effects and transfers between sites are not modelled.
+- Shelf life, storage space, substitutes, and price effects are not modelled. A plan names spare stock at other locations, but it does not plan a transfer or lower the order for it.
 - Promotions and calendar events are stored but not used by the models.
 
 What is built, checked and left out: [STATUS.md](STATUS.md).

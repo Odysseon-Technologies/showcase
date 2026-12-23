@@ -313,7 +313,7 @@ export default function Import() {
               Download template
             </Button>
           </form>
-          <p className="field-hint">Import in the numbered order. Sales rows of the same item, location and day in one file are added up; a later file replaces the day. Negative quantities count as returns. Columns may have other names: you then match them. Each file is checked first, and nothing is written until you confirm.</p>
+          <p className="field-hint">Import in the numbered order. Sales rows of the same item, location and day in one file are added up; a later file replaces the day. Negative quantities count as returns. Columns may have other names: you then match them. Dates may look like 2026-12-23 or 23/12/2026. Each file is checked first, and nothing is written until you confirm.</p>
           {error ? (
             <div className="notice notice-err" role="alert">
               <p>{error}</p>

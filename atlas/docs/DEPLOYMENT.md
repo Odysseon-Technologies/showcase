@@ -86,7 +86,7 @@ A restart marks a running forecast as failed with the reason "interrupted", and 
 
 ## Backup and restore
 
-The overlay makes a dump every day. Each one is restored into a scratch database and its rows are counted before it is kept. The dumps stay on the same server, so **copy them to another place** too.
+The overlay makes a dump every day. Each one is restored into a scratch database and its rows are counted before it is kept. The dumps stay on the same server, so **copy them to another place** too. During the check the server holds the database twice, so keep at least twice its size free, plus the stored dumps.
 
 By hand:
 

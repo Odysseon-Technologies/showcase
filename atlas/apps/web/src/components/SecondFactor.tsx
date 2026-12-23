@@ -19,7 +19,7 @@ export function SecondFactorSetup({ onDone }: { onDone: () => void | Promise<voi
   const action = useAction();
   const [setup, setSetup] = useState<SetupPayload | null>(null);
   const [recoveryCodes, setRecoveryCodes] = useState<string[] | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [copyLabel, setCopyLabel] = useState("Copy");
 
   async function start(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -38,16 +38,16 @@ export function SecondFactorSetup({ onDone }: { onDone: () => void | Promise<voi
       const result = await apiPost<ConfirmPayload>("/auth/second-factor/confirm", { code });
       setRecoveryCodes(result.recovery_codes);
       setSetup(null);
-      setCopied(false);
+      setCopyLabel("Copy");
     });
   }
 
   async function copyCodes(codes: string[]) {
     try {
       await navigator.clipboard.writeText(codes.join("\n"));
-      setCopied(true);
+      setCopyLabel("Copied");
     } catch {
-      setCopied(false);
+      setCopyLabel("Not copied: select the text");
     }
   }
 
@@ -67,7 +67,7 @@ export function SecondFactorSetup({ onDone }: { onDone: () => void | Promise<voi
         ) : null}
         <div className="toolbar">
           <Button variant="secondary" onClick={() => void copyCodes(recoveryCodes)}>
-            {copied ? "Copied" : "Copy"}
+            {copyLabel}
           </Button>
           <Button disabled={action.busy} onClick={() => void action.run(async () => { await onDone(); setRecoveryCodes(null); })}>
             I have saved them

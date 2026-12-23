@@ -76,6 +76,7 @@ export interface Plan {
   planning_date: string;
   created_at: string;
   created_by_user_id: number | null;
+  scenario_created_by_user_id: number | null;
   created_by: string | null;
   currency: string;
   total_cost: Decimal;

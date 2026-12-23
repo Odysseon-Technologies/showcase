@@ -40,6 +40,7 @@ function describe({ action, detail }: HistoryEvent): string {
 function blocker(plan: Plan, userId: number | undefined, history: HistoryEvent[] | null): string | null {
   if (!plan.is_current) return "New data was imported after this plan was made. It needs a new plan from current data.";
   if (plan.created_by_user_id === userId) return "You made this plan, so someone else must approve it.";
+  if (plan.scenario_created_by_user_id === userId) return "You chose the settings of this plan, so someone else must approve it.";
   if (history?.some((event) => event.action === "line.overridden" && event.actor_id === userId)) return "You changed this plan, so someone else must approve it.";
   return null;
 }

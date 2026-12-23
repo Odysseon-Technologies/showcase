@@ -99,7 +99,7 @@ def remap(text: str, delimiter: str, mapping: dict[str, str], max_rows: int) -> 
     writer.writerow(mapping)
     filled = 0
     for cells in rows:
-        filled += bool(cells)
+        filled += any(cell.strip() for cell in cells)
         if filled > max_rows + 1:
             break
         if not cells:

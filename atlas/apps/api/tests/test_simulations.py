@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 from datetime import date, timedelta
+from threading import BoundedSemaphore
 
 import pytest
 from sqlalchemy import delete
 
+from app.api import simulations
 from app.models import DemandObservation, Role, Supplier, SupplierItem
 
 URL = "/api/v1/simulations"
@@ -64,6 +66,15 @@ def test_the_holdout_never_reaches_the_forecast(db, client, shop):
     first_orders = [[p["daily"][0]["ordered"] for p in body["policies"]] for body in (before, after)]
     assert first_orders[0] == first_orders[1]
     assert (before["model"], before["reorder_point"]) == (after["model"], after["reorder_point"])
+
+
+def test_replays_at_the_same_time_have_a_limit(client, shop, monkeypatch):
+    slots = BoundedSemaphore(1)
+    monkeypatch.setattr(simulations, "_slots", slots)
+    with slots:
+        busy = client.post(URL, headers=shop.headers, json=shop.body)
+        assert busy.status_code == 503 and busy.headers["retry-after"] == "5"
+    assert [client.post(URL, headers=shop.headers, json=shop.body).status_code for _ in range(2)] == [200, 200]
 
 
 def test_refusals(db, client, shop, workspace):

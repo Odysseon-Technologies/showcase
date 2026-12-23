@@ -24,7 +24,7 @@ from app.models import (
     RecommendationRunStatus, Scenario, Sku, Supplier, Tenant, User,
 )
 from app.security import Permission, Principal, can_approve, require
-from app.services.planning_service import PlanRefused, budget_curve, create_run, data_revision, line_projection
+from app.services.planning_service import MAX_LINE_COST, PlanRefused, budget_curve, create_run, data_revision, line_projection
 
 router = APIRouter(prefix="/api/v1", tags=["recommendations"])
 
@@ -88,6 +88,7 @@ class RunOut(BaseModel):
     created_at: datetime
     created_by_user_id: int | None
     created_by: str | None
+    scenario_created_by_user_id: int | None  # may not approve either
     currency: str
     total_cost: Decimal
     cost_before_budget: Decimal
@@ -217,19 +218,21 @@ def _runs_out(db: Session, tenant_id: int, runs: list[RecommendationRun]) -> lis
                func.count().filter(line.expected_shortage_date.is_not(None)).label("shortages"))
         .where(line.run_id.in_(ids)).group_by(line.run_id))}
     cutoffs: dict[int, date] = dict(db.execute(select(ForecastRun.id, ForecastRun.cutoff).where(ForecastRun.id.in_({r.forecast_run_id for r in runs}))).all())
-    names = dict(db.execute(select(Scenario.id, Scenario.name).where(Scenario.id.in_({r.scenario_id for r in runs if r.scenario_id}))).all())
+    scenarios = {s.id: s for s in db.execute(
+        select(Scenario.id, Scenario.name, Scenario.created_by_user_id).where(Scenario.id.in_({r.scenario_id for r in runs if r.scenario_id})))}
     users: dict[int, str] = dict(db.execute(select(User.id, User.email).where(User.id.in_({r.created_by_user_id for r in runs if r.created_by_user_id}))).all())
     newest = data_revision(db, tenant_id)
     result = []
     for run in runs:
-        t, info = totals.get(run.id), run.scenario
+        t, info, scenario = totals.get(run.id), run.scenario, scenarios.get(run.scenario_id or 0)
         cost = t.cost if t else Decimal(0)
         budget = info["params"]["budget"]
         result.append({
             "id": run.id, "status": run.status.value, "revision": run.revision, "version": run.version, "parent_run_id": run.parent_run_id,
-            "scenario_id": run.scenario_id, "scenario_name": names.get(run.scenario_id or 0), "params": info["params"],
+            "scenario_id": run.scenario_id, "scenario_name": scenario.name if scenario else None, "params": info["params"],
             "forecast_run_id": run.forecast_run_id, "forecast_cutoff": cutoffs[run.forecast_run_id], "planning_date": run.planning_date,
             "created_at": run.created_at, "created_by_user_id": run.created_by_user_id, "created_by": users.get(run.created_by_user_id or 0),
+            "scenario_created_by_user_id": scenario.created_by_user_id if scenario else None,
             "currency": info["currency"], "total_cost": cost, "cost_before_budget": info["cost_before_budget"],
             "other_currency_lines": t.foreign if t else 0,
             "over_budget": budget is not None and cost > Decimal(budget),
@@ -428,6 +431,9 @@ def override_line(line_id: int, body: OverrideIn, principal: Principal = Depends
         raise HTTPException(422, f"The supplier's minimum order is {moq}")
     if capacity is not None and qty > capacity:
         raise HTTPException(422, f"The supplier can deliver at most {capacity} per order")
+
+    if unit_cost * qty > MAX_LINE_COST:
+        raise HTTPException(422, "This quantity costs more than ATLAS can store for one line")
 
     if run.status is RecommendationRunStatus.approved:
         run = _revise(db, principal, run)

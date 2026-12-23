@@ -165,14 +165,15 @@ def weekday_trend(series: Series, horizon: int, window: int = 56, damping: float
     """The weekday average, moved along half the slope of the last `window` days.
 
     An average of eight weeks lies about four weeks behind demand that rises or falls slowly. The full slope overshoots,
-    so only half of it is used. ADR-017 has the measurements.
+    so only half of it is used. ADR-017 has the measurements. On a weekday with less than a tenth of the usual sales, one sale
+    would look like a large jump, so such demand is left to the other models.
     """
     base = weekday_average(series, season)
     level = sum(base.point) / season
     recent = series.values[-window:]
-    if base.status != "ok" or min(base.point) <= 0 or sum(v is not None for v in recent) < window // 2:
+    if base.status != "ok" or min(base.point) <= 0.1 * level or sum(v is not None for v in recent) < window // 2:
         return ForecastResult(model="weekday_trend", horizon=horizon, start=base.start, point=[0.0] * horizon, status="insufficient_history",
-                              reason="Needs sales on every weekday and records for half of the last eight weeks")
+                              reason="Needs regular sales on every weekday and records for half of the last eight weeks")
     shape = [p / level for p in base.point]
     # Each day without its weekday effect, counted back from the last day (0).
     points = [(i - len(recent) + 1, v / shape[(i - len(recent)) % season]) for i, v in enumerate(recent) if v is not None]

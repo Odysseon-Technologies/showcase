@@ -116,8 +116,8 @@ def run_forecast(db: Session, context: JobContext) -> None:
             db.add(ModelSelection(**key, model=chosen, status="ok", demand_class=demand_class, reason=reason))
             bands = forecast_ranges(result.point, folds[chosen])
             db.execute(insert(ForecastPoint), [
-                {**key, "date": run.cutoff + timedelta(days=i + 1), "model": chosen, "p50": round(point, 3),
-                 "p10": round(band[0], 3) if band else None,
+                {**key, "date": run.cutoff + timedelta(days=i + 1), "model": chosen, "p50": min(round(point, 3), MAX_STORED),
+                 "p10": min(round(band[0], 3), MAX_STORED) if band else None,
                  "p90": min(round(band[1], 3), MAX_STORED) if band else None}
                 for i, (point, band) in enumerate(zip(result.point, bands))
             ])

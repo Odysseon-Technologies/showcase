@@ -33,7 +33,7 @@ In the demo plan, the exact budget search left as many units uncovered as the si
 
 - Synthetic demand has cleaner patterns than real demand.
 - For the distributor, the total of a 28-day period is forecast slightly worse than by the simple baseline (13.3% against 12.8% error). The gain is in the single days and in slow sellers.
-- Promotions, substitutes, shelf life and transfers between sites are not modelled.
+- Promotions, substitutes and shelf life are not modelled. Spare stock at another site is pointed out, but no transfer is planned.
 
 ## Adapting it
 

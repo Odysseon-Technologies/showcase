@@ -380,6 +380,7 @@ The idea was developed on one set of data and then measured on data that had pla
 ### Consequences
 - After a sudden jump or a short peak, "same as last week" is still better in the total. ATLAS shows both errors, and a person should look at such items.
 - Flat demand is forecast slightly worse.
+- Since 0.7.0 the model is left out for an item that sells less than a tenth of its usual amount on some weekday, because one sale on that day would look like a large jump. The published evaluation did not change.
 - On the test period of EVALUATION.md, the error in the total of 28 days fell from 11.6% to 11.0% for the restaurants and rose from 13.0% to 13.3% for the distributor.
 
 ---
@@ -403,3 +404,19 @@ The idea was developed on one set of data and then measured on data that had pla
 ### Consequences
 - Plans made before version 0.6.0 keep their figures.
 - Two files for the same day still replace each other. Adding them up would count a corrected file twice.
+
+---
+
+## ADR-019: Spare stock elsewhere, and dates as people write them
+
+**Status**: Accepted
+**Date**: 2026-12-24
+
+### Decision
+- **A line that needs stock names other locations with more than their own target.** Spare is what is on the shelf, not reserved, above that target. Goods on their way do not count, and neither do locations whose need could not be judged. The line that runs short first is served first, so no unit is offered twice.
+- **It stays a hint.** The order does not change, because the cost and the time of a move are unknown.
+- **Import accepts dates such as 23/12/2026,** also with dots or hyphens. One date with a number above 12 shows for the whole file whether the day or the month comes first. If no date shows it, or two disagree, these dates are refused. A guess could store months of sales on wrong days.
+- **Flags may be yes or no, or 1 or 0.**
+
+### Consequences
+- A stock count written only as 05/12/2026 is refused with the advice to write 2026-12-05.

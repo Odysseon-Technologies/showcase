@@ -1,6 +1,6 @@
 # Security
 
-What protects ATLAS today, how it was checked, and what is missing. Describes version 0.6.0.
+What protects ATLAS today, how it was checked, and what is missing. Describes version 0.7.0.
 
 ## What must be protected
 
@@ -52,6 +52,7 @@ What this does not stop: someone who can run their own SQL as `atlas_app` can na
 
 - Two-step sign-in is off until a person turns it on or an admin requires it.
 - An admin can take over any account of their own workspace by resetting its password and second step. The audit trail records it.
+- An admin who invites an address can learn from the answer that it already has an account in another workspace. The name of that workspace is not shown.
 - Whoever holds an unused link can set the password. Hand links over in a way only that person can read.
 - The demo users start with one shared password.
 - The sign-in and request limits are kept in memory. A restart clears them. Someone can also block an account on purpose by failing to sign in.

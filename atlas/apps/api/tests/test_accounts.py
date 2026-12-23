@@ -217,7 +217,7 @@ def test_the_second_step_is_needed_and_a_code_works_once(client, team, clock):
     assert sign_in(password="wrong-password-here", code=code(secret, clock)).status_code == 401
     assert sign_in(code="000000").status_code == 401
     good = code(secret, clock)
-    assert sign_in(code=good).json()["status"] == "signed_in"
+    assert sign_in(code=f"{good[:3]} {good[3:]}").json()["status"] == "signed_in"
     assert sign_in(code=good).status_code == 401
 
 

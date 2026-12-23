@@ -24,6 +24,8 @@ from app.models import (
 from app.packs import get_pack
 
 Key = tuple[int, int]  # sku_id, location_id
+MAX_ORDER_QTY, MAX_LINE_COST = 2_147_483_647, Decimal("9999999999.9999")
+Planned = tuple[Key, PlanLine, dict[str, Any]]
 
 
 class PlanRefused(Exception):
@@ -117,6 +119,11 @@ def _withheld(sku_code: str, location_code: str, reason: str, flag: str) -> Plan
                     reasons=[reason], flags=[flag])
 
 
+def _too_large(line: PlanLine) -> bool:
+    """More than the database columns hold. Only a typing error in the sales or the price leads here."""
+    return line.order_qty > MAX_ORDER_QTY or (line.cost or 0) > MAX_LINE_COST
+
+
 def _need(line: PlanLine) -> int:
     """Units short of the target before pack size and MOQ."""
     if line.target_stock is None or line.position is None:
@@ -174,6 +181,36 @@ def _warn_of_large_minimum(line: PlanLine, need: int, daily: float) -> PlanLine:
     return replace(line, reasons=[*line.reasons, reason], flags=[*line.flags, "large_minimum"])
 
 
+def _listed(items: list[str]) -> str:
+    return " and ".join([", ".join(items[:-1]), items[-1]] if len(items) > 1 else items)
+
+
+def _point_to_spare_stock(planned: list[Planned], free: dict[Key, int], locations: dict[int, Location]) -> list[Planned]:
+    """Name other locations that hold more of a SKU than their own target. Only a hint: transfers are not planned and no order changes.
+
+    Goods on their way do not count as spare. The line that runs short first is served first, so that no unit is offered twice.
+    """
+    spare: dict[int, dict[int, int]] = defaultdict(dict)
+    for (sku_id, location_id), line, _ in planned:
+        if line.target_stock is not None and (extra := free.get((sku_id, location_id), 0) - whole_units(line.target_stock)) > 0:
+            spare[sku_id][location_id] = extra
+    changed: dict[Key, PlanLine] = {}
+    for key, line, detail in sorted(planned, key=lambda x: (x[1].expected_shortage_date or date.max, -x[2]["need_units"], x[0])):
+        need, moves = detail["need_units"], []
+        for place, extra in sorted(spare[key[0]].items(), key=lambda x: (-x[1], x[0])):
+            if need > 0 and extra > 0 and place != key[1]:
+                moved = min(need, extra)
+                spare[key[0]][place] -= moved
+                need -= moved
+                moves.append(f"{moved} from {locations[place].code}")
+        if moves:
+            covers = "all" if not need else "part"
+            changed[key] = replace(line, flags=[*line.flags, "stock_elsewhere"], reasons=[
+                *line.reasons, f"Other locations hold more than they need themselves. Moving {_listed(moves)} would cover {covers} of this need. "
+                               "ATLAS does not plan the move or change the order."])
+    return [(key, changed.get(key, line), detail) for key, line, detail in planned]
+
+
 def _without_stale_advice(line: PlanLine) -> PlanLine:
     """Advice about the arrival of an order makes no sense once a limit has cut the order to nothing."""
     return line if line.order_qty else replace(line, reasons=[r for r in line.reasons if TOO_LATE not in r])
@@ -220,7 +257,8 @@ def create_run(db: Session, tenant: Tenant, scenario: Scenario, user_id: int | N
     suppliers = preferred_suppliers(db, tenant.id)
     policies = Policies(db, tenant)
 
-    planned: list[tuple[Key, PlanLine, dict[str, Any]]] = []
+    planned: list[Planned] = []
+    free: dict[Key, int] = {}  # on the shelf and not reserved
     for key in sorted(selections.keys() | stock.keys(), key=lambda k: (skus[k[0]].code, locations[k[1]].code)):
         sku_id, location_id = key
         names = skus[sku_id].code, locations[location_id].code
@@ -240,6 +278,7 @@ def create_run(db: Session, tenant: Tenant, scenario: Scenario, user_id: int | N
         else:
             shelf, gone = _usable(snapshot, sold.get(key, Decimal(0)))
             detail["sold_since_count"] = gone
+            free[key] = shelf - snapshot.reserved
             line = plan_item(
                 PlanItem(
                     sku_code=names[0], location_code=names[1], on_hand=shelf, sold_since_count=gone,
@@ -257,6 +296,8 @@ def create_run(db: Session, tenant: Tenant, scenario: Scenario, user_id: int | N
                 line = replace(line, flags=["no_supplier" if not supplier else "insufficient_history"])
             if supplier:
                 line = _limit_to_capacity(line, item)
+            if _too_large(line):
+                line = _withheld(*names, "The order would be larger than ATLAS can store. Check the sales and the unit cost of this SKU.", "too_large")
         detail["need_units"] = _need(line)
         detail["qty_before_budget"] = line.order_qty
         planned.append((key, line, detail))
@@ -271,6 +312,7 @@ def create_run(db: Session, tenant: Tenant, scenario: Scenario, user_id: int | N
     pace = {key: sum(p) / len(p) for key, p in points.items() if p}
     planned = [(key, _warn_of_large_minimum(_without_stale_advice(line), detail["need_units"], pace.get(key, 0.0)), detail)
                for key, line, detail in planned]
+    planned = _point_to_spare_stock(planned, free, locations)
 
     run = RecommendationRun(tenant_id=tenant.id, forecast_run_id=forecast_run.id, scenario=summary, revision=1,
                             planning_date=planning_date, scenario_id=scenario.id, created_by_user_id=user_id)
@@ -418,8 +460,8 @@ def budget_curve(lines: Iterable[RecommendationLine]) -> dict[str, Any]:
 
 
 def _fit_budget(
-    planned: list[tuple[Key, PlanLine, dict[str, Any]]], suppliers: dict[int, tuple[SupplierItem, str]], budget: Decimal, currency: str,
-) -> tuple[list[tuple[Key, PlanLine, dict[str, Any]]], dict[str, Any]]:
+    planned: list[Planned], suppliers: dict[int, tuple[SupplierItem, str]], budget: Decimal, currency: str,
+) -> tuple[list[Planned], dict[str, Any]]:
     """Choose quantities that leave the fewest units short within the budget. Lines with a projected shortage count double.
 
     Orders in another currency keep their quantity and stay outside the budget, because no exchange rate is assumed.

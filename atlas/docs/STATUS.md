@@ -1,6 +1,6 @@
 # Status
 
-Version 0.6.0, 2026-12-24. "Checked" names the evidence. Everything ran on one Windows 11 computer with synthetic data.
+Version 0.7.0, 2026-12-24. "Checked" names the evidence. Everything ran on one Windows 11 computer with synthetic data.
 
 ## Built and checked
 
@@ -38,7 +38,7 @@ Commands: `uv run scripts/atlas.py test` runs all API and web tests. The browser
 
 ## Not verified
 
-- The CI workflow has never run. GitHub does not run workflows that lie in a subfolder of a repository.
+- The CI workflow has never run, because GitHub does not run workflows that lie in a subfolder of a repository.
 - macOS and Linux are untested outside the container.
 - The server setup has not run on a public server.
 - No load test beyond 50 people and 120 series, 2,000 pairs in one sales file, and these imports on this computer: 98,808 sales rows took 2 seconds to check and 13 to write; storing 396,192 days without a sale in the same step took 53 seconds more.
@@ -52,7 +52,7 @@ Commands: `uv run scripts/atlas.py test` runs all API and web tests. The browser
 | Promotions and holidays as model inputs | Stored only. Needs evidence that they help. |
 | LightGBM or other feature models | The simple models must first be beaten on real data |
 | Scheduled forecast runs | Runs are started by a person |
-| Shelf life, transfers between sites, several suppliers per SKU | Outside the first release |
+| Shelf life, planned transfers between sites, several suppliers per SKU | Outside the first release |
 | ERP and POS connections | Outside the first release |
 | Emails, single sign-on | Needs a service that the owner chooses. Links are handed over by hand. |
 | Public deployment | Needs the owner's approval |

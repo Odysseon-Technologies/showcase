@@ -10,6 +10,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
+from itertools import islice
 from typing import Any
 
 MAX_INT = 1_000_000_000  # fits the database integer type; anything larger is a data error
@@ -52,6 +53,7 @@ class Context:
     known_skus: set[str]
     known_locations: set[str]
     today: date
+    day_first: bool | None = None  # how the file writes dates such as 23/12/2026; None if that is not clear
 
 
 Parser = Callable[[str, Context], Any]
@@ -118,13 +120,56 @@ def _optional_money(cell: str, context: Context) -> Decimal | None:
     return _money(cell, context) if cell else None
 
 
-def _date(cell: str, _: Context) -> date:
+_LOCAL_DATE = re.compile(r"([0-9]{1,2})([/.-])([0-9]{1,2})\2([0-9]{4})")
+DATE_COLUMNS = ("date", "as_of", "expected_arrival")
+
+
+def _is_date(year: str, month: str, day: str) -> bool:
     try:
-        if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", cell):
-            raise ValueError
-        value = date.fromisoformat(cell)
+        date(int(year), int(month), int(day))
     except ValueError:
-        raise CellError("invalid_date", "Must be a real date written YYYY-MM-DD.") from None
+        return False
+    return True
+
+
+def _day_comes_first(kind: ImportKind, text: str) -> bool | None:
+    """How the file writes dates such as 23/12/2026. None if no date tells, or if two of them disagree: ATLAS does not guess.
+
+    Only a date that exists in one order and not in the other tells. A typing error such as 05/99/2026 does not.
+    """
+    if not any(c in kind.parsers for c in DATE_COLUMNS) or not _LOCAL_DATE.search(text):
+        return None
+    day_first = month_first = False
+    try:
+        reader = csv.reader(io.StringIO(text.removeprefix("\ufeff"), newline=""), strict=True)
+        header = next(reader, [])
+        columns = [i for i, name in enumerate(header) if name.strip() in DATE_COLUMNS]
+        for cells in islice(reader, 2 * MAX_ROWS):  # a file with more rows is refused anyway; empty ones do not count there
+            for i in columns if len(cells) == len(header) else ():
+                if (found := _LOCAL_DATE.fullmatch(cells[i].strip())):
+                    first, second, year = found[1], found[3], found[4]
+                    as_day, as_month = _is_date(year, second, first), _is_date(year, first, second)
+                    day_first |= as_day and not as_month
+                    month_first |= as_month and not as_day
+    except csv.Error:
+        pass  # reported when the rows are read
+    return day_first if day_first != month_first else None
+
+
+def _date(cell: str, context: Context) -> date:
+    try:
+        if found := _LOCAL_DATE.fullmatch(cell):
+            real = _is_date(found[4], found[3], found[1]) or _is_date(found[4], found[1], found[3])
+            if context.day_first is None and real:
+                raise CellError("ambiguous_date", "The file does not show whether the day or the month comes first. Write dates as YYYY-MM-DD.")
+            day, month = (found[1], found[3]) if context.day_first else (found[3], found[1])
+            value = date(int(found[4]), int(month), int(day))
+        elif re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", cell):
+            value = date.fromisoformat(cell)
+        else:
+            raise ValueError
+    except ValueError:
+        raise CellError("invalid_date", "Must be a real date, such as 2026-12-23 or 23/12/2026.") from None
     if not 2000 <= value.year <= 2100:
         raise CellError("date_out_of_range", "The year must be between 2000 and 2100.")
     return value
@@ -138,9 +183,9 @@ def _past_date(cell: str, context: Context) -> date:
 
 
 def _boolean(cell: str, _: Context) -> bool:
-    if cell.lower() not in ("true", "false"):
-        raise CellError("invalid_boolean", "Must be true or false.")
-    return cell.lower() == "true"
+    if cell.lower() not in ("true", "false", "yes", "no", "1", "0"):
+        raise CellError("invalid_boolean", "Must be true or false, yes or no, or 1 or 0.")
+    return cell.lower() in ("true", "yes", "1")
 
 
 def _currency(cell: str, _: Context) -> str:
@@ -298,7 +343,8 @@ def validate_csv(kind: str, text: str, known_skus: set[str], known_locations: se
         raise ValueError(f"Unsupported import kind: {kind}")
     spec = KINDS[kind]
     parsers = spec.parsers
-    context = Context(known_skus, known_locations, today)
+    day_first = _day_comes_first(spec, text)
+    context = Context(known_skus, known_locations, today, day_first)
     report = ValidationReport(kind, 0, 0, checksum=hashlib.sha256(text.encode("utf-8")).hexdigest())
 
     unlisted = 0
@@ -372,6 +418,9 @@ def validate_csv(kind: str, text: str, known_skus: set[str], known_locations: se
         report.notes.append(f"The file cannot be read from row {row:,} on. Every row after it is missing here and is not counted.")
         unread.add(row)
 
+    if day_first is not None:
+        example = "23/12/2026" if day_first else "12/23/2026"
+        report.notes.append(f"Dates are written like {example}, so the {'day' if day_first else 'month'} was read first.")
     report.rows_total = rows_found
     if rows_found == 0:
         report.errors.append(RowError(0, "", "no_rows", "The file has column names but no rows below them."))

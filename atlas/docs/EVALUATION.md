@@ -76,6 +76,6 @@ The range should contain at least 80% of the days. For slow sellers it starts at
 
 - Test period: 2026-11-03 to 2026-11-30
 - Data: `fixtures/synthetic`, seed 42, {'days': 450, 'skus': 60}
-- ATLAS 0.6.0, Python 3.12.13, Windows-11-10.0.26300-SP0, AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD
-- Time: northwind-distribution 0.5 s, saffron-kitchens 0.5 s
+- ATLAS 0.7.0, Python 3.12.13, Windows-11-10.0.26300-SP0, AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD
+- Time: northwind-distribution 0.5 s, saffron-kitchens 0.6 s
 - Every series: `fixtures/eval/results.json`

@@ -6,7 +6,7 @@ import { PLAN } from "../test/fixtures";
 import { fail, mockApi, renderPage } from "../test/mockApi";
 import Approvals from "./Approvals";
 
-const OTHERS_PLAN: Plan = { ...PLAN, created_by_user_id: 2 };
+const OTHERS_PLAN: Plan = { ...PLAN, created_by_user_id: 2, scenario_created_by_user_id: 2 };
 const HISTORY = [
   { at: "2026-12-01T09:00:00Z", action: "plan.created", actor: "planner@demo.test", detail: {} },
   { at: "2026-12-01T09:30:00Z", action: "line.overridden", actor: "planner@demo.test", detail: { sku_code: "SKU-001", location_code: "WH-01", from_qty: 24, to_qty: 30, reason: "Festival order" } },
@@ -67,6 +67,7 @@ test("a person who changed a line is told why they cannot approve", async () => 
 
 test.each([
   ["their own plan", PLAN, /someone else must approve it/],
+  ["a plan with their own settings", { ...OTHERS_PLAN, scenario_created_by_user_id: 1 }, /You chose the settings of this plan/],
   ["a plan older than the data", { ...OTHERS_PLAN, is_current: false }, /needs a new plan/],
 ])("nobody can approve %s", async (_, plan, reason) => {
   mockApi({ "GET /recommendation-runs": [plan], "GET /recommendation-runs/9/history": [] });
