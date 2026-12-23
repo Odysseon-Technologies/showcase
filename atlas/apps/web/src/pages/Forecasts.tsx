@@ -6,6 +6,7 @@ import { apiPost } from "../api/client";
 import type { Decimal, ForecastRun } from "../api/types";
 import { useAuth } from "../auth";
 import { Dialog } from "../components/Dialog";
+import { ForecastTotals } from "../components/ForecastTotals";
 import { SeriesChart } from "../components/SeriesChart";
 import type { Named } from "../components/SkuField";
 import { Badge, Button, DateInput, EmptyState, Field, LoadState, Older, Panel, Stat } from "../components/ui";
@@ -312,7 +313,10 @@ export default function Forecasts() {
         </div>
       ) : null}
       {run?.status === "succeeded" ? (
-        <Explorer key={`${run.id}-${params.get("sku")}-${params.get("location")}`} run={run} linkedSku={params.get("sku") ?? ""} linkedLocation={params.get("location") ?? ""} />
+        <>
+          <Explorer key={`${run.id}-${params.get("sku")}-${params.get("location")}`} run={run} linkedSku={params.get("sku") ?? ""} linkedLocation={params.get("location") ?? ""} />
+          <ForecastTotals key={`totals-${run.id}`} runId={run.id} />
+        </>
       ) : null}
       {creating ? (
         <NewForecast

@@ -378,7 +378,7 @@ The idea was developed on one set of data and then measured on data that had pla
 | One peak of three weeks | 29.0% | 29.2% | 5.8% |
 
 ### Consequences
-- After a sudden jump or a short peak, "same as last week" is still better in the total. ATLAS shows both errors, and a person should look at such items.
+- After a sudden jump or a short peak, "same as last week" is still better in the total. ATLAS shows both errors, and a person should look at such items. (Changed by ADR-020.)
 - Flat demand is forecast slightly worse.
 - Since 0.7.0 the model is left out for an item that sells less than a tenth of its usual amount on some weekday, because one sale on that day would look like a large jump. The published evaluation did not change.
 - On the test period of EVALUATION.md, the error in the total of 28 days fell from 11.6% to 11.0% for the restaurants and rose from 13.0% to 13.3% for the distributor.
@@ -414,9 +414,74 @@ The idea was developed on one set of data and then measured on data that had pla
 
 ### Decision
 - **A line that needs stock names other locations with more than their own target.** Spare is what is on the shelf, not reserved, above that target. Goods on their way do not count, and neither do locations whose need could not be judged. The line that runs short first is served first, so no unit is offered twice.
-- **It stays a hint.** The order does not change, because the cost and the time of a move are unknown.
+- **It stays a hint.** The order does not change, because the cost and the time of a move are unknown. (ADR-021 adds planned moves.)
 - **Import accepts dates such as 23/12/2026,** also with dots or hyphens. One date with a number above 12 shows for the whole file whether the day or the month comes first. If no date shows it, or two disagree, these dates are refused. A guess could store months of sales on wrong days.
 - **Flags may be yes or no, or 1 or 0.**
 
 ### Consequences
 - A stock count written only as 05/12/2026 is refused with the advice to write 2026-12-05.
+
+---
+
+## ADR-020: Forecasts after sudden changes and campaigns
+
+**Status**: Accepted
+**Date**: 2026-12-24
+
+### Context
+ADR-017 left one weakness open. After a sudden jump or a short peak, the average of eight weeks still holds the old level. The model choice cannot correct this, because its test periods lie before the change. The promotion mark in the sales file was stored but not used.
+
+### Decision
+Three rules come before the model choice:
+
+1. **Days marked as a promotion are left out,** like days without stock. The marks are ignored if fewer than 21 other days would remain in the last eight weeks, or none for some weekday. Then promotions are the usual sales.
+2. **A peak or gap that is over is left out, also without a mark.** It must last 5 to 35 days, differ by at least 30% and seven standard errors, and the days on both sides of it must agree with each other. This also covers an empty shelf that nobody recorded.
+3. **After a change that has not come back, the average since the change is used.** At least 14 days must have passed, and they must differ from the 21 days before by 30% and five standard errors.
+
+Rules 2 and 3 do not apply to items that sell on few days. The reason beside the forecast says which rule was used and how many days were left out.
+
+A model is also no longer chosen if it passed the test on past weeks but lacks the days it needs now. Such an item had no forecast before, although other models could give one.
+
+The limits were chosen on development data and then measured once on data that had played no part (six new seeds, and 150 artificial series for each pattern). Error in the total of 28 days:
+
+| Demand | Version 0.7.0 | Now | Same as last week |
+|---|---:|---:|---:|
+| Synthetic workspaces, steady items | 11.8% | 10.3% | 13.5% |
+| Synthetic workspaces, slow sellers | 38.3% | 38.3% | 70.4% |
+| Flat | 3.8% | 3.8% | 6.8% |
+| Doubles or halves within a year | 4.4% and 8.8% | 4.4% and 8.8% | 5.9% and 10.6% |
+| Yearly wave | 9.0% | 9.2% | 8.7% |
+| Jump of 50% three weeks ago | 13.3% | 4.8% | 5.5% |
+| Doubled two weeks ago | 29.3% | 4.1% | 4.9% |
+| Fell by 40% three weeks ago | 27.1% | 7.8% | 8.5% |
+| Jump of 30% five weeks ago | 4.8% | 3.5% | 5.5% |
+| Ten days of empty shelf, not recorded | 16.8% | 4.5% | 6.9% |
+| Peak of three weeks that ended three days ago | 44.8% | 7.5% | 40.3% |
+| Peak of three weeks that ended two weeks ago | 31.1% | 5.2% | 6.5% |
+| Campaign still running at the forecast, marked | 45.1% | 5.6% | 80.9% |
+| **Campaign still running at the forecast, not marked** | **45.1%** | **80.2%** | **80.9%** |
+
+### Consequences
+- **A rise that is still going on and is not marked as a promotion is taken as lasting. If it then ends, the forecast is far too high.** Sales alone cannot tell a campaign from a new level. The reason in the forecast and in the plan says so, names the level before, and asks for the mark. The plan line carries the note "sudden change".
+- The forecast is for days without a campaign. For a planned campaign the user enters a demand change in the plan.
+- A campaign that did become the new level is noticed late if it stays marked.
+- The errors shown for past weeks in the app also leave these days out, so they describe usual days. The published evaluation keeps the campaign days in the hidden weeks. There the error in the total fell from 13.3% to 10.7% and from 11.0% to 9.2%.
+- In that evaluation the forecasts are 4% to 7% too low, because they leave campaigns out. For steady items the P10 to P90 range now holds 77% and 80% of the days, below the 80% it aims at in one workspace.
+
+---
+
+## ADR-021: Stock moves before orders
+
+**Status**: Accepted
+**Date**: 2026-12-24
+
+### Decision
+- **A new plan can take the number of days a stock move takes.** Without it, spare stock stays a hint (ADR-019). ATLAS does not assume a time.
+- With it, spare stock goes to the locations that run short first. Both ends are then calculated again: the sender without the units, the receiver with them as an arrival. A sender always keeps its own target stock.
+- **A move is kept only if it makes the order smaller,** or covers part of a need that no order covers. A move that comes too late, or that leaves the supplier's minimum order as large as before, is dropped.
+- Moves are planned before the budget is applied. They are part of the approved plan and have their own export.
+
+### Consequences
+- The cost of a move is not known and not shown. The plan says so.
+- ATLAS assumes that every location can send to every other one.
+- Changing an order by hand does not change the moves.

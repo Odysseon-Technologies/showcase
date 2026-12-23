@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import replace
 from datetime import UTC, date, datetime, time, timedelta
 from decimal import ROUND_CEILING, Decimal
@@ -185,30 +185,73 @@ def _listed(items: list[str]) -> str:
     return " and ".join([", ".join(items[:-1]), items[-1]] if len(items) > 1 else items)
 
 
-def _point_to_spare_stock(planned: list[Planned], free: dict[Key, int], locations: dict[int, Location]) -> list[Planned]:
-    """Name other locations that hold more of a SKU than their own target. Only a hint: transfers are not planned and no order changes.
+Move = tuple[int, int, int]  # location it leaves, location it goes to, units
 
-    Goods on their way do not count as spare. The line that runs short first is served first, so that no unit is offered twice.
+
+def _spare_stock_moves(planned: list[Planned], free: dict[Key, int]) -> dict[int, list[Move]]:
+    """For each SKU, moves from locations that hold more than their own target to locations that are short.
+
+    Goods on their way do not count as spare. The line that runs short first is served first, and no unit is used twice.
     """
     spare: dict[int, dict[int, int]] = defaultdict(dict)
     for (sku_id, location_id), line, _ in planned:
         if line.target_stock is not None and (extra := free.get((sku_id, location_id), 0) - whole_units(line.target_stock)) > 0:
             spare[sku_id][location_id] = extra
-    changed: dict[Key, PlanLine] = {}
-    for key, line, detail in sorted(planned, key=lambda x: (x[1].expected_shortage_date or date.max, -x[2]["need_units"], x[0])):
-        need, moves = detail["need_units"], []
-        for place, extra in sorted(spare[key[0]].items(), key=lambda x: (-x[1], x[0])):
-            if need > 0 and extra > 0 and place != key[1]:
+    moves: dict[int, list[Move]] = defaultdict(list)
+    for (sku_id, location_id), _, detail in sorted(
+            planned, key=lambda x: (x[1].expected_shortage_date or date.max, -x[2]["need_units"], x[0])):
+        need = detail["need_units"]
+        for place, extra in sorted(spare[sku_id].items(), key=lambda x: (-x[1], x[0])):
+            if need > 0 and extra > 0 and place != location_id:
                 moved = min(need, extra)
-                spare[key[0]][place] -= moved
+                spare[sku_id][place] -= moved
                 need -= moved
-                moves.append(f"{moved} from {locations[place].code}")
-        if moves:
-            covers = "all" if not need else "part"
-            changed[key] = replace(line, flags=[*line.flags, "stock_elsewhere"], reasons=[
-                *line.reasons, f"Other locations hold more than they need themselves. Moving {_listed(moves)} would cover {covers} of this need. "
-                               "ATLAS does not plan the move or change the order."])
-    return [(key, changed.get(key, line), detail) for key, line, detail in planned]
+                moves[sku_id].append((place, location_id, moved))
+    return moves
+
+
+def _point_to_spare_stock(planned: list[Planned], free: dict[Key, int], locations: dict[int, Location]) -> list[Planned]:
+    """Name other locations with spare stock. Only a hint: no order changes."""
+    moves = _spare_stock_moves(planned, free)
+    result = []
+    for key, line, detail in planned:
+        found = [(source, units) for source, target, units in moves[key[0]] if target == key[1]]
+        if found:
+            covers = "all" if sum(units for _, units in found) == detail["need_units"] else "part"
+            text = _listed([f"{units} from {locations[source].code}" for source, units in found])
+            line = replace(line, flags=[*line.flags, "stock_elsewhere"], reasons=[
+                *line.reasons, f"Other locations hold more than they need themselves. Moving {text} would cover {covers} of this need. "
+                               "To plan such moves, fill in \"Days to move stock\" in a new plan."])
+        result.append((key, line, detail))
+    return result
+
+
+def _plan_moves(planned: list[Planned], free: dict[Key, int], locations: dict[int, Location], arrival: date,
+                line_for: Callable[..., tuple[PlanLine, dict[str, Any]]]) -> list[Planned]:
+    """Plan the moves and calculate both ends again. A line keeps its order when the moves would not make it smaller."""
+    result = {key: (line, detail) for key, line, detail in planned}
+    leaving: dict[Key, list[tuple[int, int]]] = defaultdict(list)
+    for sku_id, moves in _spare_stock_moves(planned, free).items():
+        for target in dict.fromkeys(move[1] for move in moves):
+            key = sku_id, target
+            coming = [(source, units) for source, to, units in moves if to == target]
+            old = result[key][0]
+            line, detail = line_for(key, coming=[Inbound(units, arrival) for _, units in coming])
+            if line.order_qty >= old.order_qty and (old.order_qty or detail["need_units"] >= result[key][1]["need_units"]):
+                continue  # too late, or the supplier's minimum asks for as much as before
+            text = _listed([f"{units} from {locations[source].code}" for source, units in coming])
+            saves = f" The order falls from {old.order_qty} to {line.order_qty}." if old.order_qty else ""
+            line = replace(line, flags=[*line.flags, "stock_move_in"], reasons=[f"Move {text}, to arrive on {arrival}.{saves}", *line.reasons])
+            result[key] = line, detail | {"moves_in": [{"location_code": locations[source].code, "units": units} for source, units in coming]}
+            for source, units in coming:
+                leaving[sku_id, source].append((target, units))
+    for key, going in leaving.items():
+        total = sum(units for _, units in going)
+        line, detail = line_for(key, leaving=total)
+        text = _listed([f"{units} to {locations[target].code}" for target, units in going])
+        line = replace(line, flags=[*line.flags, "stock_move_out"], reasons=[f"Move {text}. This location keeps its own target stock.", *line.reasons])
+        result[key] = line, detail | {"moves_out": [{"location_code": locations[target].code, "units": units} for target, units in going]}
+    return [(key, *result[key]) for key, _, _ in planned]
 
 
 def _without_stale_advice(line: PlanLine) -> PlanLine:
@@ -257,9 +300,9 @@ def create_run(db: Session, tenant: Tenant, scenario: Scenario, user_id: int | N
     suppliers = preferred_suppliers(db, tenant.id)
     policies = Policies(db, tenant)
 
-    planned: list[Planned] = []
     free: dict[Key, int] = {}  # on the shelf and not reserved
-    for key in sorted(selections.keys() | stock.keys(), key=lambda k: (skus[k[0]].code, locations[k[1]].code)):
+
+    def line_for(key: Key, coming: Sequence[Inbound] = (), leaving: int = 0) -> tuple[PlanLine, dict[str, Any]]:
         sku_id, location_id = key
         names = skus[sku_id].code, locations[location_id].code
         selection, snapshot, supplier = selections.get(key), stock.get(key), suppliers.get(sku_id)
@@ -277,12 +320,13 @@ def create_run(db: Session, tenant: Tenant, scenario: Scenario, user_id: int | N
             line = _withheld(*names, f"There is no stock snapshot on or before {planning_date}.", "no_snapshot")
         else:
             shelf, gone = _usable(snapshot, sold.get(key, Decimal(0)))
+            shelf -= leaving
             detail["sold_since_count"] = gone
             free[key] = shelf - snapshot.reserved
             line = plan_item(
                 PlanItem(
                     sku_code=names[0], location_code=names[1], on_hand=shelf, sold_since_count=gone,
-                    reserved=snapshot.reserved, inbound=inbound.get(key, []),
+                    reserved=snapshot.reserved, inbound=[*inbound.get(key, []), *coming],
                     terms=SupplierTerms(item.lead_time_days + delay, review, item.pack_qty, item.moq, item.unit_cost, item.currency)
                     if supplier else None,
                     forecast=ForecastResult(selection.model or "", len(points[key]), planning_date, points[key],
@@ -296,11 +340,18 @@ def create_run(db: Session, tenant: Tenant, scenario: Scenario, user_id: int | N
                 line = replace(line, flags=["no_supplier" if not supplier else "insufficient_history"])
             if supplier:
                 line = _limit_to_capacity(line, item)
+            if selection.model == "recent_level" and line.status != "withheld":
+                line = replace(line, reasons=[*line.reasons, selection.reason], flags=[*line.flags, "sudden_change"])
             if _too_large(line):
                 line = _withheld(*names, "The order would be larger than ATLAS can store. Check the sales and the unit cost of this SKU.", "too_large")
         detail["need_units"] = _need(line)
         detail["qty_before_budget"] = line.order_qty
-        planned.append((key, line, detail))
+        return line, detail
+
+    keys = sorted(selections.keys() | stock.keys(), key=lambda k: (skus[k[0]].code, locations[k[1]].code))
+    planned: list[Planned] = [(key, *line_for(key)) for key in keys]
+    if params.get("move_days") is not None:
+        planned = _plan_moves(planned, dict(free), locations, planning_date + timedelta(days=params["move_days"]), line_for)
 
     summary: dict[str, Any] = {
         "params": params, "data_revision": revision, "currency": tenant.currency,
@@ -312,7 +363,8 @@ def create_run(db: Session, tenant: Tenant, scenario: Scenario, user_id: int | N
     pace = {key: sum(p) / len(p) for key, p in points.items() if p}
     planned = [(key, _warn_of_large_minimum(_without_stale_advice(line), detail["need_units"], pace.get(key, 0.0)), detail)
                for key, line, detail in planned]
-    planned = _point_to_spare_stock(planned, free, locations)
+    if params.get("move_days") is None:
+        planned = _point_to_spare_stock(planned, free, locations)
 
     run = RecommendationRun(tenant_id=tenant.id, forecast_run_id=forecast_run.id, scenario=summary, revision=1,
                             planning_date=planning_date, scenario_id=scenario.id, created_by_user_id=user_id)
@@ -386,8 +438,11 @@ def line_projection(db: Session, tenant_id: int, run: RecommendationRun, line: R
     )
     # Overdue open orders have no confirmed arrival date and are not counted as supply.
     inbound_due = [inc for inc in inbound if inc.arrival >= planning_date]
+    if moved := sum(move["units"] for move in line.reasons.get("moves_in", [])):
+        inbound_due.append(Inbound(moved, planning_date + timedelta(days=params["move_days"])))
     # Plans from before 0.6.0 did not take these sales off, and their figures stay as they were approved.
     free = max(0, snapshot.on_hand - snapshot.unusable) - int(line.reasons.get("sold_since_count", 0)) - snapshot.reserved
+    free -= sum(move["units"] for move in line.reasons.get("moves_out", []))
 
     start_available, arrivals = settle_reservations(free, inbound_due)
     without_order = project_inventory(start_available, daily_demand, arrivals, planning_date)

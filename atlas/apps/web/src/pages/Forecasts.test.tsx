@@ -1,4 +1,4 @@
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { expect, test } from "vitest";
 
 import { FORECAST } from "../test/fixtures";
@@ -21,6 +21,11 @@ const SERIES = {
 const ROUTES = {
   "GET /forecast-runs": [FORECAST],
   "GET /forecast-runs/4/series": SERIES,
+  "GET /forecast-runs/4/totals": {
+    horizon: 28,
+    by_location: [{ name: "WH-01", unit: "unit", items: 2, forecast: "120", sold: "100", stockout_days: 3 }],
+    by_category: [{ name: null, unit: "kg", items: 1, forecast: "9", sold: "0", stockout_days: 0 }],
+  },
   "GET /skus": { total: 2, items: [{ id: 1, code: "SKU-001", name: "Copper wire" }, { id: 2, code: "SKU-002", name: "Tape" }] },
   "GET /locations": { total: 1, items: [{ id: 7, code: "WH-01", name: "Pune" }] },
 };
@@ -92,4 +97,15 @@ test("a pair without sales is no failure, and newer sales are pointed out", asyn
   expect(await screen.findByText("No sales here")).toBeInTheDocument();
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   expect(screen.getByText(/Sales were imported after this forecast was started/)).toBeInTheDocument();
+});
+
+test("adds the forecast up by location or category", async () => {
+  mockApi(ROUTES);
+  renderPage(<Forecasts />);
+  const table = await screen.findByRole("region", { name: "Totals by location" });
+  expect(within(table).getByText("120 unit")).toBeInTheDocument();
+  expect(within(table).getByText("+20%")).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText("Add up by"), { target: { value: "by_category" } });
+  expect(screen.getByText("Without a category")).toBeInTheDocument();
+  expect(screen.getByText("Not known")).toBeInTheDocument();
 });

@@ -31,6 +31,8 @@ function describe({ action, detail }: HistoryEvent): string {
       return `Replaced by plan #${String(detail.by_run_id)}`;
     case "plan.exported":
       return `Exported ${String(detail.rows)} order lines`;
+    case "plan.moves_exported":
+      return `Exported ${String(detail.rows)} stock moves`;
     default:
       return action;
   }
@@ -80,6 +82,20 @@ function Detail({ plan, onChanged }: { plan: Plan; onChanged: () => void }) {
               }
             >
               {download.busy ? "Preparing…" : "Export CSV"}
+            </Button>
+          ) : null}
+          {plan.status === "approved" && plan.params.move_days !== null && can(me?.role, "export_plan") ? (
+            <Button
+              variant="secondary"
+              disabled={download.busy}
+              onClick={() =>
+                void download.run(async () => {
+                  await apiDownload(`/recommendation-runs/${plan.id}/moves.csv`, `stock-moves-${plan.id}.csv`);
+                  history.reload();
+                })
+              }
+            >
+              Export stock moves
             </Button>
           ) : null}
         </div>

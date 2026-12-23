@@ -9,7 +9,7 @@ from typing import Any
 from sqlalchemy import delete, insert, select
 from sqlalchemy.orm import Session
 
-from app.domain.forecasting import Fold, Series, classify_intermittency, rolling_origin_backtest
+from app.domain.forecasting import Fold, Series, classify_intermittency, rolling_origin_backtest, usual_sales
 from app.domain.intervals import forecast_ranges
 from app.domain.metrics import bias, mae, wape
 from app.domain.selection import CANDIDATES, select_model
@@ -36,19 +36,22 @@ def load_series(db: Session, tenant_id: int, cutoff: date) -> dict[SeriesKey, Se
     rows = db.execute(
         select(
             DemandObservation.sku_id, DemandObservation.location_id, DemandObservation.date,
-            DemandObservation.quantity, DemandObservation.stockout_flag,
+            DemandObservation.quantity, DemandObservation.stockout_flag, DemandObservation.promotion,
         )
         .where(DemandObservation.tenant_id == tenant_id, DemandObservation.date <= cutoff)
         .order_by(DemandObservation.sku_id, DemandObservation.location_id, DemandObservation.date)
     )
     observed: dict[SeriesKey, dict[date, float | None]] = defaultdict(dict)
-    for sku_id, location_id, day, quantity, stockout in rows:
+    promoted: dict[SeriesKey, set[date]] = defaultdict(set)
+    for sku_id, location_id, day, quantity, stockout, promotion in rows:
+        if promotion:
+            promoted[sku_id, location_id].add(day)
         observed[sku_id, location_id][day] = None if stockout else float(quantity)
     result = {}
     for key, by_day in observed.items():
         first = max(min(by_day), cutoff - timedelta(days=MAX_HISTORY_DAYS - 1))  # one odd old date must not fill the memory
         dates = [first + timedelta(days=i) for i in range((cutoff - first).days + 1)]
-        result[key] = Series(dates=dates, values=[by_day.get(d) for d in dates])
+        result[key] = Series(dates=dates, values=[by_day.get(d) for d in dates], promoted=frozenset(promoted[key]))
     return result
 
 
@@ -98,7 +101,10 @@ def run_forecast(db: Session, context: JobContext) -> None:
         raise JobRefused("New data was imported while the sales were read. Start the forecast again.")
 
     totals = {SELECTED: [0.0] * 5, BASELINE: [0.0] * 5}
-    for done, ((sku_id, location_id), series) in enumerate(sorted(series_by_key.items()), start=1):
+    for done, ((sku_id, location_id), recorded) in enumerate(sorted(series_by_key.items()), start=1):
+        series = usual_sales(recorded)
+        gone = [day for day, was, now_ in list(zip(recorded.dates, recorded.values, series.values))[-56:] if was is not None and now_ is None]
+        marked = sum(day in recorded.promoted for day in gone)
         key = {"run_id": run_id, "sku_id": sku_id, "location_id": location_id}
         demand_class = classify_intermittency(series)
         known: dict[str, list[Fold]] = {}
@@ -113,6 +119,11 @@ def run_forecast(db: Session, context: JobContext) -> None:
                                   reason=result.reason or "Not enough history"))
         else:
             folds = {name: known.get(name) or backtest(series, name, horizon) for name in {chosen, BASELINE}}
+            if marked:
+                reason += (f" {marked} of the last 56 days are marked as a promotion and were left out, so this is the forecast without a campaign. "
+                           "For a planned campaign, enter a demand change in the plan.")
+            if len(gone) > marked:
+                reason += (f" {len(gone) - marked} of the last 56 days were left out, because sales changed for a while and then came back.")
             db.add(ModelSelection(**key, model=chosen, status="ok", demand_class=demand_class, reason=reason))
             bands = forecast_ranges(result.point, folds[chosen])
             db.execute(insert(ForecastPoint), [

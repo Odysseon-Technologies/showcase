@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 
 import type { Decimal, ForecastRun, HistoryEvent, Plan, PlanLine } from "../api/types";
 import { useAuth } from "../auth";
+import { StockMoves } from "../components/StockMoves";
 import { Badge, Button, DataTable, EmptyState, LoadState, Panel, Stat } from "../components/ui";
 import type { Column } from "../components/ui";
 import { count, DATE_LOCALE, NOT_AVAILABLE, formatDate, formatMoney, formatPercent, formatQty, readable, withDates } from "../format";
@@ -390,6 +391,8 @@ function SummaryBody({ plan }: { plan: Plan }) {
           </>
         )}
       </Panel>
+
+      {lines.data ? <StockMoves plan={plan} lines={lines.data} /> : null}
 
       <Panel title="Shortages expected with no order">
         {lines.error ? (

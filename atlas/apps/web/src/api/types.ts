@@ -44,6 +44,8 @@ export interface ScenarioParams {
   budget: Decimal | null;
   service_buffer_days: number | null;
   planning_date: string | null;
+  /** Days a stock move between locations takes. Null: spare stock is only pointed out. */
+  move_days: number | null;
 }
 
 export interface Scenario {
@@ -93,6 +95,11 @@ export interface Plan {
   is_current: boolean;
 }
 
+export interface StockMove {
+  location_code: string;
+  units: number;
+}
+
 /** One SKU at one location in a plan. */
 export interface PlanLine {
   id: number;
@@ -120,6 +127,9 @@ export interface PlanLine {
   flags: string[];
   reasons: string[];
   override_reason: string | null;
+  /** Stock moves between locations. `location_code` is the other end. */
+  moves_in: StockMove[];
+  moves_out: StockMove[];
 }
 
 /** An entry in the history of a plan. */

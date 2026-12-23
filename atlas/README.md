@@ -30,12 +30,12 @@ On 28 hidden days of synthetic data that were not used to choose the models:
 
 | Workspace | Forecast | Error of single days (WAPE) | Error of the 28-day total |
 |---|---|---:|---:|
-| northwind-distribution | Chosen models | 24.4% | 13.3% |
+| northwind-distribution | Chosen models | 21.8% | 10.7% |
 | northwind-distribution | Seasonal-naive baseline | 28.2% | 12.8% |
-| saffron-kitchens | Chosen models | 22.3% | 11.0% |
+| saffron-kitchens | Chosen models | 20.5% | 9.2% |
 | saffron-kitchens | Seasonal-naive baseline | 29.0% | 13.0% |
 
-The chosen models are clearly better on single days. On the total of a period they are slightly worse than the baseline for the distributor and better for the restaurants. For slow sellers the total is much closer: 40.9% against 68.2%, and 43.6% against 91.9%. The P10 to P90 range contained 83% and 85% of days, with a target of 80%. Method, limits and how to reproduce: [docs/EVALUATION.md](docs/EVALUATION.md). These numbers say nothing about accuracy for a real business.
+The chosen models are better on single days and on the total of the period. They leave campaigns out, so the totals are 4% to 7% too low here. For slow sellers the total is much closer: 40.9% against 68.2%, and 43.6% against 91.9%. The P10 to P90 range contained 81% and 83% of days, with a target of 80%; for steady items alone it was 77% and 80%. Method, limits and how to reproduce: [docs/EVALUATION.md](docs/EVALUATION.md). These numbers say nothing about accuracy for a real business.
 
 ## Run it
 
@@ -82,7 +82,7 @@ API reference while it runs: http://localhost:8000/api/v1/docs
 
 - It is tested on synthetic data only.
 - One API process with one worker. The job queue and the sign-in limit live in that process.
-- Promotions and calendar events are stored but the models do not use them.
+- Days marked as a promotion are left out of the forecast. Planned promotions and calendar events are stored, but they do not raise it.
 - No connection to ERP or POS systems. Data comes in and goes out as files.
 
 The full list is in [docs/STATUS.md](docs/STATUS.md).

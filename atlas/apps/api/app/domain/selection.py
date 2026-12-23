@@ -12,8 +12,10 @@ from app.domain.forecasting import (
     classify_intermittency,
     croston_sba,
     demand_pace,
+    level_change,
     moving_average,
     naive,
+    recent_level,
     rolling_origin_backtest,
     seasonal_naive,
     weekday_average,
@@ -28,6 +30,7 @@ CANDIDATES: dict[str, Callable[[Series, int], ForecastResult]] = {
     "seasonal_naive": seasonal_naive,
     "weekday_average": weekday_average,
     "weekday_trend": weekday_trend,
+    "recent_level": recent_level,
     "moving_average": moving_average,
     "croston_sba": croston_sba,
     "ses": ses,
@@ -82,8 +85,8 @@ def _stopped(series: Series) -> str | None:
 def select_model(series: Series, horizon: int, folds: int = 3, min_train: int = 56) -> Selection:
     """Test every model on the last `folds` periods of the series and choose one.
 
-    Most items: the lowest WAPE. Slow sellers: the lowest squared error among the averaging models. On most of their days
-    nothing sells, so a daily absolute error is lowest for a forecast of zero, and zero would never be reordered. The
+    Most items: the lowest WAPE. After a sudden change of the usual sales: the level since then (ADR-020).
+    Slow sellers: the lowest squared error among the averaging models. On most of their days nothing sells, so a daily absolute error is lowest for a forecast of zero, and zero would never be reordered. The
     squared error is lowest for the average, which is what an order has to cover. ADR-012 has the measurements.
     """
     tested = {name: result for name, model in CANDIDATES.items()
@@ -108,8 +111,15 @@ def select_model(series: Series, horizon: int, folds: int = 3, min_train: int = 
         missed = period_error([(fold.actual, fold.forecast) for fold in tested[chosen]])
         return Selection(chosen, "Sells on few days, so the model had to match the average, not the single day (lowest squared error). "
                                  f"It missed the totals of {periods} test periods by {missed:.0%}.", tested)
+    if "recent_level" in tested and (change := level_change(series)):
+        # The past test periods lie before the change, so their errors cannot choose the model here.
+        return Selection("recent_level", f"Sales changed suddenly {change.days} recorded days ago, from about {change.before:.3g} to {change.after:.3g} a day. "
+                                         "The forecast takes the new level as lasting. If it is only temporary, expect about "
+                                         f"{change.before:.3g} a day again, or mark those days as a promotion in the sales file.", tested)
     # A repeated last day or week can be zero although a stop is not proven. Such a model must not decide it alone.
-    fair = [name for name in tested if name not in ("naive", "seasonal_naive") or any(CANDIDATES[name](series, horizon).point)]
+    # A model can pass the test on past weeks and still lack the days it needs now.
+    now = {name: CANDIDATES[name](series, horizon) for name in tested if name != "recent_level"}
+    fair = [name for name, result in now.items() if result.status == "ok" and (name not in ("naive", "seasonal_naive") or any(result.point))]
     chosen = min(fair or tested, key=lambda name: _wape(tested[name]))
     reason = f"Selected by lowest WAPE on {periods} validation folds: {_wape(tested[chosen]):.1%}"
     if chosen != "seasonal_naive" and "seasonal_naive" in tested:

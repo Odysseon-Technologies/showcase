@@ -10,7 +10,7 @@ const LINE = {
   suggested_qty: 24, order_qty: 24, unit_cost: "28.00", cost: "672.00", currency: "INR", position: 10, target_stock: "32.5",
   need_units: 23, qty_before_budget: 24, pack_qty: 6, moq: 12, lead_time_days: 5, days_of_cover: "2.4",
   expected_shortage_date: "2026-12-03", confidence: "normal", flags: ["late_inbound"], reasons: ["Rounded up to full packs of 6."],
-  override_reason: null,
+  override_reason: null, moves_in: [], moves_out: [],
 };
 const WITHHELD = {
   ...LINE, id: 71, sku_code: "SKU-002", status: "withheld", order_qty: 0, unit_cost: null, cost: null, expected_shortage_date: null,
@@ -244,4 +244,21 @@ test("older plans are loaded on request, and the list stays while they load", as
   await waitFor(() => expect(screen.getByLabelText("Plan").querySelectorAll("option")).toHaveLength(21));
   expect(screen.queryByRole("button", { name: "Show older" })).toBeNull();
   expect(calls.filter((call) => call.route === "GET /recommendation-runs/50/lines")).toHaveLength(1);
+});
+
+test("planned stock moves are listed with both ends and their day, and only in a plan made with them", async () => {
+  const moved = { ...LINE, moves_in: [{ location_code: "WH-02", units: 15 }] };
+  mockApi({ ...ROUTES, "GET /recommendation-runs": [{ ...PLAN, params: { ...PLAN.params, move_days: 2 } }], "GET /recommendation-runs/9/lines": [moved] });
+  renderPage(<Planner />);
+  const table = await screen.findByRole("region", { name: "Moves in this plan" });
+  expect(within(table).getByText("WH-02")).toBeInTheDocument();
+  expect(within(table).getByText("15 unit")).toBeInTheDocument();
+  expect(screen.getByText(/1 move to arrive by 03 Dec 2026/)).toBeInTheDocument();
+});
+
+test("a plan without stock moves does not mention them", async () => {
+  mockApi(ROUTES);
+  renderPage(<Planner />);
+  await screen.findByRole("region", { name: "Plan lines" });
+  expect(screen.queryByText("Stock moves")).not.toBeInTheDocument();
 });

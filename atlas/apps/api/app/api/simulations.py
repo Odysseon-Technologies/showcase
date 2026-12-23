@@ -15,7 +15,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_db, get_principal
-from app.domain.forecasting import Series
+from app.domain.forecasting import Series, usual_sales
 from app.domain.inventory import SupplierTerms
 from app.domain.selection import CANDIDATES, select_model
 from app.domain.simulation import PolicyConfig, SimInput, compare
@@ -97,8 +97,8 @@ def simulate(body: SimulationIn, principal: Principal = Depends(get_principal), 
 
     # The window ends on the last day of sales in the workspace, so a series that stopped early is seen as incomplete.
     last_day = db.scalar(select(func.max(DemandObservation.date)).where(DemandObservation.tenant_id == tenant.id))
-    rows = {d: (float(q), out) for d, q, out in db.execute(
-        select(DemandObservation.date, DemandObservation.quantity, DemandObservation.stockout_flag)
+    rows = {d: (float(q), out, promo) for d, q, out, promo in db.execute(
+        select(DemandObservation.date, DemandObservation.quantity, DemandObservation.stockout_flag, DemandObservation.promotion)
         .where(DemandObservation.tenant_id == tenant.id, DemandObservation.sku_id == sku.id, DemandObservation.location_id == location.id))}
     if not rows or last_day is None:
         raise HTTPException(422, "There are no sales for this SKU and location")
@@ -112,7 +112,8 @@ def simulate(body: SimulationIn, principal: Principal = Depends(get_principal), 
         raise HTTPException(422, f"Only {max(0, history_days)} days of history come before the test window; {MIN_HISTORY} are needed")
 
     past = [min(rows) + timedelta(days=i) for i in range(history_days)]
-    series = Series(dates=past, values=[None if d not in rows or rows[d][1] else rows[d][0] for d in past])
+    series = usual_sales(Series(dates=past, values=[None if d not in rows or rows[d][1] else rows[d][0] for d in past],
+                                      promoted=frozenset(d for d in past if d in rows and rows[d][2])))
     known = [v for v in series.values if v is not None]
     if not known:
         raise HTTPException(422, "Every day before the test window is missing or out of stock")

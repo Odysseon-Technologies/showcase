@@ -81,6 +81,10 @@ const NOTES: Record<string, string> = {
   "Their share of cost": "The part of your purchase cost that depends on this supplier alone.",
 
   // Forecasts
+  "Add up by": "Chooses whether the table has one row for each location or for each product category.",
+  "Forecasts added up": "How many product and location pairs are in this row.",
+  Change: "The forecast against the sales of as many days before.",
+  "Days out of stock": "Recorded days without stock in the days before. Sales were lower than demand then.",
   "Forecast run": "One calculation for all products. A new run uses newer sales.",
   "New forecast": "Starts a calculation with your latest sales. It changes no order.",
   "Run forecast": "Tests several models on past weeks and chooses one for each product and location.",
@@ -100,6 +104,8 @@ const NOTES: Record<string, string> = {
   "Extra supplier delay (days)": "What if suppliers deliver later than agreed? Adds these days to every delivery.",
   Budget: "The most you want to spend. When money is short, ATLAS leaves as few needed units uncovered as it can, and units of products about to run out count double.",
   "Safety stock (days)": "Extra stock for surprises, in days of normal sales. More means fewer shortages and more money on the shelf.",
+  "Days to move stock": "Fill this in to use spare stock of other locations before ordering. It is the number of days a move takes.",
+  Move: "How much to bring from one location to the other. The sender keeps enough for its own target.",
   "Planning date": "The day you place the orders. It must be a day the forecast covers.",
   "Order cost": "The price of all orders in this plan, after the budget limit and your changes. Orders in another currency are left out.",
   "Lines to order": "One line is one product for one location.",
@@ -121,6 +127,7 @@ const NOTES: Record<string, string> = {
   "Planned for": "The day the orders would be placed.",
   Approve: "Confirms this exact revision. You cannot approve a plan you made yourself.",
   "Approve plan": "Confirms this exact revision and records your name and the time.",
+  "Export stock moves": "Downloads the list of what to move from where to where.",
   "Export CSV": "Downloads the approved order list. ATLAS never sends it to a supplier.",
   Print: "Opens the print window for this one-page summary.",
 

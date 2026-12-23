@@ -8,6 +8,7 @@ import { useAuth } from "../auth";
 import { BudgetCurve } from "../components/BudgetCurve";
 import { Dialog } from "../components/Dialog";
 import { SeriesChart } from "../components/SeriesChart";
+import { StockMoves } from "../components/StockMoves";
 import { Badge, Button, DataTable, DateInput, EmptyState, Field, LoadState, More, Older, Pager, Panel, Stat } from "../components/ui";
 import type { Column } from "../components/ui";
 import { addDays, formatDate, formatMoney, formatQty, readable, withDates } from "../format";
@@ -75,6 +76,7 @@ function NewPlan({ forecasts, onCreated, onClose }: { forecasts: ForecastRun[]; 
           budget: optional("budget"),
           service_buffer_days: optional("buffer"),
           planning_date: optional("date"),
+          move_days: optional("move"),
         },
       });
       onCreated(await apiPost<Plan>(`/scenarios/${scenario.id}/recommendation-runs`));
@@ -112,6 +114,9 @@ function NewPlan({ forecasts, onCreated, onClose }: { forecasts: ForecastRun[]; 
             <input className="input" name="buffer" type="number" min={0} max={60} step="any" />
           </Field>
         </div>
+        <Field label="Days to move stock" hint="Empty: ATLAS only points out spare stock at other locations">
+          <input className="input" name="move" type="number" min={0} max={30} />
+        </Field>
         <Field label="Planning date" hint={`${formatDate(first)} to ${formatDate(last)}, the days this forecast covers. Empty: the first day the data allows`}>
           <DateInput name="date" min={first ?? undefined} max={last ?? undefined} />
         </Field>
@@ -361,58 +366,61 @@ function PlanLines({ plan, editable, onSaved }: { plan: Plan; editable: boolean;
 
   if (!lines.data) return <LoadState loading={lines.loading} error={lines.error} onRetry={lines.reload} />;
   return (
-    <Panel title="Lines">
-      <div className="toolbar" role="search">
-        <Field label="Search SKU or name">
-          <input
-            className="input"
-            type="search"
-            value={search}
-            onChange={(event) => {
-              setSearch(event.target.value);
-              setOffset(0);
+    <>
+      <StockMoves plan={plan} lines={lines.data} />
+      <Panel title="Lines">
+        <div className="toolbar" role="search">
+          <Field label="Search SKU or name">
+            <input
+              className="input"
+              type="search"
+              value={search}
+              onChange={(event) => {
+                setSearch(event.target.value);
+                setOffset(0);
+              }}
+            />
+          </Field>
+          <Field label="Show">
+            <select
+              className="input"
+              value={view}
+              onChange={(event) => {
+                setView(event.target.value as View);
+                setOffset(0);
+              }}
+            >
+              {Object.entries(VIEWS).map(([key, { label }]) => (
+                <option key={key} value={key}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </Field>
+        </div>
+        <DataTable
+          label="Plan lines"
+          columns={columns}
+          data={shown.slice(offset, offset + PAGE_SIZE)}
+          rowKey={(line) => String(line.id)}
+          emptyState={<EmptyState title="No lines match" description="Change the search or the filter." />}
+        />
+        <Pager total={shown.length} offset={offset} pageSize={PAGE_SIZE} onMove={setOffset} />
+        {open ? (
+          <LineDetail
+            line={open}
+            plan={plan}
+            editable={editable && plan.status !== "superseded"}
+            onClose={() => setOpen(null)}
+            onSaved={(saved) => {
+              setOpen(null);
+              lines.reload();
+              onSaved(saved);
             }}
           />
-        </Field>
-        <Field label="Show">
-          <select
-            className="input"
-            value={view}
-            onChange={(event) => {
-              setView(event.target.value as View);
-              setOffset(0);
-            }}
-          >
-            {Object.entries(VIEWS).map(([key, { label }]) => (
-              <option key={key} value={key}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </Field>
-      </div>
-      <DataTable
-        label="Plan lines"
-        columns={columns}
-        data={shown.slice(offset, offset + PAGE_SIZE)}
-        rowKey={(line) => String(line.id)}
-        emptyState={<EmptyState title="No lines match" description="Change the search or the filter." />}
-      />
-      <Pager total={shown.length} offset={offset} pageSize={PAGE_SIZE} onMove={setOffset} />
-      {open ? (
-        <LineDetail
-          line={open}
-          plan={plan}
-          editable={editable && plan.status !== "superseded"}
-          onClose={() => setOpen(null)}
-          onSaved={(saved) => {
-            setOpen(null);
-            lines.reload();
-            onSaved(saved);
-          }}
-        />
-      ) : null}
-    </Panel>
+        ) : null}
+      </Panel>
+    </>
   );
 }
 

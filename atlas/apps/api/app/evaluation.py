@@ -10,7 +10,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
-from app.domain.forecasting import Fold, Series, classify_intermittency
+from app.domain.forecasting import Fold, Series, classify_intermittency, usual_sales
 from app.domain.intervals import forecast_ranges
 from app.domain.metrics import mase, pinball_loss, wape
 from app.domain.selection import CANDIDATES, select_model
@@ -24,8 +24,11 @@ CLASSES = ("smooth", "erratic", "intermittent", "lumpy", "no_demand")
 def read_sales(path: Path) -> dict[Key, Series]:
     """Daily series from a sales.csv. As in the product, a day without a row or with a stockout is missing, not zero."""
     observed: dict[Key, dict[date, float | None]] = defaultdict(dict)
+    promoted: dict[Key, set[date]] = defaultdict(set)
     with path.open(encoding="utf-8", newline="") as file:
         for row in csv.DictReader(file):
+            if (row.get("promotion") or "").strip().lower() in ("true", "1"):
+                promoted[row["sku_code"], row["location_code"]].add(date.fromisoformat(row["date"]))
             out = row["stockout_flag"].strip().lower() in ("true", "1")
             observed[row["sku_code"], row["location_code"]][date.fromisoformat(row["date"])] = None if out else float(row["quantity_sold"])
     last = max(day for days in observed.values() for day in days)
@@ -33,7 +36,7 @@ def read_sales(path: Path) -> dict[Key, Series]:
     for key, days in observed.items():
         first = min(days)
         dates = [first + timedelta(days=i) for i in range((last - first).days + 1)]
-        result[key] = Series(dates=dates, values=[days.get(d) for d in dates])
+        result[key] = Series(dates=dates, values=[days.get(d) for d in dates], promoted=frozenset(promoted[key]))
     return result
 
 
@@ -96,20 +99,24 @@ def evaluate(series: dict[Key, Series], horizon: int) -> dict[str, Any]:
     rows: list[dict[str, Any]] = []
     skipped: list[dict[str, str]] = []
     for (sku, location), full in sorted(series.items()):
-        known = Series(dates=full.dates[:-horizon], values=full.values[:-horizon])
+        # The chosen model learns from usual days only. The baseline repeats what was sold, and the hidden days keep their campaigns.
+        recorded = Series(full.dates[:-horizon], full.values[:-horizon], full.promoted)
+        known = usual_sales(recorded)
         hidden = full.values[-horizon:]
         selection = select_model(known, horizon, folds=FOLDS, min_train=MIN_TRAIN)
         models = {SELECTED: selection.chosen, BASELINE: BASELINE}
-        forecasts = {name: CANDIDATES[model](known, horizon) for name, model in models.items()}
+        learned = {SELECTED: known, BASELINE: recorded}
+        forecasts = {name: CANDIDATES[model](learned[name], horizon) for name, model in models.items()}
         failed = next((f for f in forecasts.values() if f.status != "ok"), None)
         if failed or all(a is None for a in hidden):
             skipped.append({"sku_code": sku, "location_code": location, "reason": (failed and failed.reason) or "No sales in the test period"})
             continue
         demand_class = classify_intermittency(known)
-        folds = {name: selection.folds.get(model) or backtest(known, model, horizon) for name, model in models.items()}
+        folds = {SELECTED: selection.folds.get(selection.chosen) or backtest(known, selection.chosen, horizon),
+                 BASELINE: backtest(recorded, BASELINE, horizon)}
         for name, forecast in forecasts.items():
             for group in (ALL, demand_class):
-                tallies[group, name].add(hidden, forecast.point, folds[name], known.values)
+                tallies[group, name].add(hidden, forecast.point, folds[name], recorded.values)
         errors = {name: sum(abs(f - a) for a, f in zip(hidden, forecast.point) if a is not None) for name, forecast in forecasts.items()}
         rows.append({
             "sku_code": sku, "location_code": location, "demand_class": demand_class, "model": selection.chosen,

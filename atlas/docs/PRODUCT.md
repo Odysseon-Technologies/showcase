@@ -17,7 +17,7 @@ Businesses that hold stock decide every week what to order, how much and when. S
 ## How a plan is made
 
 1. **Import** six files: SKUs, locations, supplier terms, sales, stock and open purchase orders. Columns with other names are matched on screen; ATLAS suggests, the person decides. Each file is checked first and written only after confirmation. The same file twice adds nothing. A file with refused rows can be uploaded again after the cause is gone, and the rest is then added. Sales files often list only the days with a sale, so ATLAS asks what the other days mean: nothing was sold, or not known. Several sales rows for one SKU, location and day are added up, so an export by invoice works; one day must not be split over two files, because the later file replaces it. Negative quantities are returns: they are left out and do not lower demand. The columns for stockouts, promotions and price are optional; without the stockout column ATLAS warns that demand can be understated.
-2. **Forecast** 14 or 28 days. For each SKU and location, seven simple models are tested on three past periods and the one with the lowest error is used. For items that sell on few days, the model that best matches the average is used, because a daily error would favour a forecast of zero. A day without a record is missing, not zero, unless the person who imported the file said that nothing was sold. A forecast is marked when newer sales were imported. A stockout day is left out, because sales on that day understate demand.
+2. **Forecast** 14 or 28 days. For each SKU and location, seven simple models are tested on three past periods and the one with the lowest error is used. Days marked as a promotion, and peaks that are over, are left out first. After a sudden, lasting change of the usual sales, the level since that change is used instead, and the reason says so. For items that sell on few days, the model that best matches the average is used, because a daily error would favour a forecast of zero. A day without a record is missing, not zero, unless the person who imported the file said that nothing was sold. A forecast is marked when newer sales were imported. A stockout day is left out, because sales on that day understate demand.
 3. **Plan.** The rule is a periodic-review order-up-to policy:
    - Protection period = supplier lead time + days between orders.
    - Target = expected demand in the protection period + safety stock.
@@ -44,7 +44,7 @@ A pack sets units, days between orders, safety stock and the default horizon. Tw
 - Unmet demand counts as lost, not delivered later.
 - A supplier's minimum and most per order count for each SKU and location on its own. Together, the orders of several locations can exceed what the supplier delivers.
 - One supplier per SKU, the cheapest. Orders are not split.
-- Shelf life, storage space, substitutes, and price effects are not modelled. A plan names spare stock at other locations, but it does not plan a transfer or lower the order for it.
-- Promotions and calendar events are stored but not used by the models.
+- Shelf life, storage space, substitutes, and price effects are not modelled. A plan can use spare stock of other locations before it orders, but it does not know what a move costs.
+- Days marked as a promotion are left out of the forecast. Planned promotions and calendar events are stored, but they do not raise it.
 
 What is built, checked and left out: [STATUS.md](STATUS.md).

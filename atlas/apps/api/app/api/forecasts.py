@@ -11,7 +11,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from pydantic import BaseModel
-from sqlalchemy import func, select, update
+from sqlalchemy import func, select, tuple_, update
 from sqlalchemy.orm import Session
 
 from app import __version__
@@ -100,6 +100,21 @@ class SeriesOut(BaseModel):
     history: list[HistoryPoint]
     forecast: list[PointOut]
     interval_note: str
+
+
+class TotalOut(BaseModel):
+    name: str | None  # None: products without a category
+    unit: str  # quantities in different units are never added up
+    items: int  # SKU and location pairs with a forecast
+    forecast: Decimal  # the coming days of the run
+    sold: Decimal  # recorded sales of as many days before
+    stockout_days: int  # among those days; sales then understate demand
+
+
+class TotalsOut(BaseModel):
+    horizon: int
+    by_location: list[TotalOut]
+    by_category: list[TotalOut]
 
 
 class AggregateOut(BaseModel):
@@ -299,6 +314,31 @@ def get_series(
         "forecast": [{"date": p.date, "point": p.p50, "p10": p.p10, "p90": p.p90} for p in points],
         "interval_note": INTERVAL_NOTE,
     }
+
+
+@router.get("/{run_id}/totals", response_model=TotalsOut)
+def get_totals(run_id: int, principal: Principal = Depends(get_principal), db: Session = Depends(get_db)) -> dict[str, Any]:
+    """The forecast added up by location and by category, next to the sales of as many days before."""
+    require(principal, Permission.view)
+    run = _own_run(db, principal, run_id, finished=True).ForecastRun
+    p, d = ForecastPoint, DemandObservation
+
+    def grouped(name: Any) -> list[dict[str, Any]]:
+        def rows(query: Any, table: Any) -> Any:
+            return db.execute(query.join(Sku, Sku.id == table.sku_id).join(Location, Location.id == table.location_id).group_by(name, Sku.unit)).all()
+
+        pairs = select(p.sku_id, p.location_id).where(p.run_id == run.id).distinct().subquery()
+        sold = {(r[0], r.unit): r for r in rows(
+            select(name, Sku.unit, func.sum(d.quantity).label("sold"), func.count().filter(d.stockout_flag).label("stockouts"))
+            .join(pairs, (pairs.c.sku_id == d.sku_id) & (pairs.c.location_id == d.location_id))
+            .where(d.tenant_id == principal.tenant_id, d.date <= run.cutoff, d.date > run.cutoff - timedelta(days=run.horizon)), d)}
+        coming = rows(select(name, Sku.unit, func.sum(p.p50).label("total"), func.count(func.distinct(tuple_(p.sku_id, p.location_id))).label("items"))
+                      .where(p.run_id == run.id), p)
+        return [{"name": r[0], "unit": r.unit, "items": r.items, "forecast": r.total,
+                 "sold": past.sold if (past := sold.get((r[0], r.unit))) else 0, "stockout_days": past.stockouts if past else 0}
+                for r in sorted(coming, key=lambda r: (r.unit, -r.total))]
+
+    return {"horizon": run.horizon, "by_location": grouped(Location.code), "by_category": grouped(func.nullif(Sku.category, ""))}
 
 
 @router.get("/{run_id}/evaluation", response_model=EvaluationOut)

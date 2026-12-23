@@ -8,7 +8,7 @@
   }
  },
  "environment": {
-  "atlas": "0.7.0",
+  "atlas": "0.8.0",
   "python": "3.12.13",
   "platform": "Windows-11-10.0.26300-SP0",
   "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD"
@@ -24,22 +24,22 @@
      "series": 120,
      "days": 2959,
      "actual": 87075.0,
-     "abs_error": 21204.65153255853,
-     "signed_error": 1966.2576535372743,
-     "period_abs_error": 11602.30140333462,
-     "period_error": 0.13324491993493678,
-     "wape": 0.24352169431591766,
-     "bias": 0.02258119613594343,
-     "mae": 7.166154624048168,
-     "mase": 0.8958283199563918,
+     "abs_error": 18953.050256780363,
+     "signed_error": -5777.06439277568,
+     "period_abs_error": 9325.908087108824,
+     "period_error": 0.10710201650426442,
+     "wape": 0.21766351141866624,
+     "bias": -0.06634584430405605,
+     "mae": 6.405221445346523,
+     "mase": 0.8378976599288208,
      "range": {
       "days": 2959,
-      "inside": 2444,
-      "below": 283,
-      "above": 232,
-      "coverage": 0.8259547144305509,
-      "width": 25.480081784386932,
-      "pinball": 2.425087976374811
+      "inside": 2396,
+      "below": 163,
+      "above": 400,
+      "coverage": 0.8097330179114566,
+      "width": 18.03084014869901,
+      "pinball": 2.1241645520322407
      }
     },
     "seasonal_naive": {
@@ -71,22 +71,22 @@
       "series": 90,
       "days": 2162,
       "actual": 86257.0,
-      "abs_error": 19847.66733833695,
-      "signed_error": 1927.6863601212603,
-      "period_abs_error": 11268.070993912821,
-      "period_error": 0.1306336992234001,
-      "wape": 0.23009920746532975,
-      "bias": 0.022348173019247835,
-      "mae": 9.180234661580457,
-      "mase": 0.8894832934131609,
+      "abs_error": 17596.06606255878,
+      "signed_error": -5815.635686191695,
+      "period_abs_error": 8991.67767768702,
+      "period_error": 0.10424287510216004,
+      "wape": 0.20399580396441774,
+      "bias": -0.06742218818405109,
+      "mae": 8.13879096325568,
+      "mase": 0.8122424133763997,
       "range": {
        "days": 2162,
-       "inside": 1705,
-       "below": 283,
-       "above": 174,
-       "coverage": 0.7886216466234968,
-       "width": 32.63950231267336,
-       "pinball": 3.116186874679078
+       "inside": 1657,
+       "below": 163,
+       "above": 342,
+       "coverage": 0.7664199814986123,
+       "width": 22.44417113783536,
+       "pinball": 2.7043309946468406
       }
      },
      "seasonal_naive": {
@@ -160,17 +160,17 @@
     }
    },
    "outcomes": {
-    "selected_wins": 77,
-    "baseline_wins": 39,
-    "ties": 4
+    "selected_wins": 93,
+    "baseline_wins": 26,
+    "ties": 1
    },
    "models": {
-    "weekday_trend": 53,
-    "weekday_average": 33,
+    "weekday_trend": 73,
     "croston_sba": 19,
+    "weekday_average": 16,
     "moving_average": 6,
     "ses": 5,
-    "seasonal_naive": 4
+    "seasonal_naive": 1
    },
    "series": [
     {
@@ -196,8 +196,8 @@
      "location_code": "WH-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.2479306052018229,
-     "test_abs_error": 96.30773090835866,
+     "validation_wape": 0.22337641107582454,
+     "test_abs_error": 78.22737413944536,
      "baseline_test_abs_error": 120.0
     },
     {
@@ -205,8 +205,8 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.2403115269246319,
-     "test_abs_error": 221.88255845917618,
+     "validation_wape": 0.19529971994017506,
+     "test_abs_error": 165.0193197156093,
      "baseline_test_abs_error": 265.0
     },
     {
@@ -214,8 +214,8 @@
      "location_code": "WH-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.1686505985485575,
-     "test_abs_error": 150.57145173852004,
+     "validation_wape": 0.14015638658459537,
+     "test_abs_error": 98.52759215433754,
      "baseline_test_abs_error": 273.0
     },
     {
@@ -223,17 +223,17 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.1572878220011335,
-     "test_abs_error": 144.59353945599267,
+     "validation_wape": 0.11308012339977074,
+     "test_abs_error": 164.8429845563123,
      "baseline_test_abs_error": 226.0
     },
     {
      "sku_code": "SKU-004",
      "location_code": "WH-01",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.1983111798980335,
-     "test_abs_error": 441.85714285714283,
+     "model": "weekday_trend",
+     "validation_wape": 0.14431864453638568,
+     "test_abs_error": 162.74476348351496,
      "baseline_test_abs_error": 217.0
     },
     {
@@ -241,8 +241,8 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.25076256758542675,
-     "test_abs_error": 298.2517277047228,
+     "validation_wape": 0.1483594372995811,
+     "test_abs_error": 320.2748808463074,
      "baseline_test_abs_error": 779.0
     },
     {
@@ -268,8 +268,8 @@
      "location_code": "WH-01",
      "demand_class": "smooth",
      "model": "weekday_average",
-     "validation_wape": 0.23943953616786307,
-     "test_abs_error": 145.39285714285714,
+     "validation_wape": 0.20446255425247023,
+     "test_abs_error": 121.76190476190477,
      "baseline_test_abs_error": 140.0
     },
     {
@@ -277,26 +277,26 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.2125135485805439,
-     "test_abs_error": 119.49659016652765,
+     "validation_wape": 0.1941106100709175,
+     "test_abs_error": 112.10065251600783,
      "baseline_test_abs_error": 142.0
     },
     {
      "sku_code": "SKU-007",
      "location_code": "WH-01",
      "demand_class": "smooth",
-     "model": "seasonal_naive",
-     "validation_wape": 0.24707801032889373,
-     "test_abs_error": 573.0,
+     "model": "weekday_trend",
+     "validation_wape": 0.19312746445703907,
+     "test_abs_error": 189.42828920554697,
      "baseline_test_abs_error": 573.0
     },
     {
      "sku_code": "SKU-007",
      "location_code": "WH-02",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.18801265770079525,
-     "test_abs_error": 280.0,
+     "model": "weekday_trend",
+     "validation_wape": 0.14745247524601535,
+     "test_abs_error": 230.78167752576778,
      "baseline_test_abs_error": 581.0
     },
     {
@@ -304,8 +304,8 @@
      "location_code": "WH-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.19930948950946312,
-     "test_abs_error": 207.26091053847762,
+     "validation_wape": 0.17615718962512092,
+     "test_abs_error": 250.97636810004195,
      "baseline_test_abs_error": 297.0
     },
     {
@@ -313,17 +313,17 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.2616031443719702,
-     "test_abs_error": 117.34604172346337,
+     "validation_wape": 0.26254840968733123,
+     "test_abs_error": 111.26636435704616,
      "baseline_test_abs_error": 146.0
     },
     {
      "sku_code": "SKU-009",
      "location_code": "WH-01",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.200873839951316,
-     "test_abs_error": 69.16666666666666,
+     "model": "weekday_trend",
+     "validation_wape": 0.15957416464409213,
+     "test_abs_error": 102.0178593233762,
      "baseline_test_abs_error": 133.0
     },
     {
@@ -331,26 +331,26 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.14702661447722218,
-     "test_abs_error": 65.75600313781322,
+     "validation_wape": 0.14023874558564822,
+     "test_abs_error": 60.50477638059726,
      "baseline_test_abs_error": 104.0
     },
     {
      "sku_code": "SKU-010",
      "location_code": "WH-01",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.20604340900039825,
-     "test_abs_error": 264.75,
+     "model": "weekday_trend",
+     "validation_wape": 0.15288244225414496,
+     "test_abs_error": 197.3757088378513,
      "baseline_test_abs_error": 200.0
     },
     {
      "sku_code": "SKU-010",
      "location_code": "WH-02",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.2737191170514378,
-     "test_abs_error": 242.21428571428572,
+     "model": "seasonal_naive",
+     "validation_wape": 0.16446673706441395,
+     "test_abs_error": 264.0,
      "baseline_test_abs_error": 264.0
     },
     {
@@ -358,17 +358,17 @@
      "location_code": "WH-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.21395235316076805,
-     "test_abs_error": 125.80438162411654,
+     "validation_wape": 0.2092825285021514,
+     "test_abs_error": 124.3297582802748,
      "baseline_test_abs_error": 149.0
     },
     {
      "sku_code": "SKU-011",
      "location_code": "WH-02",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.22190046101655597,
-     "test_abs_error": 487.25,
+     "model": "weekday_trend",
+     "validation_wape": 0.16191550056173348,
+     "test_abs_error": 231.79798532981044,
      "baseline_test_abs_error": 387.0
     },
     {
@@ -376,8 +376,8 @@
      "location_code": "WH-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.27420361297147633,
-     "test_abs_error": 329.33759445055705,
+     "validation_wape": 0.16287686639982252,
+     "test_abs_error": 308.46775306962024,
      "baseline_test_abs_error": 354.0
     },
     {
@@ -385,26 +385,26 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.22268345311878462,
-     "test_abs_error": 196.16382302801767,
+     "validation_wape": 0.1236721392476873,
+     "test_abs_error": 202.31367466282543,
      "baseline_test_abs_error": 194.0
     },
     {
      "sku_code": "SKU-013",
      "location_code": "WH-01",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.24285234039828393,
-     "test_abs_error": 227.08333333333331,
+     "model": "weekday_trend",
+     "validation_wape": 0.1517351674605878,
+     "test_abs_error": 229.8434236129025,
      "baseline_test_abs_error": 283.0
     },
     {
      "sku_code": "SKU-013",
      "location_code": "WH-02",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.2689112247269347,
-     "test_abs_error": 234.99999999999997,
+     "model": "weekday_trend",
+     "validation_wape": 0.19612654902679533,
+     "test_abs_error": 209.15356131214105,
      "baseline_test_abs_error": 379.0
     },
     {
@@ -412,8 +412,8 @@
      "location_code": "WH-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.13641381239005596,
-     "test_abs_error": 257.4963589104628,
+     "validation_wape": 0.11496662891692642,
+     "test_abs_error": 242.8372428555866,
      "baseline_test_abs_error": 282.0
     },
     {
@@ -421,8 +421,8 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.20634157260434471,
-     "test_abs_error": 124.6394931856205,
+     "validation_wape": 0.18241658510984235,
+     "test_abs_error": 126.04470697907328,
      "baseline_test_abs_error": 187.0
     },
     {
@@ -430,7 +430,7 @@
      "location_code": "WH-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.24446684719616724,
+     "validation_wape": 0.23623920182854796,
      "test_abs_error": 45.205461342847585,
      "baseline_test_abs_error": 76.0
     },
@@ -438,18 +438,18 @@
      "sku_code": "SKU-015",
      "location_code": "WH-02",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.19830072053226416,
-     "test_abs_error": 113.30357142857143,
+     "model": "weekday_trend",
+     "validation_wape": 0.1535088546349215,
+     "test_abs_error": 97.35969768469799,
      "baseline_test_abs_error": 125.0
     },
     {
      "sku_code": "SKU-016",
      "location_code": "WH-01",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.349556821779044,
-     "test_abs_error": 266.75,
+     "model": "weekday_trend",
+     "validation_wape": 0.1892218952313447,
+     "test_abs_error": 172.38266564300832,
      "baseline_test_abs_error": 190.0
     },
     {
@@ -457,8 +457,8 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_average",
-     "validation_wape": 0.20857659160411454,
-     "test_abs_error": 206.5,
+     "validation_wape": 0.1663513683945012,
+     "test_abs_error": 199.85714285714283,
      "baseline_test_abs_error": 197.0
     },
     {
@@ -483,18 +483,18 @@
      "sku_code": "SKU-018",
      "location_code": "WH-01",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.2963124274099884,
-     "test_abs_error": 104.70833333333333,
+     "model": "weekday_trend",
+     "validation_wape": 0.21682389205600047,
+     "test_abs_error": 107.72165252872526,
      "baseline_test_abs_error": 154.0
     },
     {
      "sku_code": "SKU-018",
      "location_code": "WH-02",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.1919628030554633,
-     "test_abs_error": 87.0,
+     "model": "weekday_trend",
+     "validation_wape": 0.15084862852241196,
+     "test_abs_error": 92.36386833951426,
      "baseline_test_abs_error": 81.0
     },
     {
@@ -555,9 +555,9 @@
      "sku_code": "SKU-022",
      "location_code": "WH-01",
      "demand_class": "smooth",
-     "model": "weekday_trend",
-     "validation_wape": 0.34010338824456166,
-     "test_abs_error": 109.22530180507508,
+     "model": "croston_sba",
+     "validation_wape": 0.31560700265246056,
+     "test_abs_error": 118.95082840219001,
      "baseline_test_abs_error": 132.0
     },
     {
@@ -565,7 +565,7 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_average",
-     "validation_wape": 0.15469897209985314,
+     "validation_wape": 0.1556303754982169,
      "test_abs_error": 201.0,
      "baseline_test_abs_error": 253.0
     },
@@ -574,8 +574,8 @@
      "location_code": "WH-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.34248736419750986,
-     "test_abs_error": 519.0377706806867,
+     "validation_wape": 0.1733307629566092,
+     "test_abs_error": 444.0863093179852,
      "baseline_test_abs_error": 482.0
     },
     {
@@ -583,17 +583,17 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.2997094563145341,
-     "test_abs_error": 157.40410641391426,
+     "validation_wape": 0.21762028909455505,
+     "test_abs_error": 147.29941066603874,
      "baseline_test_abs_error": 167.0
     },
     {
      "sku_code": "SKU-024",
      "location_code": "WH-01",
      "demand_class": "smooth",
-     "model": "weekday_trend",
-     "validation_wape": 0.21298850193282354,
-     "test_abs_error": 96.61646903407298,
+     "model": "weekday_average",
+     "validation_wape": 0.2019934079826621,
+     "test_abs_error": 104.16666666666667,
      "baseline_test_abs_error": 96.0
     },
     {
@@ -601,8 +601,8 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.2447534818465598,
-     "test_abs_error": 77.44836867382989,
+     "validation_wape": 0.24257997099501594,
+     "test_abs_error": 78.86268027895316,
      "baseline_test_abs_error": 86.0
     },
     {
@@ -610,53 +610,53 @@
      "location_code": "WH-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.2267652737305499,
-     "test_abs_error": 148.04160078504142,
+     "validation_wape": 0.21449266208449963,
+     "test_abs_error": 147.88617603545387,
      "baseline_test_abs_error": 171.0
     },
     {
      "sku_code": "SKU-025",
      "location_code": "WH-02",
      "demand_class": "smooth",
-     "model": "seasonal_naive",
-     "validation_wape": 0.27698863636363635,
-     "test_abs_error": 174.0,
+     "model": "weekday_average",
+     "validation_wape": 0.20992722670463537,
+     "test_abs_error": 144.71428571428572,
      "baseline_test_abs_error": 174.0
     },
     {
      "sku_code": "SKU-026",
      "location_code": "WH-01",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.1430089839301531,
-     "test_abs_error": 416.5,
+     "model": "weekday_trend",
+     "validation_wape": 0.12864073476478916,
+     "test_abs_error": 405.0938339667046,
      "baseline_test_abs_error": 432.0
     },
     {
      "sku_code": "SKU-026",
      "location_code": "WH-02",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.20787708484408993,
-     "test_abs_error": 488.2142857142857,
+     "model": "weekday_trend",
+     "validation_wape": 0.17244554520262528,
+     "test_abs_error": 471.2019162464563,
      "baseline_test_abs_error": 553.0
     },
     {
      "sku_code": "SKU-027",
      "location_code": "WH-01",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.24157054125998226,
-     "test_abs_error": 262.14285714285717,
+     "model": "weekday_trend",
+     "validation_wape": 0.16317608436347547,
+     "test_abs_error": 268.6255352540051,
      "baseline_test_abs_error": 263.0
     },
     {
      "sku_code": "SKU-027",
      "location_code": "WH-02",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.21705554719253353,
-     "test_abs_error": 263.6071428571429,
+     "model": "weekday_trend",
+     "validation_wape": 0.1535990719377619,
+     "test_abs_error": 266.84756413769253,
      "baseline_test_abs_error": 264.0
     },
     {
@@ -664,8 +664,8 @@
      "location_code": "WH-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.22939869598709092,
-     "test_abs_error": 193.4639112148534,
+     "validation_wape": 0.19501600122651805,
+     "test_abs_error": 142.63023375331974,
      "baseline_test_abs_error": 315.0
     },
     {
@@ -673,8 +673,8 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_average",
-     "validation_wape": 0.19904791154791154,
-     "test_abs_error": 275.8928571428571,
+     "validation_wape": 0.16866571189879462,
+     "test_abs_error": 301.0,
      "baseline_test_abs_error": 603.0
     },
     {
@@ -682,8 +682,8 @@
      "location_code": "WH-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.17729845061549582,
-     "test_abs_error": 829.0218662041135,
+     "validation_wape": 0.13751020939909664,
+     "test_abs_error": 561.9086721519235,
      "baseline_test_abs_error": 807.0
     },
     {
@@ -691,8 +691,8 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.2434650019752069,
-     "test_abs_error": 140.51184592806126,
+     "validation_wape": 0.23255133863247535,
+     "test_abs_error": 137.93231491826378,
      "baseline_test_abs_error": 151.0
     },
     {
@@ -700,8 +700,8 @@
      "location_code": "WH-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.26525953151616266,
-     "test_abs_error": 110.83480399285497,
+     "validation_wape": 0.19032856166984624,
+     "test_abs_error": 108.32819561911373,
      "baseline_test_abs_error": 108.0
     },
     {
@@ -709,8 +709,8 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_average",
-     "validation_wape": 0.23755816826586498,
-     "test_abs_error": 156.80952380952382,
+     "validation_wape": 0.1432127588312942,
+     "test_abs_error": 126.93333333333335,
      "baseline_test_abs_error": 148.0
     },
     {
@@ -718,17 +718,17 @@
      "location_code": "WH-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.16930298888893297,
-     "test_abs_error": 370.12936585676385,
+     "validation_wape": 0.15241278768918634,
+     "test_abs_error": 426.5163072571293,
      "baseline_test_abs_error": 398.0
     },
     {
      "sku_code": "SKU-031",
      "location_code": "WH-02",
      "demand_class": "smooth",
-     "model": "seasonal_naive",
-     "validation_wape": 0.30062111801242236,
-     "test_abs_error": 235.0,
+     "model": "weekday_trend",
+     "validation_wape": 0.24129796240834414,
+     "test_abs_error": 246.0560877099124,
      "baseline_test_abs_error": 235.0
     },
     {
@@ -753,18 +753,18 @@
      "sku_code": "SKU-033",
      "location_code": "WH-01",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.2364808362369338,
-     "test_abs_error": 142.94642857142856,
+     "model": "weekday_trend",
+     "validation_wape": 0.18606863991539876,
+     "test_abs_error": 149.71122975515428,
      "baseline_test_abs_error": 173.0
     },
     {
      "sku_code": "SKU-033",
      "location_code": "WH-02",
      "demand_class": "smooth",
-     "model": "seasonal_naive",
-     "validation_wape": 0.15837336993822923,
-     "test_abs_error": 248.0,
+     "model": "weekday_trend",
+     "validation_wape": 0.13868668281782648,
+     "test_abs_error": 209.2703873509783,
      "baseline_test_abs_error": 248.0
     },
     {
@@ -790,8 +790,8 @@
      "location_code": "WH-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.18323677768883073,
-     "test_abs_error": 540.9186676337422,
+     "validation_wape": 0.1435508865186479,
+     "test_abs_error": 316.6512564760151,
      "baseline_test_abs_error": 340.0
     },
     {
@@ -799,8 +799,8 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.22637114776748274,
-     "test_abs_error": 464.03460638536956,
+     "validation_wape": 0.16856423033752171,
+     "test_abs_error": 193.03939031829302,
      "baseline_test_abs_error": 309.0
     },
     {
@@ -825,9 +825,9 @@
      "sku_code": "SKU-037",
      "location_code": "WH-01",
      "demand_class": "smooth",
-     "model": "weekday_trend",
-     "validation_wape": 0.299708057254341,
-     "test_abs_error": 213.8026463815895,
+     "model": "weekday_average",
+     "validation_wape": 0.2080883846075744,
+     "test_abs_error": 207.61904761904762,
      "baseline_test_abs_error": 200.0
     },
     {
@@ -835,17 +835,17 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.2918451428977492,
-     "test_abs_error": 205.00655710953322,
+     "validation_wape": 0.2083587578030386,
+     "test_abs_error": 208.23650848759348,
      "baseline_test_abs_error": 226.0
     },
     {
      "sku_code": "SKU-038",
      "location_code": "WH-01",
      "demand_class": "smooth",
-     "model": "weekday_trend",
-     "validation_wape": 0.21543369449867195,
-     "test_abs_error": 244.81658821291518,
+     "model": "weekday_average",
+     "validation_wape": 0.18392342527789213,
+     "test_abs_error": 282.7142857142857,
      "baseline_test_abs_error": 287.0
     },
     {
@@ -853,8 +853,8 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.18667872812708444,
-     "test_abs_error": 518.4668120977298,
+     "validation_wape": 0.133691578156961,
+     "test_abs_error": 462.1969076470889,
      "baseline_test_abs_error": 509.0
     },
     {
@@ -862,8 +862,8 @@
      "location_code": "WH-01",
      "demand_class": "smooth",
      "model": "weekday_average",
-     "validation_wape": 0.23855366889023652,
-     "test_abs_error": 57.75,
+     "validation_wape": 0.23754789272030652,
+     "test_abs_error": 60.92857142857143,
      "baseline_test_abs_error": 71.0
     },
     {
@@ -871,8 +871,8 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.2168507045557778,
-     "test_abs_error": 73.44754711569027,
+     "validation_wape": 0.20564257084420456,
+     "test_abs_error": 72.20186757313687,
      "baseline_test_abs_error": 120.0
     },
     {
@@ -880,26 +880,26 @@
      "location_code": "WH-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.2591099624867115,
-     "test_abs_error": 111.8326611020016,
+     "validation_wape": 0.24295546532334586,
+     "test_abs_error": 118.76269350844265,
      "baseline_test_abs_error": 150.0
     },
     {
      "sku_code": "SKU-040",
      "location_code": "WH-02",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.2224060960591133,
-     "test_abs_error": 113.85714285714286,
+     "model": "weekday_trend",
+     "validation_wape": 0.19655822479162774,
+     "test_abs_error": 103.24311682533319,
      "baseline_test_abs_error": 100.0
     },
     {
      "sku_code": "SKU-041",
      "location_code": "WH-01",
      "demand_class": "smooth",
-     "model": "croston_sba",
-     "validation_wape": 0.3607211796161576,
-     "test_abs_error": 139.66290058207846,
+     "model": "weekday_trend",
+     "validation_wape": 0.30822404455778785,
+     "test_abs_error": 138.1739736349114,
      "baseline_test_abs_error": 161.0
     },
     {
@@ -907,17 +907,17 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.22063025628799468,
-     "test_abs_error": 309.14065550559394,
+     "validation_wape": 0.19568155141938626,
+     "test_abs_error": 292.3094685371797,
      "baseline_test_abs_error": 294.0
     },
     {
      "sku_code": "SKU-042",
      "location_code": "WH-01",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.280813097866078,
-     "test_abs_error": 58.25,
+     "model": "weekday_trend",
+     "validation_wape": 0.2844646667043776,
+     "test_abs_error": 58.094805486478094,
      "baseline_test_abs_error": 76.0
     },
     {
@@ -925,17 +925,17 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_average",
-     "validation_wape": 0.3445950402321593,
-     "test_abs_error": 46.25,
+     "validation_wape": 0.34470260223048327,
+     "test_abs_error": 46.46428571428571,
      "baseline_test_abs_error": 75.0
     },
     {
      "sku_code": "SKU-043",
      "location_code": "WH-01",
      "demand_class": "smooth",
-     "model": "weekday_trend",
-     "validation_wape": 0.217171171567358,
-     "test_abs_error": 223.11399693893748,
+     "model": "weekday_average",
+     "validation_wape": 0.1654294120837401,
+     "test_abs_error": 245.0,
      "baseline_test_abs_error": 283.0
     },
     {
@@ -943,7 +943,7 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.27781584847749824,
+     "validation_wape": 0.13788067564298048,
      "test_abs_error": 376.95939299701286,
      "baseline_test_abs_error": 453.0
     },
@@ -988,8 +988,8 @@
      "location_code": "WH-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.21145314789876446,
-     "test_abs_error": 316.23998255325705,
+     "validation_wape": 0.1602596161493845,
+     "test_abs_error": 401.0135240967929,
      "baseline_test_abs_error": 459.0
     },
     {
@@ -997,8 +997,8 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.254821623374001,
-     "test_abs_error": 111.413473903213,
+     "validation_wape": 0.2216324277162328,
+     "test_abs_error": 109.66168089761032,
      "baseline_test_abs_error": 146.0
     },
     {
@@ -1006,8 +1006,8 @@
      "location_code": "WH-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.20164076784250054,
-     "test_abs_error": 247.31692514866154,
+     "validation_wape": 0.15114825090204653,
+     "test_abs_error": 145.56785645479468,
      "baseline_test_abs_error": 162.0
     },
     {
@@ -1015,8 +1015,8 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_average",
-     "validation_wape": 0.272307184838671,
-     "test_abs_error": 147.05952380952382,
+     "validation_wape": 0.1869091067083768,
+     "test_abs_error": 129.96666666666667,
      "baseline_test_abs_error": 442.0
     },
     {
@@ -1041,9 +1041,9 @@
      "sku_code": "SKU-049",
      "location_code": "WH-01",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.18977919036467047,
-     "test_abs_error": 364.05357142857144,
+     "model": "weekday_trend",
+     "validation_wape": 0.1433425606889428,
+     "test_abs_error": 396.53701612427574,
      "baseline_test_abs_error": 454.0
     },
     {
@@ -1051,8 +1051,8 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.24949779050112134,
-     "test_abs_error": 97.26994169884077,
+     "validation_wape": 0.2431148669519137,
+     "test_abs_error": 95.83698892281699,
      "baseline_test_abs_error": 108.0
     },
     {
@@ -1060,8 +1060,8 @@
      "location_code": "WH-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.23031453513242023,
-     "test_abs_error": 141.29326729363308,
+     "validation_wape": 0.22493743989274156,
+     "test_abs_error": 119.66659764481432,
      "baseline_test_abs_error": 131.0
     },
     {
@@ -1069,8 +1069,8 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.2098057790275022,
-     "test_abs_error": 202.5027483961465,
+     "validation_wape": 0.20992548802400962,
+     "test_abs_error": 179.3992035559123,
      "baseline_test_abs_error": 193.0
     },
     {
@@ -1078,35 +1078,35 @@
      "location_code": "WH-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.23274435420336145,
-     "test_abs_error": 83.78608824414022,
+     "validation_wape": 0.22973185541455218,
+     "test_abs_error": 65.89137898050276,
      "baseline_test_abs_error": 109.0
     },
     {
      "sku_code": "SKU-051",
      "location_code": "WH-02",
      "demand_class": "smooth",
-     "model": "weekday_trend",
-     "validation_wape": 0.1665536631671779,
-     "test_abs_error": 305.7332820549051,
+     "model": "weekday_average",
+     "validation_wape": 0.14783795588556453,
+     "test_abs_error": 241.63333333333333,
      "baseline_test_abs_error": 251.0
     },
     {
      "sku_code": "SKU-052",
      "location_code": "WH-01",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.22727604318646047,
-     "test_abs_error": 257.0,
+     "model": "weekday_trend",
+     "validation_wape": 0.15572362456380318,
+     "test_abs_error": 251.78309933284814,
      "baseline_test_abs_error": 638.0
     },
     {
      "sku_code": "SKU-052",
      "location_code": "WH-02",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.37670783692206794,
-     "test_abs_error": 113.0,
+     "model": "weekday_trend",
+     "validation_wape": 0.3058193398620386,
+     "test_abs_error": 81.12207542885092,
      "baseline_test_abs_error": 263.0
     },
     {
@@ -1149,9 +1149,9 @@
      "sku_code": "SKU-055",
      "location_code": "WH-01",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.21347665279704114,
-     "test_abs_error": 123.44642857142857,
+     "model": "weekday_trend",
+     "validation_wape": 0.18695290057906613,
+     "test_abs_error": 121.81839586833135,
      "baseline_test_abs_error": 168.0
     },
     {
@@ -1159,8 +1159,8 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_average",
-     "validation_wape": 0.22491507469773897,
-     "test_abs_error": 207.71428571428572,
+     "validation_wape": 0.13334738946414906,
+     "test_abs_error": 253.88095238095238,
      "baseline_test_abs_error": 271.0
     },
     {
@@ -1168,8 +1168,8 @@
      "location_code": "WH-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.22999328772423355,
-     "test_abs_error": 132.47511133274065,
+     "validation_wape": 0.21594952524975622,
+     "test_abs_error": 171.86681493506774,
      "baseline_test_abs_error": 213.0
     },
     {
@@ -1177,8 +1177,8 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.19290569884470166,
-     "test_abs_error": 208.16830788952606,
+     "validation_wape": 0.17574541161132148,
+     "test_abs_error": 187.3279643296289,
      "baseline_test_abs_error": 190.0
     },
     {
@@ -1222,7 +1222,7 @@
      "location_code": "WH-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.1607724166084427,
+     "validation_wape": 0.15187226999736944,
      "test_abs_error": 256.6510101895406,
      "baseline_test_abs_error": 364.0
     },
@@ -1231,7 +1231,7 @@
      "location_code": "WH-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.13872022274995863,
+     "validation_wape": 0.13906679209597345,
      "test_abs_error": 188.87765885572827,
      "baseline_test_abs_error": 308.0
     },
@@ -1255,7 +1255,7 @@
     }
    ],
    "skipped": [],
-   "runtime_seconds": 0.5
+   "runtime_seconds": 0.8
   },
   "saffron-kitchens": {
    "horizon": 28,
@@ -1267,22 +1267,22 @@
      "series": 120,
      "days": 2959,
      "actual": 88408.0,
-     "abs_error": 19750.292406005166,
-     "signed_error": 2006.739410273569,
-     "period_abs_error": 9709.277483358366,
-     "period_error": 0.10982351691428792,
-     "wape": 0.22339938021451866,
-     "bias": 0.022698617888353645,
-     "mae": 6.674651032783091,
-     "mase": 0.854833341240602,
+     "abs_error": 18126.145683454397,
+     "signed_error": -3811.608030038417,
+     "period_abs_error": 8108.6280026253235,
+     "period_error": 0.0917182608205742,
+     "wape": 0.20502834227054562,
+     "bias": -0.04311383619172945,
+     "mae": 6.125767382039337,
+     "mase": 0.8072864324873381,
      "range": {
       "days": 2959,
-      "inside": 2509,
-      "below": 244,
-      "above": 206,
-      "coverage": 0.8479215951334911,
-      "width": 26.53031463332226,
-      "pinball": 2.287824299087816
+      "inside": 2453,
+      "below": 147,
+      "above": 359,
+      "coverage": 0.828996282527881,
+      "width": 18.970541399121338,
+      "pinball": 2.0278677528136893
      }
     },
     "seasonal_naive": {
@@ -1314,22 +1314,22 @@
       "series": 90,
       "days": 2156,
       "actual": 87644.0,
-      "abs_error": 18362.588842805868,
-      "signed_error": 1874.893853682396,
-      "period_abs_error": 9376.471874373328,
-      "period_error": 0.10698361410220127,
-      "wape": 0.20951335907541724,
-      "bias": 0.02139215295607681,
-      "mae": 8.5169707063107,
-      "mase": 0.8167302032615628,
+      "abs_error": 16738.4421202551,
+      "signed_error": -3943.4535866295905,
+      "period_abs_error": 7775.822393640287,
+      "period_error": 0.08872053299302049,
+      "wape": 0.19098217927359656,
+      "bias": -0.04499399373179671,
+      "mae": 7.763655899932791,
+      "mase": 0.7533343249238776,
       "range": {
        "days": 2156,
-       "inside": 1769,
-       "below": 244,
-       "above": 143,
-       "coverage": 0.8205009276437848,
-       "width": 34.112120129870235,
-       "pinball": 2.93246513936347
+       "inside": 1713,
+       "below": 147,
+       "above": 296,
+       "coverage": 0.7945269016697588,
+       "width": 23.736717068645657,
+       "pinball": 2.5756880426913353
       }
      },
      "seasonal_naive": {
@@ -1403,17 +1403,17 @@
     }
    },
    "outcomes": {
-    "selected_wins": 87,
-    "baseline_wins": 30,
-    "ties": 3
+    "selected_wins": 98,
+    "baseline_wins": 21,
+    "ties": 1
    },
    "models": {
-    "weekday_trend": 46,
-    "weekday_average": 38,
-    "croston_sba": 17,
-    "ses": 11,
+    "weekday_trend": 69,
+    "weekday_average": 20,
+    "croston_sba": 16,
+    "ses": 9,
     "moving_average": 5,
-    "seasonal_naive": 3
+    "seasonal_naive": 1
    },
    "series": [
     {
@@ -1438,9 +1438,9 @@
      "sku_code": "SKU-002",
      "location_code": "KT-01",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.21911855194339042,
-     "test_abs_error": 154.57142857142856,
+     "model": "weekday_trend",
+     "validation_wape": 0.21832457965577157,
+     "test_abs_error": 156.0403823731259,
      "baseline_test_abs_error": 205.0
     },
     {
@@ -1448,7 +1448,7 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "weekday_average",
-     "validation_wape": 0.12402302418103327,
+     "validation_wape": 0.16065432690951156,
      "test_abs_error": 383.01785714285717,
      "baseline_test_abs_error": 421.0
     },
@@ -1475,7 +1475,7 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.16678656762941052,
+     "validation_wape": 0.16238760415521156,
      "test_abs_error": 163.8104942404069,
      "baseline_test_abs_error": 166.0
     },
@@ -1483,9 +1483,9 @@
      "sku_code": "SKU-004",
      "location_code": "KT-02",
      "demand_class": "smooth",
-     "model": "weekday_trend",
-     "validation_wape": 0.2635450301638388,
-     "test_abs_error": 95.8465555587139,
+     "model": "weekday_average",
+     "validation_wape": 0.27414285714285713,
+     "test_abs_error": 94.875,
      "baseline_test_abs_error": 129.0
     },
     {
@@ -1493,8 +1493,8 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.15991774084523072,
-     "test_abs_error": 285.28686157907555,
+     "validation_wape": 0.14207491391010688,
+     "test_abs_error": 282.60987601949563,
      "baseline_test_abs_error": 353.0
     },
     {
@@ -1502,8 +1502,8 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "weekday_average",
-     "validation_wape": 0.255119558553035,
-     "test_abs_error": 127.44047619047619,
+     "validation_wape": 0.2413510903866987,
+     "test_abs_error": 114.78095238095239,
      "baseline_test_abs_error": 109.0
     },
     {
@@ -1511,8 +1511,8 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_average",
-     "validation_wape": 0.33231348552600615,
-     "test_abs_error": 52.57142857142857,
+     "validation_wape": 0.3364379522916108,
+     "test_abs_error": 51.285714285714285,
      "baseline_test_abs_error": 53.0
     },
     {
@@ -1520,8 +1520,8 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.18686030914303658,
-     "test_abs_error": 152.75058784501113,
+     "validation_wape": 0.17645642580961585,
+     "test_abs_error": 134.2381948089764,
      "baseline_test_abs_error": 164.0
     },
     {
@@ -1529,8 +1529,8 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.19008810872209755,
-     "test_abs_error": 194.47731632876508,
+     "validation_wape": 0.15340353882370278,
+     "test_abs_error": 179.19618265057986,
      "baseline_test_abs_error": 289.0
     },
     {
@@ -1538,8 +1538,8 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.24262321406894582,
-     "test_abs_error": 112.82447517257482,
+     "validation_wape": 0.20050338589738634,
+     "test_abs_error": 117.85626438162332,
      "baseline_test_abs_error": 122.0
     },
     {
@@ -1547,8 +1547,8 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_average",
-     "validation_wape": 0.20809964628278257,
-     "test_abs_error": 469.42857142857144,
+     "validation_wape": 0.14501973009787814,
+     "test_abs_error": 252.33333333333334,
      "baseline_test_abs_error": 228.0
     },
     {
@@ -1556,8 +1556,8 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.19765102770404003,
-     "test_abs_error": 403.51725894311704,
+     "validation_wape": 0.13155326745924395,
+     "test_abs_error": 383.20524649986237,
      "baseline_test_abs_error": 676.0
     },
     {
@@ -1600,9 +1600,9 @@
      "sku_code": "SKU-011",
      "location_code": "KT-01",
      "demand_class": "smooth",
-     "model": "moving_average",
-     "validation_wape": 0.33675078864353314,
-     "test_abs_error": 220.57142857142858,
+     "model": "weekday_trend",
+     "validation_wape": 0.2368356944941843,
+     "test_abs_error": 160.5962909949903,
      "baseline_test_abs_error": 578.0
     },
     {
@@ -1610,17 +1610,17 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.21981815926012177,
-     "test_abs_error": 120.47075510673545,
+     "validation_wape": 0.2123250738732625,
+     "test_abs_error": 124.07021433926415,
      "baseline_test_abs_error": 212.0
     },
     {
      "sku_code": "SKU-012",
      "location_code": "KT-01",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.3069143223846194,
-     "test_abs_error": 174.1904761904762,
+     "model": "weekday_trend",
+     "validation_wape": 0.16022301612081602,
+     "test_abs_error": 156.39503566704244,
      "baseline_test_abs_error": 143.0
     },
     {
@@ -1628,8 +1628,8 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "weekday_average",
-     "validation_wape": 0.3089921208806789,
-     "test_abs_error": 195.39285714285717,
+     "validation_wape": 0.15586792278988346,
+     "test_abs_error": 244.05,
      "baseline_test_abs_error": 216.0
     },
     {
@@ -1655,17 +1655,17 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.3001226508508877,
-     "test_abs_error": 259.3424094552098,
+     "validation_wape": 0.1452040917539836,
+     "test_abs_error": 252.71460481941853,
      "baseline_test_abs_error": 257.0
     },
     {
      "sku_code": "SKU-014",
      "location_code": "KT-02",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.24814903272032482,
-     "test_abs_error": 214.0,
+     "model": "weekday_trend",
+     "validation_wape": 0.1713047469036783,
+     "test_abs_error": 214.27011877819746,
      "baseline_test_abs_error": 230.0
     },
     {
@@ -1673,7 +1673,7 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_average",
-     "validation_wape": 0.2041498203054807,
+     "validation_wape": 0.21067111540375216,
      "test_abs_error": 69.25,
      "baseline_test_abs_error": 63.0
     },
@@ -1681,9 +1681,9 @@
      "sku_code": "SKU-015",
      "location_code": "KT-02",
      "demand_class": "smooth",
-     "model": "seasonal_naive",
-     "validation_wape": 0.22345253222000364,
-     "test_abs_error": 187.0,
+     "model": "weekday_trend",
+     "validation_wape": 0.13348287484603055,
+     "test_abs_error": 181.57944214395116,
      "baseline_test_abs_error": 187.0
     },
     {
@@ -1691,7 +1691,7 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.23523973226533693,
+     "validation_wape": 0.21070344191706844,
      "test_abs_error": 163.84500762193025,
      "baseline_test_abs_error": 179.0
     },
@@ -1699,27 +1699,27 @@
      "sku_code": "SKU-016",
      "location_code": "KT-02",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.12040412293381936,
-     "test_abs_error": 433.75,
+     "model": "weekday_trend",
+     "validation_wape": 0.12266392410761302,
+     "test_abs_error": 437.14092691565247,
      "baseline_test_abs_error": 506.0
     },
     {
      "sku_code": "SKU-017",
      "location_code": "KT-01",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.2221749006246451,
-     "test_abs_error": 267.0,
+     "model": "weekday_trend",
+     "validation_wape": 0.16552967430667367,
+     "test_abs_error": 158.00636105686323,
      "baseline_test_abs_error": 250.0
     },
     {
      "sku_code": "SKU-017",
      "location_code": "KT-02",
      "demand_class": "smooth",
-     "model": "seasonal_naive",
-     "validation_wape": 0.2528991971454059,
-     "test_abs_error": 212.0,
+     "model": "weekday_trend",
+     "validation_wape": 0.19756948449740236,
+     "test_abs_error": 142.15289439315254,
      "baseline_test_abs_error": 212.0
     },
     {
@@ -1744,9 +1744,9 @@
      "sku_code": "SKU-019",
      "location_code": "KT-01",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.2926902167783267,
-     "test_abs_error": 174.39285714285714,
+     "model": "weekday_trend",
+     "validation_wape": 0.21500265233604146,
+     "test_abs_error": 118.609034677399,
      "baseline_test_abs_error": 197.0
     },
     {
@@ -1754,7 +1754,7 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "seasonal_naive",
-     "validation_wape": 0.2574412532637076,
+     "validation_wape": 0.16060961313012895,
      "test_abs_error": 165.0,
      "baseline_test_abs_error": 165.0
     },
@@ -1762,9 +1762,9 @@
      "sku_code": "SKU-020",
      "location_code": "KT-01",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.33338924442609413,
-     "test_abs_error": 116.51785714285714,
+     "model": "weekday_trend",
+     "validation_wape": 0.243313946621718,
+     "test_abs_error": 121.55980141501232,
      "baseline_test_abs_error": 477.0
     },
     {
@@ -1772,8 +1772,8 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.1797241814680861,
-     "test_abs_error": 612.7013999593754,
+     "validation_wape": 0.14097992939873452,
+     "test_abs_error": 426.7100195870553,
      "baseline_test_abs_error": 1269.0
     },
     {
@@ -1781,8 +1781,8 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.16128206330041547,
-     "test_abs_error": 307.49806366244167,
+     "validation_wape": 0.13916273510621532,
+     "test_abs_error": 312.39376292991466,
      "baseline_test_abs_error": 349.0
     },
     {
@@ -1790,17 +1790,17 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.21396926962348403,
-     "test_abs_error": 265.5750160896812,
+     "validation_wape": 0.16147976646249024,
+     "test_abs_error": 239.6581341777826,
      "baseline_test_abs_error": 274.0
     },
     {
      "sku_code": "SKU-022",
      "location_code": "KT-01",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.11845761381475668,
-     "test_abs_error": 248.2142857142857,
+     "model": "weekday_trend",
+     "validation_wape": 0.11936638090634102,
+     "test_abs_error": 244.72011706179882,
      "baseline_test_abs_error": 301.0
     },
     {
@@ -1808,7 +1808,7 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.15823405333693216,
+     "validation_wape": 0.16098967536965667,
      "test_abs_error": 323.65939708715007,
      "baseline_test_abs_error": 330.0
     },
@@ -1816,18 +1816,18 @@
      "sku_code": "SKU-023",
      "location_code": "KT-01",
      "demand_class": "smooth",
-     "model": "ses",
-     "validation_wape": 0.22773462356551386,
-     "test_abs_error": 140.71542565786643,
+     "model": "weekday_average",
+     "validation_wape": 0.2038153786104606,
+     "test_abs_error": 110.57142857142857,
      "baseline_test_abs_error": 148.0
     },
     {
      "sku_code": "SKU-023",
      "location_code": "KT-02",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.22917779677315953,
-     "test_abs_error": 210.21428571428572,
+     "model": "weekday_trend",
+     "validation_wape": 0.18690129615241993,
+     "test_abs_error": 159.97886591465982,
      "baseline_test_abs_error": 201.0
     },
     {
@@ -1835,7 +1835,7 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.15930611982732903,
+     "validation_wape": 0.1711340715145555,
      "test_abs_error": 127.09178181153999,
      "baseline_test_abs_error": 207.0
     },
@@ -1844,7 +1844,7 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.1671379479595367,
+     "validation_wape": 0.14624709392644308,
      "test_abs_error": 73.02722402899526,
      "baseline_test_abs_error": 97.0
     },
@@ -1853,7 +1853,7 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.23694352388123038,
+     "validation_wape": 0.24252583537749345,
      "test_abs_error": 119.76987001257974,
      "baseline_test_abs_error": 157.0
     },
@@ -1862,7 +1862,7 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.18596834330296014,
+     "validation_wape": 0.18084773851802405,
      "test_abs_error": 115.75656534640223,
      "baseline_test_abs_error": 131.0
     },
@@ -1907,8 +1907,8 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_average",
-     "validation_wape": 0.24758454106280192,
-     "test_abs_error": 125.25,
+     "validation_wape": 0.23161421431317628,
+     "test_abs_error": 113.33333333333333,
      "baseline_test_abs_error": 129.0
     },
     {
@@ -1916,17 +1916,17 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.24191545837295667,
-     "test_abs_error": 394.8865459647955,
+     "validation_wape": 0.13947574161725182,
+     "test_abs_error": 368.6023115738371,
      "baseline_test_abs_error": 425.0
     },
     {
      "sku_code": "SKU-029",
      "location_code": "KT-01",
      "demand_class": "smooth",
-     "model": "weekday_trend",
-     "validation_wape": 0.24388075102365084,
-     "test_abs_error": 197.02297913745716,
+     "model": "weekday_average",
+     "validation_wape": 0.18949988035415172,
+     "test_abs_error": 321.42857142857144,
      "baseline_test_abs_error": 279.0
     },
     {
@@ -1934,17 +1934,17 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.20653738972627364,
-     "test_abs_error": 180.31311288420142,
+     "validation_wape": 0.17228777594015462,
+     "test_abs_error": 178.87155711864685,
      "baseline_test_abs_error": 224.0
     },
     {
      "sku_code": "SKU-030",
      "location_code": "KT-01",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.1830109968616845,
-     "test_abs_error": 186.79761904761907,
+     "model": "weekday_trend",
+     "validation_wape": 0.16602452494771416,
+     "test_abs_error": 169.04720294673152,
      "baseline_test_abs_error": 222.0
     },
     {
@@ -1952,8 +1952,8 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "croston_sba",
-     "validation_wape": 0.3017480683411448,
-     "test_abs_error": 59.611112046170355,
+     "validation_wape": 0.2756073529773392,
+     "test_abs_error": 63.56900803926048,
      "baseline_test_abs_error": 69.0
     },
     {
@@ -1961,17 +1961,17 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.19645628992775782,
-     "test_abs_error": 203.40976930263045,
+     "validation_wape": 0.12706347007755975,
+     "test_abs_error": 222.05179783242818,
      "baseline_test_abs_error": 309.0
     },
     {
      "sku_code": "SKU-031",
      "location_code": "KT-02",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.27468984655566436,
-     "test_abs_error": 229.07142857142856,
+     "model": "weekday_trend",
+     "validation_wape": 0.1908213832961808,
+     "test_abs_error": 141.5679315868636,
      "baseline_test_abs_error": 164.0
     },
     {
@@ -1997,8 +1997,8 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.2540176281165354,
-     "test_abs_error": 136.56501863327895,
+     "validation_wape": 0.13859750063470483,
+     "test_abs_error": 161.7676889568463,
      "baseline_test_abs_error": 298.0
     },
     {
@@ -2006,26 +2006,26 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.22417558516497152,
-     "test_abs_error": 71.70977196910667,
+     "validation_wape": 0.16304875935637017,
+     "test_abs_error": 64.01675988361995,
      "baseline_test_abs_error": 53.0
     },
     {
      "sku_code": "SKU-034",
      "location_code": "KT-01",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.21381898097786142,
-     "test_abs_error": 269.5,
+     "model": "weekday_trend",
+     "validation_wape": 0.16610767064343163,
+     "test_abs_error": 261.55722306847184,
      "baseline_test_abs_error": 324.0
     },
     {
      "sku_code": "SKU-034",
      "location_code": "KT-02",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.1892238152818564,
-     "test_abs_error": 189.28571428571428,
+     "model": "weekday_trend",
+     "validation_wape": 0.171652101009643,
+     "test_abs_error": 179.61373631254196,
      "baseline_test_abs_error": 274.0
     },
     {
@@ -2033,8 +2033,8 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.2515333749817793,
-     "test_abs_error": 111.69883629564312,
+     "validation_wape": 0.2342023702858037,
+     "test_abs_error": 113.30288283692434,
      "baseline_test_abs_error": 163.0
     },
     {
@@ -2042,8 +2042,8 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.3221609240524491,
-     "test_abs_error": 93.14733060873228,
+     "validation_wape": 0.31024885176211486,
+     "test_abs_error": 90.4560209457385,
      "baseline_test_abs_error": 110.0
     },
     {
@@ -2086,9 +2086,9 @@
      "sku_code": "SKU-038",
      "location_code": "KT-01",
      "demand_class": "smooth",
-     "model": "weekday_trend",
-     "validation_wape": 0.21699766308854995,
-     "test_abs_error": 110.00943407864212,
+     "model": "weekday_average",
+     "validation_wape": 0.20850143651812456,
+     "test_abs_error": 103.5,
      "baseline_test_abs_error": 140.0
     },
     {
@@ -2096,7 +2096,7 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "weekday_average",
-     "validation_wape": 0.20632472409564684,
+     "validation_wape": 0.20089285714285715,
      "test_abs_error": 142.94642857142856,
      "baseline_test_abs_error": 169.0
     },
@@ -2104,18 +2104,18 @@
      "sku_code": "SKU-039",
      "location_code": "KT-01",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.2562852744997435,
-     "test_abs_error": 231.5,
+     "model": "weekday_trend",
+     "validation_wape": 0.16247359641554746,
+     "test_abs_error": 126.99506601771803,
      "baseline_test_abs_error": 200.0
     },
     {
      "sku_code": "SKU-039",
      "location_code": "KT-02",
      "demand_class": "smooth",
-     "model": "ses",
-     "validation_wape": 0.29479076537089005,
-     "test_abs_error": 58.013349691075774,
+     "model": "moving_average",
+     "validation_wape": 0.27622119815668206,
+     "test_abs_error": 58.07142857142857,
      "baseline_test_abs_error": 73.0
     },
     {
@@ -2123,8 +2123,8 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.18388554343504554,
-     "test_abs_error": 206.83362296315244,
+     "validation_wape": 0.15756348444807677,
+     "test_abs_error": 214.55279987507024,
      "baseline_test_abs_error": 313.0
     },
     {
@@ -2132,8 +2132,8 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.30608324488447436,
-     "test_abs_error": 71.34270971515342,
+     "validation_wape": 0.22023963450112702,
+     "test_abs_error": 70.9240996256937,
      "baseline_test_abs_error": 83.0
     },
     {
@@ -2141,8 +2141,8 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.2271475166105669,
-     "test_abs_error": 275.4352418773862,
+     "validation_wape": 0.16685845205875652,
+     "test_abs_error": 162.87143416476206,
      "baseline_test_abs_error": 622.0
     },
     {
@@ -2150,8 +2150,8 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.21591004361736768,
-     "test_abs_error": 283.7166967187223,
+     "validation_wape": 0.17180834059386646,
+     "test_abs_error": 212.0608808193069,
      "baseline_test_abs_error": 713.0
     },
     {
@@ -2177,26 +2177,26 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_average",
-     "validation_wape": 0.18524043524043524,
-     "test_abs_error": 334.0,
+     "validation_wape": 0.15195170156259652,
+     "test_abs_error": 182.33333333333331,
      "baseline_test_abs_error": 363.0
     },
     {
      "sku_code": "SKU-043",
      "location_code": "KT-02",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.23577351203998181,
-     "test_abs_error": 327.67857142857144,
+     "model": "weekday_trend",
+     "validation_wape": 0.138713797345555,
+     "test_abs_error": 253.68652050002447,
      "baseline_test_abs_error": 275.0
     },
     {
      "sku_code": "SKU-044",
      "location_code": "KT-01",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.1347695390781563,
-     "test_abs_error": 199.67857142857142,
+     "model": "weekday_trend",
+     "validation_wape": 0.1389835830401316,
+     "test_abs_error": 192.9144245654352,
      "baseline_test_abs_error": 242.0
     },
     {
@@ -2204,7 +2204,7 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.15094270364865656,
+     "validation_wape": 0.1483417281299925,
      "test_abs_error": 211.40814462864532,
      "baseline_test_abs_error": 292.0
     },
@@ -2213,17 +2213,17 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.2062845697897916,
-     "test_abs_error": 159.58126145267295,
+     "validation_wape": 0.164111989680109,
+     "test_abs_error": 181.52289904826705,
      "baseline_test_abs_error": 250.0
     },
     {
      "sku_code": "SKU-045",
      "location_code": "KT-02",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.2938486776514945,
-     "test_abs_error": 214.0,
+     "model": "weekday_trend",
+     "validation_wape": 0.19061871524942187,
+     "test_abs_error": 119.89883984911158,
      "baseline_test_abs_error": 196.0
     },
     {
@@ -2231,8 +2231,8 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.18905072189886366,
-     "test_abs_error": 177.44674855274565,
+     "validation_wape": 0.19708793346405007,
+     "test_abs_error": 194.05269719060271,
      "baseline_test_abs_error": 290.0
     },
     {
@@ -2240,8 +2240,8 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.17722459966088935,
-     "test_abs_error": 278.95147866422656,
+     "validation_wape": 0.16220469668967513,
+     "test_abs_error": 275.9440763789092,
      "baseline_test_abs_error": 485.0
     },
     {
@@ -2267,7 +2267,7 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_average",
-     "validation_wape": 0.2418001525553013,
+     "validation_wape": 0.2308313155770783,
      "test_abs_error": 67.71428571428572,
      "baseline_test_abs_error": 95.0
     },
@@ -2275,9 +2275,9 @@
      "sku_code": "SKU-048",
      "location_code": "KT-02",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.2515461046954687,
-     "test_abs_error": 149.03571428571428,
+     "model": "ses",
+     "validation_wape": 0.19906021067243623,
+     "test_abs_error": 149.25679261356998,
      "baseline_test_abs_error": 188.0
     },
     {
@@ -2285,8 +2285,8 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.23854502342337977,
-     "test_abs_error": 111.91720618659005,
+     "validation_wape": 0.23895207853465153,
+     "test_abs_error": 112.30339654998909,
      "baseline_test_abs_error": 179.0
     },
     {
@@ -2294,8 +2294,8 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "weekday_average",
-     "validation_wape": 0.23599944552259494,
-     "test_abs_error": 292.75,
+     "validation_wape": 0.18285167040183456,
+     "test_abs_error": 171.16666666666666,
      "baseline_test_abs_error": 650.0
     },
     {
@@ -2303,8 +2303,8 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.262851559356011,
-     "test_abs_error": 310.9677020500019,
+     "validation_wape": 0.18155796609651767,
+     "test_abs_error": 373.1952734672292,
      "baseline_test_abs_error": 461.0
     },
     {
@@ -2312,8 +2312,8 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.27678694913812696,
-     "test_abs_error": 161.34313508869567,
+     "validation_wape": 0.20830106083496186,
+     "test_abs_error": 159.33475159921773,
      "baseline_test_abs_error": 224.0
     },
     {
@@ -2321,7 +2321,7 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.1690117368025475,
+     "validation_wape": 0.16724594362556008,
      "test_abs_error": 116.973308385482,
      "baseline_test_abs_error": 170.0
     },
@@ -2329,9 +2329,9 @@
      "sku_code": "SKU-051",
      "location_code": "KT-02",
      "demand_class": "smooth",
-     "model": "weekday_trend",
-     "validation_wape": 0.21527277584920854,
-     "test_abs_error": 75.97498345296736,
+     "model": "weekday_average",
+     "validation_wape": 0.22544397296872543,
+     "test_abs_error": 79.91071428571428,
      "baseline_test_abs_error": 100.0
     },
     {
@@ -2339,8 +2339,8 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.15705358321824037,
-     "test_abs_error": 229.60013325185565,
+     "validation_wape": 0.13938779189391998,
+     "test_abs_error": 204.18006208367558,
      "baseline_test_abs_error": 226.0
     },
     {
@@ -2348,8 +2348,8 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.21456529761535892,
-     "test_abs_error": 200.2455703886742,
+     "validation_wape": 0.14531138612206412,
+     "test_abs_error": 220.75086826823787,
      "baseline_test_abs_error": 532.0
     },
     {
@@ -2374,18 +2374,18 @@
      "sku_code": "SKU-054",
      "location_code": "KT-01",
      "demand_class": "smooth",
-     "model": "ses",
-     "validation_wape": 0.30654049387027965,
-     "test_abs_error": 105.39616156528217,
+     "model": "weekday_trend",
+     "validation_wape": 0.20317212907074736,
+     "test_abs_error": 77.96776404902342,
      "baseline_test_abs_error": 126.0
     },
     {
      "sku_code": "SKU-054",
      "location_code": "KT-02",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.22817985774818403,
-     "test_abs_error": 119.0,
+     "model": "weekday_trend",
+     "validation_wape": 0.18270052660736902,
+     "test_abs_error": 113.3248236291165,
      "baseline_test_abs_error": 134.0
     },
     {
@@ -2393,7 +2393,7 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.16273388651553122,
+     "validation_wape": 0.16314421399705833,
      "test_abs_error": 525.6362881288154,
      "baseline_test_abs_error": 598.0
     },
@@ -2401,9 +2401,9 @@
      "sku_code": "SKU-055",
      "location_code": "KT-02",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.18125136731568586,
-     "test_abs_error": 283.125,
+     "model": "weekday_trend",
+     "validation_wape": 0.15788746698943615,
+     "test_abs_error": 283.70236016108066,
      "baseline_test_abs_error": 296.0
     },
     {
@@ -2411,8 +2411,8 @@
      "location_code": "KT-01",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.19868378766354164,
-     "test_abs_error": 287.86341888582785,
+     "validation_wape": 0.14657287693964918,
+     "test_abs_error": 286.3774277614839,
      "baseline_test_abs_error": 377.0
     },
     {
@@ -2420,26 +2420,26 @@
      "location_code": "KT-02",
      "demand_class": "smooth",
      "model": "weekday_trend",
-     "validation_wape": 0.18814088829871736,
-     "test_abs_error": 290.0361105379166,
+     "validation_wape": 0.1431744076191847,
+     "test_abs_error": 177.39744984716623,
      "baseline_test_abs_error": 206.0
     },
     {
      "sku_code": "SKU-057",
      "location_code": "KT-01",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.19285214585534394,
-     "test_abs_error": 204.14285714285714,
+     "model": "weekday_trend",
+     "validation_wape": 0.17203164466201007,
+     "test_abs_error": 228.94218110664855,
      "baseline_test_abs_error": 311.0
     },
     {
      "sku_code": "SKU-057",
      "location_code": "KT-02",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.2548298298298298,
-     "test_abs_error": 302.5,
+     "model": "weekday_trend",
+     "validation_wape": 0.1471161124883321,
+     "test_abs_error": 362.6197259909093,
      "baseline_test_abs_error": 363.0
     },
     {
@@ -2464,18 +2464,18 @@
      "sku_code": "SKU-059",
      "location_code": "KT-01",
      "demand_class": "smooth",
-     "model": "weekday_average",
-     "validation_wape": 0.23393922786505908,
-     "test_abs_error": 360.2857142857143,
+     "model": "weekday_trend",
+     "validation_wape": 0.17478016278249756,
+     "test_abs_error": 292.82720633562514,
      "baseline_test_abs_error": 338.0
     },
     {
      "sku_code": "SKU-059",
      "location_code": "KT-02",
      "demand_class": "smooth",
-     "model": "croston_sba",
-     "validation_wape": 0.24621256428400373,
-     "test_abs_error": 175.54675645448523,
+     "model": "weekday_trend",
+     "validation_wape": 0.21914888906831753,
+     "test_abs_error": 156.93255368695225,
      "baseline_test_abs_error": 167.0
     },
     {
@@ -2498,7 +2498,7 @@
     }
    ],
    "skipped": [],
-   "runtime_seconds": 0.6
+   "runtime_seconds": 0.7
   }
  }
 }

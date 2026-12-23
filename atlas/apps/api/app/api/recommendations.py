@@ -6,7 +6,7 @@ import csv
 import hashlib
 import io
 from collections import OrderedDict
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from decimal import Decimal
 from threading import Lock
 from typing import Annotated, Any
@@ -43,6 +43,7 @@ class ScenarioParams(BaseModel):
     budget: Annotated[Decimal, Field(ge=0, max_digits=14, decimal_places=2)] | None = None
     service_buffer_days: Annotated[float, Field(ge=0, le=60)] | None = None
     planning_date: date | None = None
+    move_days: Annotated[int, Field(ge=0, le=30)] | None = None  # None: spare stock elsewhere is only pointed out
 
 
 class ScenarioIn(BaseModel):
@@ -102,6 +103,11 @@ class RunOut(BaseModel):
     is_current: bool  # false once data was imported after this plan was made
 
 
+class MoveOut(BaseModel):
+    location_code: str  # the other end
+    units: int
+
+
 class LineOut(BaseModel):
     id: int
     run_id: int
@@ -131,6 +137,8 @@ class LineOut(BaseModel):
     flags: list[str]
     reasons: list[str]
     override_reason: str | None
+    moves_in: list[MoveOut]
+    moves_out: list[MoveOut]
 
 
 class CurvePoint(BaseModel):
@@ -261,6 +269,7 @@ def _lines_out(db: Session, *conditions: Any) -> list[dict[str, Any]]:
         "lead_time_days": x.reasons.get("lead_time_days"), "days_of_cover": x.days_of_cover,
         "expected_shortage_date": x.expected_shortage_date, "confidence": x.confidence, "flags": x.flags,
         "reasons": x.reasons["text"], "override_reason": x.override_reason,
+        "moves_in": x.reasons.get("moves_in", []), "moves_out": x.reasons.get("moves_out", []),
     } for x, sku, location_id, location_code, supplier_code in rows]
 
 
@@ -510,3 +519,24 @@ def export_run(run_id: int, principal: Principal = Depends(get_principal), db: S
     db.commit()
     name = f"draft-purchase-recommendation-{run.id}-rev{run.revision}.csv"
     return Response(content, media_type="text/csv; charset=utf-8", headers={"Content-Disposition": f'attachment; filename="{name}"'})
+
+
+@router.get("/recommendation-runs/{run_id}/moves.csv", response_class=Response, responses={200: {"content": {"text/csv": {}}}})
+def export_moves(run_id: int, principal: Principal = Depends(get_principal), db: Session = Depends(get_db)) -> Response:
+    """The stock moves of an approved plan, one row for each. Nothing is moved by ATLAS."""
+    require(principal, Permission.export_plan)
+    run = _own_run(db, principal, run_id)
+    if run.status is not RecommendationRunStatus.approved:
+        raise HTTPException(409, "Only an approved plan can be exported")
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator="\r\n")
+    writer.writerow(("sku_code", "from_location", "to_location", "units", "arrive_by"))
+    arrival = str(run.planning_date + timedelta(days=run.scenario["params"].get("move_days") or 0)) if run.planning_date else ""
+    rows = [(x["sku_code"], move["location_code"], x["location_code"], move["units"])
+            for x in _lines_out(db, RecommendationLine.run_id == run.id) for move in x["moves_in"]]
+    for sku, source, target, units in rows:
+        writer.writerow([neutralise_for_export(sku), neutralise_for_export(source), neutralise_for_export(target), units, arrival])
+    _audit(db, principal, "plan.moves_exported", run.id, revision=run.revision, rows=len(rows))
+    db.commit()
+    name = f"stock-moves-{run.id}-rev{run.revision}.csv"
+    return Response(out.getvalue().encode("utf-8"), media_type="text/csv; charset=utf-8", headers={"Content-Disposition": f'attachment; filename="{name}"'})

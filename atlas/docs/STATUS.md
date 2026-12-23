@@ -1,6 +1,6 @@
 # Status
 
-Version 0.7.0, 2026-12-24. "Checked" names the evidence. Everything ran on one Windows 11 computer with synthetic data.
+Version 0.8.0, 2026-12-24. "Checked" names the evidence. Everything ran on one Windows 11 computer with synthetic data.
 
 ## Built and checked
 
@@ -17,11 +17,13 @@ Version 0.7.0, 2026-12-24. "Checked" names the evidence. Everything ran on one W
 | Days without a row: asked for, stored as zero only on that answer, never for a refused row | API and page tests, browser run |
 | Matching of other column names and separators, confirmed by a person | Unit, API and page tests; browser run with a semicolon file |
 | Forecast runs in the background: progress, cancel, restart | API tests, browser run for both workspaces |
-| Seven models, model choice by three past periods, P10 to P90 | Unit tests; [final test on hidden weeks](EVALUATION.md) |
+| Seven models and a rule for sudden changes, model choice by three past periods, P10 to P90 | Unit tests; [final test on hidden weeks](EVALUATION.md) |
 | Inventory, late and overdue inbound orders | API tests |
 | Order quantities with reasons | Hand-calculated 24-unit case, late-arrival case |
 | Projected stock per day with and without the order | API tests; the day it runs out equals the plan's shortage date |
 | Summary of a plan to print | Page tests; printed from the browser run on one A4 page in both workspaces |
+| Stock moves between locations, planned before orders | API and page tests; both ends keep their target |
+| Forecast totals by location and category | API and page tests |
 | Budget limit, exact and greedy | 1,500 random small cases equal to brute force |
 | Override, revision, approval by a second person, CSV export | API tests, browser run |
 | Stock health: unsold, excess, late orders, supplier dependence | API tests; for the first version, 776 answers were recomputed by a second program without a difference |
@@ -52,7 +54,7 @@ Commands: `uv run scripts/atlas.py test` runs all API and web tests. The browser
 | Promotions and holidays as model inputs | Stored only. Needs evidence that they help. |
 | LightGBM or other feature models | The simple models must first be beaten on real data |
 | Scheduled forecast runs | Runs are started by a person |
-| Shelf life, planned transfers between sites, several suppliers per SKU | Outside the first release |
+| Shelf life, cost of moves between sites, several suppliers per SKU | Outside the first release |
 | ERP and POS connections | Outside the first release |
 | Emails, single sign-on | Needs a service that the owner chooses. Links are handed over by hand. |
 | Public deployment | Needs the owner's approval |

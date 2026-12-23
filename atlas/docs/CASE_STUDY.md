@@ -20,8 +20,8 @@ On 28 hidden days, 120 series in each workspace ([method and full numbers](EVALU
 
 | Workspace | Chosen models (WAPE) | Baseline (WAPE) | Chosen model better, of 120 | Baseline better |
 |---|---:|---:|---:|---:|
-| Distributor | 24.4% | 28.2% | 77 | 39 |
-| Restaurant group | 22.3% | 29.0% | 87 | 30 |
+| Distributor | 21.8% | 28.2% | 93 | 26 |
+| Restaurant group | 20.5% | 29.0% | 98 | 21 |
 
 ## What we learned
 
@@ -32,8 +32,9 @@ In the demo plan, the exact budget search left as many units uncovered as the si
 ## Limits
 
 - Synthetic demand has cleaner patterns than real demand.
-- For the distributor, the total of a 28-day period is forecast slightly worse than by the simple baseline (13.3% against 12.8% error). The gain is in the single days and in slow sellers.
-- Promotions, substitutes and shelf life are not modelled. Spare stock at another site is pointed out, but no transfer is planned.
+- The forecast leaves campaign days out. If campaigns come in the forecast weeks, it is too low, by 4% to 7% in the final test.
+- A campaign that is still running and is not marked as a promotion is taken as the new level. The forecast is then far too high (ADR-020).
+- Substitutes, shelf life and the effect of a planned promotion are not modelled. Past promotion days are left out. A plan can move spare stock between sites before it orders, but it does not know what a move costs.
 
 ## Adapting it
 

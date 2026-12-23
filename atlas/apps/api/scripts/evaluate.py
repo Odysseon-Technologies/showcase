@@ -37,8 +37,10 @@ def report(results: dict[str, Any]) -> str:
         f"The last {results['horizon']} days of each series were hidden. A model was chosen for each SKU and location using only the days "
         "before, by rolling backtests. It then forecast the hidden days once. The baseline repeats the sales of the same weekday one week "
         "earlier. Stockout days and days without a record are left out of every score, because sales on those days do not show demand.", "",
-        "The method was changed three times after results on this test period were known. The changes were developed on other generated data and "
-        "checked on further data that nobody had looked at: see ADR-008, ADR-011, ADR-012 and ADR-017 in DECISIONS.md.", "",
+        "The models learn from days without a campaign (ADR-020). The hidden days keep their campaigns, which nothing told the models about, so "
+        "the forecasts are somewhat too low in total and more days lie above P90 than below P10.", "",
+        "The method was changed four times after results on this test period were known. The changes were developed on other generated data and "
+        "checked on further data that nobody had looked at: see ADR-008, ADR-011, ADR-012, ADR-017 and ADR-020 in DECISIONS.md.", "",
         f"- Period error: error in the total of the {results['horizon']} days, divided by total sales. An order has to cover the total.",
         "- WAPE: total absolute error of the single days divided by total sales.",
         "- Bias: total signed error divided by total sales. Above zero means forecasts were too high.",
