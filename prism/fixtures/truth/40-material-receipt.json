@@ -1,0 +1,241 @@
+{
+ "file": "40-material-receipt.pdf",
+ "synthetic": true,
+ "seed": 20261223,
+ "source": "native",
+ "cohort": "dev",
+ "document_type": "goods_receipt",
+ "expected_issues": [],
+ "layout": "L",
+ "page_count": 1,
+ "fields": {
+  "receipt_number": {
+   "value": "MRN-0415",
+   "page": 0,
+   "box": [
+    0.21839,
+    0.10126,
+    0.29147,
+    0.11163
+   ]
+  },
+  "received_date": {
+   "value": "2026-12-13",
+   "page": 0,
+   "box": [
+    0.21839,
+    0.12027,
+    0.30496,
+    0.13063
+   ]
+  },
+  "vendor_name": {
+   "value": "Aldermoor Brassware",
+   "page": 0,
+   "box": [
+    0.67196,
+    0.10126,
+    0.82907,
+    0.11163
+   ]
+  },
+  "po_reference": {
+   "value": "PO-061",
+   "page": 0,
+   "box": [
+    0.67196,
+    0.12027,
+    0.72406,
+    0.13063
+   ]
+  }
+ },
+ "lines": [
+  {
+   "sku": {
+    "value": "BR-101",
+    "page": 0,
+    "box": [
+     0.08399,
+     0.19035,
+     0.13525,
+     0.20072
+    ]
+   },
+   "description": {
+    "value": "Brass bush for pump shaft with flange",
+    "page": 0,
+    "box": [
+     0.21839,
+     0.19035,
+     0.47133,
+     0.20072
+    ]
+   },
+   "unit": {
+    "value": "PCS",
+    "page": 0,
+    "box": [
+     0.55437,
+     0.19035,
+     0.58545,
+     0.20072
+    ]
+   },
+   "received": {
+    "value": "24",
+    "page": 0,
+    "box": [
+     0.68874,
+     0.19035,
+     0.70556,
+     0.20072
+    ]
+   },
+   "accepted": {
+    "value": "24",
+    "page": 0,
+    "box": [
+     0.79794,
+     0.19035,
+     0.81475,
+     0.20072
+    ]
+   },
+   "rejected": {
+    "value": "0",
+    "page": 0,
+    "box": [
+     0.9076,
+     0.19035,
+     0.91601,
+     0.20072
+    ]
+   }
+  },
+  {
+   "sku": {
+    "value": "BR-204",
+    "page": 0,
+    "box": [
+     0.08399,
+     0.21054,
+     0.13525,
+     0.22091
+    ]
+   },
+   "description": {
+    "value": "Brass elbow",
+    "page": 0,
+    "box": [
+     0.21839,
+     0.21054,
+     0.30072,
+     0.22091
+    ]
+   },
+   "unit": {
+    "value": "PCS",
+    "page": 0,
+    "box": [
+     0.55437,
+     0.21054,
+     0.58545,
+     0.22091
+    ]
+   },
+   "received": {
+    "value": "60",
+    "page": 0,
+    "box": [
+     0.68874,
+     0.21054,
+     0.70556,
+     0.22091
+    ]
+   },
+   "accepted": {
+    "value": "60",
+    "page": 0,
+    "box": [
+     0.79794,
+     0.21054,
+     0.81475,
+     0.22091
+    ]
+   },
+   "rejected": {
+    "value": "0",
+    "page": 0,
+    "box": [
+     0.9076,
+     0.21054,
+     0.91601,
+     0.22091
+    ]
+   }
+  },
+  {
+   "sku": {
+    "value": "BR-377",
+    "page": 0,
+    "box": [
+     0.08399,
+     0.23073,
+     0.13525,
+     0.2411
+    ]
+   },
+   "description": {
+    "value": "Threaded brass reducer 25 mm to 15 mm",
+    "page": 0,
+    "box": [
+     0.21839,
+     0.23073,
+     0.49735,
+     0.2411
+    ]
+   },
+   "unit": {
+    "value": "PCS",
+    "page": 0,
+    "box": [
+     0.55437,
+     0.23073,
+     0.58545,
+     0.2411
+    ]
+   },
+   "received": {
+    "value": "16",
+    "page": 0,
+    "box": [
+     0.68874,
+     0.23073,
+     0.70556,
+     0.2411
+    ]
+   },
+   "accepted": {
+    "value": "16",
+    "page": 0,
+    "box": [
+     0.79794,
+     0.23073,
+     0.81475,
+     0.2411
+    ]
+   },
+   "rejected": {
+    "value": "0",
+    "page": 0,
+    "box": [
+     0.9076,
+     0.23073,
+     0.91601,
+     0.2411
+    ]
+   }
+  }
+ ]
+}

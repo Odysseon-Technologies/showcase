@@ -1,0 +1,32 @@
+{
+  "key": "invoice",
+  "version": 1,
+  "label": "Supplier invoice",
+  "titles": ["tax invoice", "invoice", "commercial invoice", "bill of supply"],
+  "fields": [
+    { "key": "vendor_name", "label": "Vendor", "kind": "text", "required": true, "aliases": ["supplier", "vendor", "seller", "sold by"], "fallback": "heading" },
+    { "key": "invoice_number", "label": "Invoice number", "kind": "reference", "required": true, "aliases": ["invoice number", "invoice no", "invoice #", "invoice ref", "inv no", "bill no", "bill number"] },
+    { "key": "invoice_date", "label": "Invoice date", "kind": "date", "required": true, "aliases": ["invoice date", "date of issue", "issue date", "bill date", "dated", "date"] },
+    { "key": "due_date", "label": "Due date", "kind": "date", "required": false, "aliases": ["due date", "payment due", "pay by"] },
+    { "key": "po_reference", "label": "PO reference", "kind": "reference", "required": false, "aliases": ["purchase order no", "purchase order", "buyer's order no", "buyers order no", "po number", "po no", "po ref", "order no", "your order"] },
+    { "key": "currency", "label": "Currency", "kind": "currency", "required": true, "aliases": ["currency"], "fallback": "money_prefix" },
+    { "key": "subtotal", "label": "Subtotal", "kind": "money", "required": false, "aliases": ["subtotal", "sub total", "sub-total", "taxable value", "taxable amount", "net amount"], "after_table": true },
+    { "key": "discount_total", "label": "Discount", "kind": "money", "required": false, "aliases": ["less discount", "discount"], "after_table": true },
+    { "key": "tax_total", "label": "Tax", "kind": "money", "required": false, "aliases": ["total tax", "tax total", "tax amount", "gst", "vat", "tax"], "after_table": true },
+    { "key": "tax_cgst", "label": "CGST", "kind": "money", "required": false, "aliases": ["cgst"], "after_table": true },
+    { "key": "tax_sgst", "label": "SGST", "kind": "money", "required": false, "aliases": ["sgst"], "after_table": true },
+    { "key": "tax_igst", "label": "IGST", "kind": "money", "required": false, "aliases": ["igst"], "after_table": true },
+    { "key": "shipping_total", "label": "Shipping and fees", "kind": "money", "required": false, "aliases": ["packing & forwarding", "packing and forwarding", "shipping", "freight", "delivery charges"], "after_table": true },
+    { "key": "grand_total", "label": "Grand total", "kind": "money", "required": true, "aliases": ["grand total", "total amount", "invoice total", "amount due", "total due", "amount payable", "total"], "after_table": true }
+  ],
+  "line_columns": [
+    { "key": "sku", "label": "Item code", "kind": "text", "required": false, "aliases": ["item code", "part no", "part number", "sku", "code", "item no"] },
+    { "key": "description", "label": "Description", "kind": "text", "required": true, "aliases": ["description of goods", "description", "particulars", "item", "product", "goods"] },
+    { "key": "quantity", "label": "Quantity", "kind": "quantity", "required": true, "aliases": ["quantity", "qty", "quantity billed"] },
+    { "key": "unit", "label": "Unit", "kind": "text", "required": false, "aliases": ["unit", "uom", "per"] },
+    { "key": "unit_price", "label": "Unit price", "kind": "money", "required": true, "aliases": ["unit price", "rate", "price", "price each"] },
+    { "key": "discount", "label": "Discount", "kind": "money", "required": false, "aliases": ["discount", "disc"] },
+    { "key": "line_total", "label": "Line total", "kind": "money", "required": true, "aliases": ["line total", "amount", "value", "total"] }
+  ],
+  "ignore_rows": ["^continued\\b", "^page \\d+", "^carried forward", "^brought forward"]
+}

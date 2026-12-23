@@ -1,0 +1,117 @@
+{
+ "file": "11-goods-receipt.pdf",
+ "synthetic": true,
+ "seed": 20261223,
+ "source": "native",
+ "cohort": "dev",
+ "document_type": "goods_receipt",
+ "layout": "GRN",
+ "expected_issues": [],
+ "page_count": 1,
+ "fields": {
+  "receipt_number": {
+   "value": "GRN-101",
+   "page": 0,
+   "box": [
+    0.21839,
+    0.12502,
+    0.28223,
+    0.13539
+   ]
+  },
+  "received_date": {
+   "value": "2026-12-08",
+   "page": 0,
+   "box": [
+    0.21839,
+    0.14402,
+    0.30496,
+    0.15439
+   ]
+  },
+  "vendor_name": {
+   "value": "Kestrel Fasteners",
+   "page": 0,
+   "box": [
+    0.67196,
+    0.12502,
+    0.79884,
+    0.13539
+   ]
+  },
+  "po_reference": {
+   "value": "PO-001",
+   "page": 0,
+   "box": [
+    0.67196,
+    0.14402,
+    0.72406,
+    0.15439
+   ]
+  }
+ },
+ "lines": [
+  {
+   "sku": {
+    "value": "KF-M8",
+    "page": 0,
+    "box": [
+     0.08399,
+     0.22242,
+     0.12935,
+     0.23279
+    ]
+   },
+   "description": {
+    "value": "M8 hex bolt box",
+    "page": 0,
+    "box": [
+     0.20999,
+     0.22242,
+     0.31671,
+     0.23279
+    ]
+   },
+   "unit": {
+    "value": "BOX",
+    "page": 0,
+    "box": [
+     0.55437,
+     0.22242,
+     0.5863,
+     0.23279
+    ]
+   },
+   "received": {
+    "value": "40",
+    "page": 0,
+    "box": [
+     0.68874,
+     0.22242,
+     0.70556,
+     0.23279
+    ]
+   },
+   "accepted": {
+    "value": "40",
+    "page": 0,
+    "box": [
+     0.79458,
+     0.22242,
+     0.81139,
+     0.23279
+    ]
+   },
+   "rejected": {
+    "value": "0",
+    "page": 0,
+    "box": [
+     0.9076,
+     0.22242,
+     0.91601,
+     0.23279
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "key": "delivery_note",
+  "version": 2,
+  "label": "Delivery note",
+  "titles": ["delivery note", "delivery challan", "delivery receipt", "delivery slip", "delivery advice", "proof of delivery", "pod", "consignment note"],
+  "fields": [
+    {"key": "vendor_name", "label": "Sender", "kind": "text", "required": true, "aliases": ["sender name", "sender", "consignor name", "consignor", "shipper", "shipped by", "dispatched from", "ship from", "supplier", "from"]},
+    {"key": "receiver_name", "label": "Receiver", "kind": "text", "required": false, "aliases": ["receiver name", "receiver", "consignee name", "consignee", "deliver to", "delivered to", "delivery to", "ship to", "customer", "recipient", "recipient name"]},
+    {"key": "delivery_number", "label": "Delivery number", "kind": "reference", "required": true, "aliases": ["delivery note number", "delivery note no", "delivery note #", "delivery number", "delivery no", "delivery challan no", "challan number", "challan no", "pod number", "pod no", "note no", "dn no", "receipt id", "receipt no", "delivery id", "delivery ref", "challan ref"]},
+    {"key": "shipment_reference", "label": "Shipment reference", "kind": "reference", "required": true, "aliases": ["shipment reference", "shipment ref", "shipment number", "shipment no", "shipment id", "consignment number", "consignment no", "consignment note no", "consignment ref", "docket no", "waybill no", "awb no", "lr no", "tracking no", "tracking number", "tracking id", "waybill number", "docket number", "lr number"]},
+    {"key": "delivery_date", "label": "Delivery date", "kind": "date", "required": true, "aliases": ["delivery date", "delivery dt", "date of delivery", "date delivered", "delivered on", "delivered date", "challan date", "dated", "date", "dt", "delivered"]},
+    {"key": "remarks", "label": "Remarks", "kind": "text", "required": false, "aliases": ["delivery remarks", "remarks", "remark", "exceptions", "delivery exceptions", "condition", "comments", "notes"]}
+  ],
+  "line_columns": [
+    {"key": "sku", "label": "Item code", "kind": "text", "required": false, "aliases": ["item code", "item no", "item number", "item #", "part no", "part number", "part code", "product code", "material code", "material no", "material number", "article no", "article code", "stock code", "catalogue no", "sku", "code"]},
+    {"key": "description", "label": "Description", "kind": "text", "required": true, "aliases": ["description of goods", "description of goods and services", "description", "item description", "product description", "material description", "goods description", "charge description", "particulars", "item", "item name", "items", "product", "product name", "material", "goods", "service", "services", "charges", "article", "details", "contents", "nature of goods"], "words": ["contents", "description", "goods", "item", "items", "material", "particulars", "product", "service", "services", "specification"]},
+    {"key": "unit", "label": "Unit", "kind": "text", "required": false, "aliases": ["unit", "units", "uom", "u/m", "per", "basis", "pack", "packing", "unit of measure", "package", "package type", "packages", "pkg", "pkg type"]},
+    {"key": "dispatched", "label": "Sent", "kind": "quantity", "required": true, "aliases": ["dispatched", "dispatched qty", "qty dispatched", "despatched", "despatched qty", "sent", "sent qty", "qty sent", "shipped", "shipped qty", "qty shipped", "loaded", "loaded qty", "quantity", "qty"], "words": ["dispatched", "despatched", "sent", "shipped", "loaded"]},
+    {"key": "delivered", "label": "Arrived in good order", "kind": "quantity", "required": true, "aliases": ["delivered", "delivered qty", "qty delivered", "received", "received qty", "qty received", "good condition", "received in good order", "unloaded", "unloaded qty"], "words": ["delivered", "good", "recd", "received"]}
+  ],
+  "other_labels": ["payment terms", "terms of payment", "terms", "bill to", "billed to", "sold to", "delivery address", "buyer", "contact", "phone", "email", "gstin", "gst no", "pan", "state code", "place of supply", "vehicle no", "driver", "transporter", "mode of transport", "dispatched through", "e-way bill no", "bank details", "account no", "ifsc", "prepared by", "approved by", "authorised signatory", "page", "delivery terms", "deliver by", "incoterms", "department", "project", "cost centre", "weight", "gross weight", "net weight", "packages", "order no", "po no", "carrier"],
+  "ignore_rows": ["^continued\\b", "^page \\d+", "^carried forward", "^brought forward", "^e\\.? ?& ?o\\.? ?e"]
+}

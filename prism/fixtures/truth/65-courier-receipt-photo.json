@@ -1,0 +1,129 @@
+{
+ "file": "65-courier-receipt-photo.jpg",
+ "synthetic": true,
+ "seed": 20261223,
+ "source": "scan",
+ "cohort": "dev",
+ "layout": "W",
+ "expected_issues": [],
+ "document_type": "delivery_note",
+ "page_count": 1,
+ "fields": {
+  "delivery_number": {
+   "value": "R-60190",
+   "page": 0,
+   "box": [
+    0.07142,
+    0.10544,
+    0.13585,
+    0.11696
+   ]
+  },
+  "shipment_reference": {
+   "value": "TRK-990455",
+   "page": 0,
+   "box": [
+    0.32334,
+    0.10115,
+    0.41857,
+    0.11267
+   ]
+  },
+  "delivery_date": {
+   "value": "2026-12-21",
+   "page": 0,
+   "box": [
+    0.57526,
+    0.09711,
+    0.67051,
+    0.10863
+   ]
+  },
+  "vendor_name": {
+   "value": "Quillfeather Instruments",
+   "page": 0,
+   "box": [
+    0.07255,
+    0.14016,
+    0.25088,
+    0.15168
+   ]
+  },
+  "receiver_name": {
+   "value": "Lindmark Stores",
+   "page": 0,
+   "box": [
+    0.32448,
+    0.13656,
+    0.44678,
+    0.14808
+   ]
+  }
+ },
+ "lines": [
+  {
+   "description": {
+    "value": "Sensor modules",
+    "page": 0,
+    "box": [
+     0.07455,
+     0.20335,
+     0.18379,
+     0.21372
+    ]
+   },
+   "dispatched": {
+    "value": "5",
+    "page": 0,
+    "box": [
+     0.62038,
+     0.19539,
+     0.62879,
+     0.20576
+    ]
+   },
+   "delivered": {
+    "value": "5",
+    "page": 0,
+    "box": [
+     0.89796,
+     0.19094,
+     0.90637,
+     0.20131
+    ]
+   }
+  },
+  {
+   "description": {
+    "value": "Cable assemblies",
+    "page": 0,
+    "box": [
+     0.07519,
+     0.22346,
+     0.1945,
+     0.23382
+    ]
+   },
+   "dispatched": {
+    "value": "12",
+    "page": 0,
+    "box": [
+     0.61263,
+     0.21566,
+     0.62944,
+     0.22602
+    ]
+   },
+   "delivered": {
+    "value": "12",
+    "page": 0,
+    "box": [
+     0.8902,
+     0.2112,
+     0.90702,
+     0.22156
+    ]
+   }
+  }
+ ]
+}

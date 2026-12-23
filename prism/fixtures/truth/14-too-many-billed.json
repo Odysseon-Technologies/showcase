@@ -1,0 +1,160 @@
+{
+ "file": "14-too-many-billed.pdf",
+ "synthetic": true,
+ "seed": 20261223,
+ "source": "native",
+ "layout": "A",
+ "expected_issues": [],
+ "cohort": "dev",
+ "document_type": "invoice",
+ "expected_match": [
+  "MORE_THAN_RECEIVED"
+ ],
+ "page_count": 1,
+ "fields": {
+  "vendor_name": {
+   "value": "Kestrel Fasteners",
+   "page": 0,
+   "box": [
+    0.08399,
+    0.06325,
+    0.32366,
+    0.08284
+   ]
+  },
+  "invoice_number": {
+   "value": "KF-1040",
+   "page": 0,
+   "box": [
+    0.73915,
+    0.13214,
+    0.79797,
+    0.14251
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-12-18",
+   "page": 0,
+   "box": [
+    0.73915,
+    0.14996,
+    0.82573,
+    0.16033
+   ]
+  },
+  "po_reference": {
+   "value": "PO-040",
+   "page": 0,
+   "box": [
+    0.73915,
+    0.16778,
+    0.79125,
+    0.17815
+   ]
+  },
+  "currency": {
+   "value": "INR",
+   "page": 0,
+   "box": [
+    0.73915,
+    0.18559,
+    0.76519,
+    0.19596
+   ]
+  },
+  "subtotal": {
+   "value": "3000.00",
+   "page": 0,
+   "box": [
+    0.85716,
+    0.30319,
+    0.91601,
+    0.31356
+   ]
+  },
+  "tax_total": {
+   "value": "540.00",
+   "page": 0,
+   "box": [
+    0.86977,
+    0.32219,
+    0.91601,
+    0.33256
+   ]
+  },
+  "grand_total": {
+   "value": "3540.00",
+   "page": 0,
+   "box": [
+    0.84409,
+    0.34417,
+    0.91601,
+    0.35684
+   ]
+  }
+ },
+ "lines": [
+  {
+   "sku": {
+    "value": "KF-W12",
+    "page": 0,
+    "box": [
+     0.08399,
+     0.26637,
+     0.13944,
+     0.27673
+    ]
+   },
+   "description": {
+    "value": "M12 spring washer box",
+    "page": 0,
+    "box": [
+     0.20999,
+     0.26637,
+     0.36627,
+     0.27673
+    ]
+   },
+   "quantity": {
+    "value": "60",
+    "page": 0,
+    "box": [
+     0.59635,
+     0.26637,
+     0.61316,
+     0.27673
+    ]
+   },
+   "unit": {
+    "value": "BOX",
+    "page": 0,
+    "box": [
+     0.64676,
+     0.26637,
+     0.67869,
+     0.27673
+    ]
+   },
+   "unit_price": {
+    "value": "50.00",
+    "page": 0,
+    "box": [
+     0.75172,
+     0.26637,
+     0.78955,
+     0.27673
+    ]
+   },
+   "line_total": {
+    "value": "3000.00",
+    "page": 0,
+    "box": [
+     0.85716,
+     0.26637,
+     0.91601,
+     0.27673
+    ]
+   }
+  }
+ ]
+}

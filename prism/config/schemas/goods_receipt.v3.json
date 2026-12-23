@@ -1,0 +1,22 @@
+{
+  "key": "goods_receipt",
+  "version": 3,
+  "label": "Goods receipt",
+  "titles": ["goods receipt note", "goods received note", "goods receipt", "goods inward note", "material receipt note", "material received note", "material inward note", "stores receipt voucher", "inward note", "receiving report", "grn"],
+  "fields": [
+    {"key": "vendor_name", "label": "Supplier", "kind": "text", "required": true, "aliases": ["supplier name", "supplier", "vendor name", "vendor", "received from", "party name", "party"]},
+    {"key": "receipt_number", "label": "Receipt number", "kind": "reference", "required": true, "aliases": ["grn number", "grn no", "grn ref no", "grn ref", "grn #", "mrn number", "mrn no", "goods receipt no", "receipt number", "receipt no", "receipt ref", "inward no", "gin no", "voucher no", "report no", "receipt id", "mir no"]},
+    {"key": "po_reference", "label": "PO reference", "kind": "reference", "required": true, "aliases": ["purchase order number", "purchase order no", "purchase order ref", "purchase order", "buyer's order no", "buyers order no", "customer order no", "customer po no", "customer po", "po number", "po no", "po ref", "po reference", "p.o. #", "po #", "order number", "order no", "order ref no", "order ref", "order reference", "your order no", "your order ref", "your order", "against order", "against po"]},
+    {"key": "received_date", "label": "Received date", "kind": "date", "required": true, "aliases": ["received date", "date received", "received on", "receipt date", "receipt dt", "date of receipt", "dt of receipt", "grn date", "grn dt", "mrn date", "inward date", "arrival date", "dated", "date", "dt"]}
+  ],
+  "line_columns": [
+    {"key": "sku", "label": "Item code", "kind": "text", "required": false, "aliases": ["item code", "item no", "item number", "item #", "part no", "part number", "part code", "product code", "material code", "material no", "material number", "article no", "article code", "stock code", "catalogue no", "sku", "code"]},
+    {"key": "description", "label": "Description", "kind": "text", "required": true, "aliases": ["description of goods", "description of goods and services", "description", "item description", "product description", "material description", "goods description", "charge description", "particulars", "item", "item name", "items", "product", "product name", "material", "goods", "service", "services", "charges", "article", "details", "contents", "nature of goods"], "words": ["contents", "description", "goods", "item", "items", "material", "particulars", "product", "service", "services", "specification"]},
+    {"key": "unit", "label": "Unit", "kind": "text", "required": false, "aliases": ["unit", "units", "uom", "u/m", "per", "basis", "pack", "packing", "unit of measure", "pkg", "pkg type", "package type"]},
+    {"key": "received", "label": "Received", "kind": "quantity", "required": false, "aliases": ["received", "qty received", "received qty", "quantity received", "recd qty", "qty recd", "arrived", "arrived qty", "delivered qty", "challan qty", "quantity", "qty"], "words": ["received", "recd", "arrived"]},
+    {"key": "accepted", "label": "Accepted", "kind": "quantity", "required": true, "aliases": ["accepted", "qty accepted", "accepted qty", "quantity accepted", "acc qty", "ok qty", "approved qty", "passed qty", "good qty"], "words": ["accepted", "passed"]},
+    {"key": "rejected", "label": "Rejected", "kind": "quantity", "required": false, "aliases": ["rejected", "qty rejected", "rejected qty", "quantity rejected", "rej qty", "returned", "returned qty", "damaged", "damaged qty"], "words": ["rejected", "rej"]}
+  ],
+  "other_labels": ["payment terms", "terms of payment", "terms", "ship to", "bill to", "billed to", "sold to", "deliver to", "delivery address", "buyer", "customer", "consignee", "contact", "phone", "email", "gstin", "gst no", "pan", "state code", "place of supply", "vehicle no", "driver", "transporter", "mode of transport", "dispatched through", "e-way bill no", "bank details", "account no", "ifsc", "prepared by", "approved by", "authorised signatory", "page", "delivery terms", "deliver by", "incoterms", "department", "project", "cost centre", "weight", "gross weight", "net weight", "packages"],
+  "ignore_rows": ["^continued\\b", "^page \\d+", "^carried forward", "^brought forward", "^e\\.? ?& ?o\\.? ?e"]
+}

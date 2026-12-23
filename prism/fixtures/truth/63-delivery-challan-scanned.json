@@ -1,0 +1,149 @@
+{
+ "file": "63-delivery-challan-scanned.pdf",
+ "synthetic": true,
+ "seed": 20261223,
+ "source": "scan",
+ "cohort": "dev",
+ "document_type": "delivery_note",
+ "expected_issues": [],
+ "layout": "V",
+ "page_count": 1,
+ "fields": {
+  "vendor_name": {
+   "value": "Fennimore Lubricants",
+   "page": 0,
+   "box": [
+    0.07478,
+    0.07972,
+    0.30413,
+    0.09469
+   ]
+  },
+  "delivery_number": {
+   "value": "DC-2297",
+   "page": 0,
+   "box": [
+    0.22669,
+    0.11341,
+    0.28718,
+    0.12378
+   ]
+  },
+  "delivery_date": {
+   "value": "2026-12-20",
+   "page": 0,
+   "box": [
+    0.22708,
+    0.13109,
+    0.3128,
+    0.14146
+   ]
+  },
+  "shipment_reference": {
+   "value": "SHP-2108",
+   "page": 0,
+   "box": [
+    0.64661,
+    0.1087,
+    0.71635,
+    0.11907
+   ]
+  },
+  "receiver_name": {
+   "value": "Lindmark Stores",
+   "page": 0,
+   "box": [
+    0.647,
+    0.12629,
+    0.75707,
+    0.13666
+   ]
+  }
+ },
+ "lines": [
+  {
+   "description": {
+    "value": "Hydraulic oil 200 L",
+    "page": 0,
+    "box": [
+     0.15286,
+     0.19348,
+     0.27721,
+     0.20385
+    ]
+   },
+   "unit": {
+    "value": "DRUM",
+    "page": 0,
+    "box": [
+     0.46361,
+     0.19046,
+     0.50895,
+     0.20083
+    ]
+   },
+   "dispatched": {
+    "value": "14",
+    "page": 0,
+    "box": [
+     0.64837,
+     0.18857,
+     0.66518,
+     0.19894
+    ]
+   },
+   "delivered": {
+    "value": "14",
+    "page": 0,
+    "box": [
+     0.75754,
+     0.18736,
+     0.77435,
+     0.19773
+    ]
+   }
+  },
+  {
+   "description": {
+    "value": "Oil filter",
+    "page": 0,
+    "box": [
+     0.15331,
+     0.21407,
+     0.20455,
+     0.22444
+    ]
+   },
+   "unit": {
+    "value": "BOX",
+    "page": 0,
+    "box": [
+     0.46406,
+     0.21073,
+     0.49599,
+     0.2211
+    ]
+   },
+   "dispatched": {
+    "value": "30",
+    "page": 0,
+    "box": [
+     0.64882,
+     0.20876,
+     0.66563,
+     0.21913
+    ]
+   },
+   "delivered": {
+    "value": "30",
+    "page": 0,
+    "box": [
+     0.75799,
+     0.20755,
+     0.7748,
+     0.21792
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,221 @@
+{
+ "file": "41-delivery-note.pdf",
+ "synthetic": true,
+ "seed": 20261223,
+ "source": "native",
+ "cohort": "dev",
+ "document_type": "delivery_note",
+ "expected_issues": [],
+ "layout": "M",
+ "page_count": 1,
+ "fields": {
+  "delivery_number": {
+   "value": "DN-88120",
+   "page": 0,
+   "box": [
+    0.23854,
+    0.10126,
+    0.30744,
+    0.11163
+   ]
+  },
+  "shipment_reference": {
+   "value": "SHP-2041",
+   "page": 0,
+   "box": [
+    0.23854,
+    0.12027,
+    0.30829,
+    0.13063
+   ]
+  },
+  "delivery_date": {
+   "value": "2026-12-15",
+   "page": 0,
+   "box": [
+    0.23854,
+    0.13927,
+    0.32512,
+    0.14964
+   ]
+  },
+  "vendor_name": {
+   "value": "Oakhaven Pumps",
+   "page": 0,
+   "box": [
+    0.69212,
+    0.10126,
+    0.819,
+    0.11163
+   ]
+  },
+  "receiver_name": {
+   "value": "Lindmark Stores",
+   "page": 0,
+   "box": [
+    0.69212,
+    0.12027,
+    0.81142,
+    0.13063
+   ]
+  }
+ },
+ "lines": [
+  {
+   "sku": {
+    "value": "PMP-20",
+    "page": 0,
+    "box": [
+     0.08399,
+     0.20935,
+     0.1386,
+     0.21972
+    ]
+   },
+   "description": {
+    "value": "Centrifugal pump",
+    "page": 0,
+    "box": [
+     0.20999,
+     0.20935,
+     0.3251,
+     0.21972
+    ]
+   },
+   "unit": {
+    "value": "CRATE",
+    "page": 0,
+    "box": [
+     0.57116,
+     0.20935,
+     0.6224,
+     0.21972
+    ]
+   },
+   "dispatched": {
+    "value": "6",
+    "page": 0,
+    "box": [
+     0.74755,
+     0.20935,
+     0.75595,
+     0.21972
+    ]
+   },
+   "delivered": {
+    "value": "6",
+    "page": 0,
+    "box": [
+     0.9076,
+     0.20935,
+     0.91601,
+     0.21972
+    ]
+   }
+  },
+  {
+   "sku": {
+    "value": "VLV-08",
+    "page": 0,
+    "box": [
+     0.08399,
+     0.22954,
+     0.13442,
+     0.23991
+    ]
+   },
+   "description": {
+    "value": "Gate valve 80 mm",
+    "page": 0,
+    "box": [
+     0.20999,
+     0.22954,
+     0.33266,
+     0.23991
+    ]
+   },
+   "unit": {
+    "value": "BOX",
+    "page": 0,
+    "box": [
+     0.57116,
+     0.22954,
+     0.6031,
+     0.23991
+    ]
+   },
+   "dispatched": {
+    "value": "24",
+    "page": 0,
+    "box": [
+     0.73914,
+     0.22954,
+     0.75595,
+     0.23991
+    ]
+   },
+   "delivered": {
+    "value": "24",
+    "page": 0,
+    "box": [
+     0.89919,
+     0.22954,
+     0.91601,
+     0.23991
+    ]
+   }
+  },
+  {
+   "sku": {
+    "value": "GSK-11",
+    "page": 0,
+    "box": [
+     0.08399,
+     0.24974,
+     0.13777,
+     0.26011
+    ]
+   },
+   "description": {
+    "value": "Gasket set",
+    "page": 0,
+    "box": [
+     0.20999,
+     0.24974,
+     0.28226,
+     0.26011
+    ]
+   },
+   "unit": {
+    "value": "CARTON",
+    "page": 0,
+    "box": [
+     0.57116,
+     0.24974,
+     0.635,
+     0.26011
+    ]
+   },
+   "dispatched": {
+    "value": "40",
+    "page": 0,
+    "box": [
+     0.73914,
+     0.24974,
+     0.75595,
+     0.26011
+    ]
+   },
+   "delivered": {
+    "value": "40",
+    "page": 0,
+    "box": [
+     0.89919,
+     0.24974,
+     0.91601,
+     0.26011
+    ]
+   }
+  }
+ ]
+}

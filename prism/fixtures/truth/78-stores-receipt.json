@@ -1,0 +1,211 @@
+{
+ "file": "78-stores-receipt.pdf",
+ "synthetic": true,
+ "seed": 20261223,
+ "source": "native",
+ "cohort": "held_out",
+ "document_type": "goods_receipt",
+ "expected_issues": [],
+ "layout": "EE",
+ "page_count": 1,
+ "fields": {
+  "receipt_number": {
+   "value": "SRN-771",
+   "page": 0,
+   "box": [
+    0.22679,
+    0.08463,
+    0.28896,
+    0.095
+   ]
+  },
+  "received_date": {
+   "value": "2026-12-22",
+   "page": 0,
+   "box": [
+    0.22679,
+    0.10245,
+    0.31336,
+    0.11282
+   ]
+  },
+  "vendor_name": {
+   "value": "Copperfield Tooling Inc",
+   "page": 0,
+   "box": [
+    0.64676,
+    0.08463,
+    0.81561,
+    0.095
+   ]
+  },
+  "po_reference": {
+   "value": "PO-4500081",
+   "page": 0,
+   "box": [
+    0.64676,
+    0.10245,
+    0.73248,
+    0.11282
+   ]
+  }
+ },
+ "lines": [
+  {
+   "description": {
+    "value": "Hex bolt M12",
+    "page": 0,
+    "box": [
+     0.08399,
+     0.16421,
+     0.17306,
+     0.17458
+    ]
+   },
+   "unit": {
+    "value": "NOS",
+    "page": 0,
+    "box": [
+     0.38638,
+     0.16421,
+     0.41914,
+     0.17458
+    ]
+   },
+   "received": {
+    "value": "400",
+    "page": 0,
+    "box": [
+     0.61314,
+     0.16421,
+     0.63836,
+     0.17458
+    ]
+   },
+   "accepted": {
+    "value": "400",
+    "page": 0,
+    "box": [
+     0.74753,
+     0.16421,
+     0.77275,
+     0.17458
+    ]
+   },
+   "rejected": {
+    "value": "0",
+    "page": 0,
+    "box": [
+     0.9076,
+     0.16421,
+     0.91601,
+     0.17458
+    ]
+   }
+  },
+  {
+   "description": {
+    "value": "Spring washer",
+    "page": 0,
+    "box": [
+     0.08399,
+     0.18441,
+     0.18062,
+     0.19478
+    ]
+   },
+   "unit": {
+    "value": "NOS",
+    "page": 0,
+    "box": [
+     0.38638,
+     0.18441,
+     0.41914,
+     0.19478
+    ]
+   },
+   "received": {
+    "value": "400",
+    "page": 0,
+    "box": [
+     0.61314,
+     0.18441,
+     0.63836,
+     0.19478
+    ]
+   },
+   "accepted": {
+    "value": "400",
+    "page": 0,
+    "box": [
+     0.74753,
+     0.18441,
+     0.77275,
+     0.19478
+    ]
+   },
+   "rejected": {
+    "value": "0",
+    "page": 0,
+    "box": [
+     0.9076,
+     0.18441,
+     0.91601,
+     0.19478
+    ]
+   }
+  },
+  {
+   "description": {
+    "value": "Grease 1 kg",
+    "page": 0,
+    "box": [
+     0.08399,
+     0.2046,
+     0.16635,
+     0.21497
+    ]
+   },
+   "unit": {
+    "value": "TIN",
+    "page": 0,
+    "box": [
+     0.38638,
+     0.2046,
+     0.41073,
+     0.21497
+    ]
+   },
+   "received": {
+    "value": "12",
+    "page": 0,
+    "box": [
+     0.62155,
+     0.2046,
+     0.63836,
+     0.21497
+    ]
+   },
+   "accepted": {
+    "value": "12",
+    "page": 0,
+    "box": [
+     0.75594,
+     0.2046,
+     0.77275,
+     0.21497
+    ]
+   },
+   "rejected": {
+    "value": "0",
+    "page": 0,
+    "box": [
+     0.9076,
+     0.2046,
+     0.91601,
+     0.21497
+    ]
+   }
+  }
+ ]
+}

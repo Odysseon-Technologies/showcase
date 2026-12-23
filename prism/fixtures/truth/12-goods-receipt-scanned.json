@@ -1,0 +1,117 @@
+{
+ "file": "12-goods-receipt-scanned.pdf",
+ "synthetic": true,
+ "seed": 20261223,
+ "source": "scan",
+ "cohort": "dev",
+ "document_type": "goods_receipt",
+ "layout": "GRN",
+ "expected_issues": [],
+ "page_count": 1,
+ "fields": {
+  "receipt_number": {
+   "value": "GRN-117",
+   "page": 0,
+   "box": [
+    0.21293,
+    0.12689,
+    0.27677,
+    0.13726
+   ]
+  },
+  "received_date": {
+   "value": "2026-12-10",
+   "page": 0,
+   "box": [
+    0.21321,
+    0.1458,
+    0.29978,
+    0.15617
+   ]
+  },
+  "vendor_name": {
+   "value": "Kestrel Fasteners",
+   "page": 0,
+   "box": [
+    0.66647,
+    0.1233,
+    0.79335,
+    0.13367
+   ]
+  },
+  "po_reference": {
+   "value": "PO-040",
+   "page": 0,
+   "box": [
+    0.66675,
+    0.14257,
+    0.71885,
+    0.15294
+   ]
+  }
+ },
+ "lines": [
+  {
+   "sku": {
+    "value": "KF-W12",
+    "page": 0,
+    "box": [
+     0.07998,
+     0.22531,
+     0.13543,
+     0.23568
+    ]
+   },
+   "description": {
+    "value": "M12 spring washer box",
+    "page": 0,
+    "box": [
+     0.20597,
+     0.224,
+     0.36225,
+     0.23437
+    ]
+   },
+   "unit": {
+    "value": "BOX",
+    "page": 0,
+    "box": [
+     0.55033,
+     0.22191,
+     0.58226,
+     0.23228
+    ]
+   },
+   "received": {
+    "value": "52",
+    "page": 0,
+    "box": [
+     0.6847,
+     0.22098,
+     0.70152,
+     0.23135
+    ]
+   },
+   "accepted": {
+    "value": "50",
+    "page": 0,
+    "box": [
+     0.79053,
+     0.22019,
+     0.80734,
+     0.23056
+    ]
+   },
+   "rejected": {
+    "value": "2",
+    "page": 0,
+    "box": [
+     0.90354,
+     0.21939,
+     0.91195,
+     0.22976
+    ]
+   }
+  }
+ ]
+}

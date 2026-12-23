@@ -1,0 +1,33 @@
+# For GitHub's own computers. It uses made-up documents and passwords only.
+# Not tried yet. GitHub only starts it when this file is in the top folder of a repository.
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up from nothing
+        run: .\prism bootstrap
+      - name: Database matches the code
+        run: .\prism db-check
+      - name: Automated tests
+        run: .\prism test
+      - name: Clicks in a real browser
+        run: .\prism browser-test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-failures
+          path: test-results

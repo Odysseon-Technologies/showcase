@@ -1,0 +1,201 @@
+{
+ "file": "44-proof-of-delivery-photo.jpg",
+ "synthetic": true,
+ "seed": 20261223,
+ "source": "scan",
+ "cohort": "dev",
+ "layout": "N",
+ "expected_issues": [],
+ "document_type": "delivery_note",
+ "page_count": 1,
+ "fields": {
+  "delivery_number": {
+   "value": "POD-5530",
+   "page": 0,
+   "box": [
+    0.07177,
+    0.11696,
+    0.1432,
+    0.12733
+   ]
+  },
+  "shipment_reference": {
+   "value": "SHP-2070",
+   "page": 0,
+   "box": [
+    0.23972,
+    0.11428,
+    0.30947,
+    0.12465
+   ]
+  },
+  "delivery_date": {
+   "value": "2026-12-15",
+   "page": 0,
+   "box": [
+    0.44126,
+    0.11092,
+    0.52699,
+    0.12129
+   ]
+  },
+  "vendor_name": {
+   "value": "Oakhaven Pumps",
+   "page": 0,
+   "box": [
+    0.6092,
+    0.10794,
+    0.72937,
+    0.11831
+   ]
+  },
+  "receiver_name": {
+   "value": "Lindmark Stores",
+   "page": 0,
+   "box": [
+    0.79394,
+    0.10506,
+    0.90401,
+    0.11543
+   ]
+  },
+  "remarks": {
+   "value": "Left at gate 2",
+   "page": 0,
+   "box": [
+    0.24452,
+    0.26376,
+    0.33279,
+    0.27413
+   ]
+  }
+ },
+ "lines": [
+  {
+   "description": {
+    "value": "Centrifugal pump",
+    "page": 0,
+    "box": [
+     0.07394,
+     0.18431,
+     0.18906,
+     0.19468
+    ]
+   },
+   "unit": {
+    "value": "CRATE",
+    "page": 0,
+    "box": [
+     0.49382,
+     0.17808,
+     0.54506,
+     0.18845
+    ]
+   },
+   "dispatched": {
+    "value": "6",
+    "page": 0,
+    "box": [
+     0.70375,
+     0.17505,
+     0.71215,
+     0.18542
+    ]
+   },
+   "delivered": {
+    "value": "6",
+    "page": 0,
+    "box": [
+     0.89735,
+     0.17194,
+     0.90576,
+     0.18231
+    ]
+   }
+  },
+  {
+   "description": {
+    "value": "Gate valve 80 mm",
+    "page": 0,
+    "box": [
+     0.07458,
+     0.20443,
+     0.19726,
+     0.2148
+    ]
+   },
+   "unit": {
+    "value": "BOX",
+    "page": 0,
+    "box": [
+     0.49447,
+     0.19842,
+     0.5264,
+     0.20879
+    ]
+   },
+   "dispatched": {
+    "value": "24",
+    "page": 0,
+    "box": [
+     0.69599,
+     0.1953,
+     0.7128,
+     0.20567
+    ]
+   },
+   "delivered": {
+    "value": "24",
+    "page": 0,
+    "box": [
+     0.88959,
+     0.19219,
+     0.90641,
+     0.20256
+    ]
+   }
+  },
+  {
+   "description": {
+    "value": "Gasket set",
+    "page": 0,
+    "box": [
+     0.07524,
+     0.22502,
+     0.14751,
+     0.23539
+    ]
+   },
+   "unit": {
+    "value": "CARTON",
+    "page": 0,
+    "box": [
+     0.49511,
+     0.21835,
+     0.55894,
+     0.22872
+    ]
+   },
+   "dispatched": {
+    "value": "40",
+    "page": 0,
+    "box": [
+     0.69664,
+     0.21549,
+     0.71345,
+     0.22586
+    ]
+   },
+   "delivered": {
+    "value": "40",
+    "page": 0,
+    "box": [
+     0.89024,
+     0.21238,
+     0.90706,
+     0.22275
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "key": "purchase_order",
+  "version": 3,
+  "label": "Purchase order",
+  "titles": ["purchase order", "purchase order form", "supply order", "work order"],
+  "fields": [
+    {"key": "vendor_name", "label": "Supplier", "kind": "text", "required": true, "aliases": ["supplier name", "supplier", "vendor name", "vendor", "ordered from", "to, m/s", "to m/s", "m/s"]},
+    {"key": "po_number", "label": "Order number", "kind": "reference", "required": true, "aliases": ["purchase order number", "purchase order no", "purchase order ref", "purchase order", "po number", "po no", "po ref", "po reference", "p.o. #", "po #", "order number", "order no", "order ref no", "order ref", "order reference", "po id"]},
+    {"key": "po_date", "label": "Order date", "kind": "date", "required": false, "aliases": ["order date", "order dt", "po date", "po dt", "purchase order date", "date of order", "date of issue", "issue date", "issued on", "dated", "date", "dt"]},
+    {"key": "currency", "label": "Currency", "kind": "currency", "required": true, "aliases": ["currency", "currency code", "curr"], "fallback": "money_prefix"},
+    {"key": "order_total", "label": "Order total", "kind": "money", "required": false, "aliases": ["order total", "order value", "order amount", "total order value", "total order amount", "total po value", "total po amount", "po value", "po total", "grand total", "total amount", "total value", "net order value", "total"], "after_table": true}
+  ],
+  "line_columns": [
+    {"key": "sku", "label": "Item code", "kind": "text", "required": false, "aliases": ["item code", "item no", "item number", "item #", "part no", "part number", "part code", "product code", "material code", "material no", "material number", "article no", "article code", "stock code", "catalogue no", "sku", "code"]},
+    {"key": "description", "label": "Description", "kind": "text", "required": true, "aliases": ["description of goods", "description of goods and services", "description", "item description", "product description", "material description", "goods description", "charge description", "particulars", "item", "item name", "items", "product", "product name", "material", "goods", "service", "services", "charges", "article", "details", "contents", "nature of goods"], "words": ["contents", "description", "goods", "item", "items", "material", "particulars", "product", "service", "services", "specification"]},
+    {"key": "quantity", "label": "Quantity", "kind": "quantity", "required": true, "aliases": ["quantity", "qty", "order qty", "ordered qty", "quantity ordered", "qty ordered", "required qty", "reqd qty", "quantity required", "no of units", "nos", "pieces"], "words": ["qty", "quantity"]},
+    {"key": "unit", "label": "Unit", "kind": "text", "required": false, "aliases": ["unit", "units", "uom", "u/m", "per", "basis", "pack", "packing", "unit of measure", "pkg", "pkg type", "package type"]},
+    {"key": "unit_price", "label": "Unit price", "kind": "money", "required": true, "aliases": ["unit price", "unit rate", "unit cost", "price", "rate", "price each", "price per unit", "rate per unit", "price/unit", "rate/unit", "basic rate", "basic price", "list price", "cost"], "words": ["rate", "price", "cost"]},
+    {"key": "line_total", "label": "Line total", "kind": "money", "required": false, "aliases": ["line total", "line amount", "line value", "amount", "amt", "net amount", "net amt", "net value", "value", "total", "extended price", "extended amount", "total price", "taxable value", "taxable amount"], "words": ["amount", "amt", "value", "total"]}
+  ],
+  "other_labels": ["payment terms", "terms of payment", "terms", "ship to", "bill to", "billed to", "sold to", "deliver to", "delivery address", "buyer", "customer", "consignee", "contact", "phone", "email", "gstin", "gst no", "pan", "state code", "place of supply", "vehicle no", "driver", "transporter", "mode of transport", "dispatched through", "e-way bill no", "bank details", "account no", "ifsc", "prepared by", "approved by", "authorised signatory", "page", "delivery terms", "deliver by", "incoterms", "department", "project", "cost centre", "weight", "gross weight", "net weight", "packages"],
+  "ignore_rows": ["^continued\\b", "^page \\d+", "^carried forward", "^brought forward", "^e\\.? ?& ?o\\.? ?e"]
+}

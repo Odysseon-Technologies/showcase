@@ -1,0 +1,21 @@
+{
+  "key": "goods_receipt",
+  "version": 1,
+  "label": "Goods receipt",
+  "titles": ["goods receipt note", "goods received note", "goods receipt", "grn"],
+  "fields": [
+    { "key": "vendor_name", "label": "Supplier", "kind": "text", "required": true, "aliases": ["supplier name", "supplier", "vendor name", "vendor", "received from"] },
+    { "key": "receipt_number", "label": "Receipt number", "kind": "reference", "required": true, "aliases": ["grn number", "grn no", "receipt number", "receipt no"] },
+    { "key": "po_reference", "label": "PO reference", "kind": "reference", "required": true, "aliases": ["purchase order number", "purchase order no", "po number", "po no", "po ref", "order number", "order no", "against order"] },
+    { "key": "received_date", "label": "Received date", "kind": "date", "required": true, "aliases": ["received date", "date received", "received on", "receipt date", "grn date", "date"] }
+  ],
+  "line_columns": [
+    { "key": "sku", "label": "Item code", "kind": "text", "required": false, "aliases": ["item code", "part no", "part number", "sku", "code", "item no"] },
+    { "key": "description", "label": "Description", "kind": "text", "required": true, "aliases": ["description of goods", "description", "particulars", "item", "product", "goods"] },
+    { "key": "unit", "label": "Unit", "kind": "text", "required": false, "aliases": ["unit", "uom", "per"] },
+    { "key": "received", "label": "Received", "kind": "quantity", "required": false, "aliases": ["received", "qty received", "received qty", "quantity received", "quantity", "qty"] },
+    { "key": "accepted", "label": "Accepted", "kind": "quantity", "required": true, "aliases": ["accepted", "qty accepted", "accepted qty", "quantity accepted"] },
+    { "key": "rejected", "label": "Rejected", "kind": "quantity", "required": false, "aliases": ["rejected", "qty rejected", "rejected qty", "quantity rejected"] }
+  ],
+  "ignore_rows": ["^continued\\b", "^page \\d+", "^carried forward", "^brought forward"]
+}

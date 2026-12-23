@@ -1,0 +1,22 @@
+{
+  "key": "purchase_order",
+  "version": 1,
+  "label": "Purchase order",
+  "titles": ["purchase order"],
+  "fields": [
+    { "key": "vendor_name", "label": "Supplier", "kind": "text", "required": true, "aliases": ["supplier name", "supplier", "vendor name", "vendor", "ordered from"] },
+    { "key": "po_number", "label": "Order number", "kind": "reference", "required": true, "aliases": ["purchase order number", "purchase order no", "po number", "po no", "order number", "order no"] },
+    { "key": "po_date", "label": "Order date", "kind": "date", "required": false, "aliases": ["order date", "po date", "date of order", "dated", "date"] },
+    { "key": "currency", "label": "Currency", "kind": "currency", "required": true, "aliases": ["currency"], "fallback": "money_prefix" },
+    { "key": "order_total", "label": "Order total", "kind": "money", "required": false, "aliases": ["order total", "order value", "grand total", "total amount", "total value", "total"], "after_table": true }
+  ],
+  "line_columns": [
+    { "key": "sku", "label": "Item code", "kind": "text", "required": false, "aliases": ["item code", "part no", "part number", "sku", "code", "item no"] },
+    { "key": "description", "label": "Description", "kind": "text", "required": true, "aliases": ["description of goods", "description", "particulars", "item", "product", "goods"] },
+    { "key": "quantity", "label": "Quantity", "kind": "quantity", "required": true, "aliases": ["quantity", "qty", "order qty", "quantity ordered", "qty ordered"] },
+    { "key": "unit", "label": "Unit", "kind": "text", "required": false, "aliases": ["unit", "uom", "per"] },
+    { "key": "unit_price", "label": "Unit price", "kind": "money", "required": true, "aliases": ["unit price", "rate", "price", "price each"] },
+    { "key": "line_total", "label": "Line total", "kind": "money", "required": false, "aliases": ["line total", "amount", "value", "total"] }
+  ],
+  "ignore_rows": ["^continued\\b", "^page \\d+", "^carried forward", "^brought forward"]
+}

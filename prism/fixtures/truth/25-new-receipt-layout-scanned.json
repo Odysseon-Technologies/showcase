@@ -1,0 +1,211 @@
+{
+ "file": "25-new-receipt-layout-scanned.pdf",
+ "synthetic": true,
+ "seed": 20261223,
+ "source": "scan",
+ "cohort": "dev",
+ "document_type": "goods_receipt",
+ "layout": "F",
+ "expected_issues": [],
+ "page_count": 1,
+ "fields": {
+  "receipt_number": {
+   "value": "GRN-130",
+   "page": 0,
+   "box": [
+    0.0773,
+    0.10844,
+    0.14825,
+    0.11996
+   ]
+  },
+  "received_date": {
+   "value": "2026-12-16",
+   "page": 0,
+   "box": [
+    0.27887,
+    0.10664,
+    0.36293,
+    0.11816
+   ]
+  },
+  "po_reference": {
+   "value": "PO-031",
+   "page": 0,
+   "box": [
+    0.49724,
+    0.10486,
+    0.55513,
+    0.11638
+   ]
+  },
+  "vendor_name": {
+   "value": "Corvane Tooling",
+   "page": 0,
+   "box": [
+    0.68202,
+    0.10299,
+    0.80525,
+    0.11451
+   ]
+  }
+ },
+ "lines": [
+  {
+   "description": {
+    "value": "Carbide insert CNMG",
+    "page": 0,
+    "box": [
+     0.07845,
+     0.17552,
+     0.22295,
+     0.18589
+    ]
+   },
+   "unit": {
+    "value": "NOS",
+    "page": 0,
+    "box": [
+     0.448,
+     0.17281,
+     0.48076,
+     0.18318
+    ]
+   },
+   "received": {
+    "value": "40",
+    "page": 0,
+    "box": [
+     0.59917,
+     0.17158,
+     0.61598,
+     0.18195
+    ]
+   },
+   "accepted": {
+    "value": "40",
+    "page": 0,
+    "box": [
+     0.73355,
+     0.17042,
+     0.75036,
+     0.18079
+    ]
+   },
+   "rejected": {
+    "value": "0",
+    "page": 0,
+    "box": [
+     0.902,
+     0.169,
+     0.91041,
+     0.17937
+    ]
+   }
+  },
+  {
+   "description": {
+    "value": "Boring bar 20 mm",
+    "page": 0,
+    "box": [
+     0.07878,
+     0.19463,
+     0.19894,
+     0.205
+    ]
+   },
+   "unit": {
+    "value": "NOS",
+    "page": 0,
+    "box": [
+     0.44833,
+     0.19181,
+     0.48109,
+     0.20218
+    ]
+   },
+   "received": {
+    "value": "6",
+    "page": 0,
+    "box": [
+     0.6079,
+     0.19054,
+     0.61631,
+     0.20091
+    ]
+   },
+   "accepted": {
+    "value": "6",
+    "page": 0,
+    "box": [
+     0.74229,
+     0.18938,
+     0.75069,
+     0.19975
+    ]
+   },
+   "rejected": {
+    "value": "0",
+    "page": 0,
+    "box": [
+     0.90233,
+     0.18799,
+     0.91074,
+     0.19836
+    ]
+   }
+  },
+  {
+   "description": {
+    "value": "Coolant concentrate",
+    "page": 0,
+    "box": [
+     0.0791,
+     0.21357,
+     0.21441,
+     0.22394
+    ]
+   },
+   "unit": {
+    "value": "CAN",
+    "page": 0,
+    "box": [
+     0.44866,
+     0.21082,
+     0.48058,
+     0.22119
+    ]
+   },
+   "received": {
+    "value": "3",
+    "page": 0,
+    "box": [
+     0.60823,
+     0.20955,
+     0.61664,
+     0.21992
+    ]
+   },
+   "accepted": {
+    "value": "3",
+    "page": 0,
+    "box": [
+     0.74262,
+     0.20839,
+     0.75102,
+     0.21876
+    ]
+   },
+   "rejected": {
+    "value": "0",
+    "page": 0,
+    "box": [
+     0.90266,
+     0.207,
+     0.91107,
+     0.21737
+    ]
+   }
+  }
+ ]
+}

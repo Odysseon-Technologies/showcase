@@ -1,0 +1,47 @@
+supplier,order_number,currency,item_code,description,quantity,unit,unit_price,already_billed
+Northgate Alloys,PO-014,INR,AL-6061,Aluminium ingot 6061,500,KG,245.50,0
+Northgate Alloys,PO-014,INR,ZN-9995,Zinc ingot 99.95,240,KG,282.00,0
+Northgate Alloys,PO-014,INR,CU-ROD8,Copper rod 8 mm,71.0,KG,910.00,0
+Northgate Alloys,PO-014,INR,FLX-20,Foundry flux,40,BAG,465.75,0
+Bluepeak Components,PO-022,INR,BP-100,Hose clamp type 80,34,PCS,90.00,0
+Bluepeak Components,PO-022,INR,BP-101,Ball bearing type 25,12,PCS,686.50,0
+Bluepeak Components,PO-022,INR,BP-102,Coupling insert type 13,47,SET,66.50,0
+Bluepeak Components,PO-022,INR,BP-103,Coupling insert type 15,6,SET,551.00,0
+Bluepeak Components,PO-022,INR,BP-104,Hose clamp type 47,23,NOS,751.25,0
+Bluepeak Components,PO-022,INR,BP-105,Gasket set type 97,29,SET,547.00,0
+Bluepeak Components,PO-022,INR,BP-106,Ball bearing type 92,49,SET,97.75,0
+Bluepeak Components,PO-022,INR,BP-107,Ball bearing type 13,31,NOS,609.50,0
+Bluepeak Components,PO-022,INR,BP-108,Hose clamp type 63,53,SET,785.50,0
+Bluepeak Components,PO-022,INR,BP-109,Ball bearing type 17,3,PCS,771.50,0
+Bluepeak Components,PO-022,INR,BP-110,Ball bearing type 77,50,PCS,142.25,0
+Bluepeak Components,PO-022,INR,BP-111,Hose clamp type 66,27,SET,835.25,0
+Bluepeak Components,PO-022,INR,BP-112,Drive belt type 59,27,NOS,309.50,0
+Bluepeak Components,PO-022,INR,BP-113,Coupling insert type 71,43,NOS,855.75,0
+Bluepeak Components,PO-022,INR,BP-114,Gasket set type 80,2,PCS,278.75,0
+Bluepeak Components,PO-022,INR,BP-115,Circlip pack type 39,5,SET,177.00,0
+Bluepeak Components,PO-022,INR,BP-116,Hose clamp type 14,48,PCS,176.75,0
+Bluepeak Components,PO-022,INR,BP-117,Oil seal type 41,12,PCS,706.50,0
+Bluepeak Components,PO-022,INR,BP-118,Gasket set type 60,2,SET,550.75,0
+Bluepeak Components,PO-022,INR,BP-119,Drive belt type 80,12,NOS,635.75,0
+Bluepeak Components,PO-022,INR,BP-120,Hose clamp type 30,28,PCS,887.25,0
+Bluepeak Components,PO-022,INR,BP-121,Coupling insert type 39,2,PCS,662.75,0
+Bluepeak Components,PO-022,INR,BP-122,Hose clamp type 74,49,NOS,629.50,0
+Bluepeak Components,PO-022,INR,BP-123,Hose clamp type 48,13,PCS,193.00,0
+Bluepeak Components,PO-022,INR,BP-124,Ball bearing type 17,60,SET,351.00,0
+Bluepeak Components,PO-022,INR,BP-125,Hose clamp type 27,47,SET,789.00,0
+Bluepeak Components,PO-022,INR,BP-126,Gasket set type 13,20,NOS,699.25,0
+Bluepeak Components,PO-022,INR,BP-127,Gasket set type 36,55,NOS,811.75,0
+Bluepeak Components,PO-022,INR,BP-128,Drive belt type 54,4,PCS,439.00,0
+Bluepeak Components,PO-022,INR,BP-129,Gasket set type 60,39,PCS,121.50,0
+Bluepeak Components,PO-022,INR,BP-130,Hose clamp type 26,16,PCS,198.25,0
+Bluepeak Components,PO-022,INR,BP-131,Oil seal type 35,23,PCS,625.50,0
+Bluepeak Components,PO-022,INR,BP-132,Hose clamp type 69,51,SET,173.25,0
+Bluepeak Components,PO-022,INR,BP-133,Gasket set type 80,12,SET,755.25,0
+Bluepeak Components,PO-022,INR,BP-134,Hose clamp type 22,21,SET,446.25,0
+Bluepeak Components,PO-022,INR,BP-135,Drive belt type 36,8,SET,269.00,0
+Bluepeak Components,PO-022,INR,BP-136,Ball bearing type 79,19,NOS,267.75,0
+Bluepeak Components,PO-022,INR,BP-137,Gasket set type 83,14,PCS,739.00,0
+Kestrel Fasteners,PO-040,INR,KF-W12,M12 spring washer box,100,BOX,50.00,30
+Northgate Alloys,PO-052,INR,AL-6061,Aluminium ingot 6061,100,KG,245.50,0
+Northgate Alloys,PO-052,INR,CU-ROD8,Copper rod 8 mm,40,KG,910.00,0
+Northgate Alloys,PO-052,INR,FLX-20,Foundry flux,10,BAG,465.75,0

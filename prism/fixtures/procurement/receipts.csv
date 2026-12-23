@@ -1,0 +1,46 @@
+supplier,order_number,receipt_number,received_date,item_code,description,accepted,rejected,unit
+Northgate Alloys,PO-014,GRN-104,2026-12-04,AL-6061,Aluminium ingot 6061,500,0,KG
+Northgate Alloys,PO-014,GRN-104,2026-12-04,ZN-9995,Zinc ingot 99.95,240,0,KG
+Northgate Alloys,PO-014,GRN-104,2026-12-04,CU-ROD8,Copper rod 8 mm,71.0,0,KG
+Northgate Alloys,PO-014,GRN-104,2026-12-04,FLX-20,Foundry flux,40,0,BAG
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-100,Hose clamp type 80,34,0,PCS
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-101,Ball bearing type 25,12,0,PCS
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-102,Coupling insert type 13,47,0,SET
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-103,Coupling insert type 15,6,0,SET
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-104,Hose clamp type 47,23,0,NOS
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-105,Gasket set type 97,29,0,SET
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-106,Ball bearing type 92,49,0,SET
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-107,Ball bearing type 13,31,0,NOS
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-108,Hose clamp type 63,53,0,SET
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-109,Ball bearing type 17,3,0,PCS
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-110,Ball bearing type 77,50,0,PCS
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-111,Hose clamp type 66,27,0,SET
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-112,Drive belt type 59,27,0,NOS
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-113,Coupling insert type 71,43,0,NOS
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-114,Gasket set type 80,2,0,PCS
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-115,Circlip pack type 39,5,0,SET
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-116,Hose clamp type 14,48,0,PCS
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-117,Oil seal type 41,12,0,PCS
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-118,Gasket set type 60,2,0,SET
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-119,Drive belt type 80,12,0,NOS
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-120,Hose clamp type 30,28,0,PCS
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-121,Coupling insert type 39,2,0,PCS
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-122,Hose clamp type 74,49,0,NOS
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-123,Hose clamp type 48,13,0,PCS
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-124,Ball bearing type 17,60,0,SET
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-125,Hose clamp type 27,47,0,SET
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-126,Gasket set type 13,20,0,NOS
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-127,Gasket set type 36,55,0,NOS
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-128,Drive belt type 54,4,0,PCS
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-129,Gasket set type 60,39,0,PCS
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-130,Hose clamp type 26,16,0,PCS
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-131,Oil seal type 35,23,0,PCS
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-132,Hose clamp type 69,51,0,SET
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-133,Gasket set type 80,12,0,SET
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-134,Hose clamp type 22,21,0,SET
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-135,Drive belt type 36,8,0,SET
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-136,Ball bearing type 79,19,0,NOS
+Bluepeak Components,PO-022,GRN-109,2026-12-08,BP-137,Gasket set type 83,14,0,PCS
+Northgate Alloys,PO-052,GRN-124,2026-12-19,AL-6061,Aluminium ingot 6061,100,0,KG
+Northgate Alloys,PO-052,GRN-124,2026-12-19,CU-ROD8,Copper rod 8 mm,40,0,KG
+Northgate Alloys,PO-052,GRN-124,2026-12-19,FLX-20,Foundry flux,10,0,BAG

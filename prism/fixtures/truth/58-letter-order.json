@@ -1,0 +1,169 @@
+{
+ "file": "58-letter-order.pdf",
+ "synthetic": true,
+ "seed": 20261223,
+ "source": "native",
+ "cohort": "dev",
+ "document_type": "purchase_order",
+ "expected_issues": [],
+ "layout": "T",
+ "page_count": 1,
+ "fields": {
+  "po_number": {
+   "value": "PO-073",
+   "page": 0,
+   "box": [
+    0.08399,
+    0.11269,
+    0.20019,
+    0.12364
+   ]
+  },
+  "po_date": {
+   "value": "2026-12-10",
+   "page": 0,
+   "box": [
+    0.36958,
+    0.11269,
+    0.51152,
+    0.12364
+   ]
+  },
+  "vendor_name": {
+   "value": "Rosewater Engineering Works",
+   "page": 0,
+   "box": [
+    0.08399,
+    0.13882,
+    0.36692,
+    0.14977
+   ]
+  },
+  "order_total": {
+   "value": "29092.50",
+   "page": 0,
+   "box": [
+    0.80769,
+    0.27735,
+    0.91601,
+    0.28887
+   ]
+  },
+  "currency": {
+   "value": "INR",
+   "page": 0,
+   "box": [
+    0.80769,
+    0.27735,
+    0.91601,
+    0.28887
+   ]
+  }
+ },
+ "lines": [
+  {
+   "description": {
+    "value": "Machined flange 150 mm",
+    "page": 0,
+    "box": [
+     0.11759,
+     0.22123,
+     0.28733,
+     0.2316
+    ]
+   },
+   "quantity": {
+    "value": "40",
+    "page": 0,
+    "box": [
+     0.57115,
+     0.22123,
+     0.58796,
+     0.2316
+    ]
+   },
+   "unit": {
+    "value": "NOS",
+    "page": 0,
+    "box": [
+     0.60476,
+     0.22123,
+     0.63752,
+     0.2316
+    ]
+   },
+   "unit_price": {
+    "value": "612.00",
+    "page": 0,
+    "box": [
+     0.70972,
+     0.22123,
+     0.75595,
+     0.2316
+    ]
+   },
+   "line_total": {
+    "value": "24480.00",
+    "page": 0,
+    "box": [
+     0.84876,
+     0.22123,
+     0.91601,
+     0.2316
+    ]
+   }
+  },
+  {
+   "description": {
+    "value": "Foundation bolt set",
+    "page": 0,
+    "box": [
+     0.11759,
+     0.24142,
+     0.24618,
+     0.25179
+    ]
+   },
+   "quantity": {
+    "value": "25",
+    "page": 0,
+    "box": [
+     0.57115,
+     0.24142,
+     0.58796,
+     0.25179
+    ]
+   },
+   "unit": {
+    "value": "NOS",
+    "page": 0,
+    "box": [
+     0.60476,
+     0.24142,
+     0.63752,
+     0.25179
+    ]
+   },
+   "unit_price": {
+    "value": "184.50",
+    "page": 0,
+    "box": [
+     0.70972,
+     0.24142,
+     0.75595,
+     0.25179
+    ]
+   },
+   "line_total": {
+    "value": "4612.50",
+    "page": 0,
+    "box": [
+     0.85716,
+     0.24142,
+     0.91601,
+     0.25179
+    ]
+   }
+  }
+ ]
+}

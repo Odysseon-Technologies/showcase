@@ -1,0 +1,159 @@
+{
+ "file": "61-inspection-report-scanned.pdf",
+ "synthetic": true,
+ "seed": 20261223,
+ "source": "scan",
+ "cohort": "dev",
+ "document_type": "goods_receipt",
+ "expected_issues": [],
+ "layout": "U",
+ "page_count": 1,
+ "fields": {
+  "receipt_number": {
+   "value": "GRN-152",
+   "page": 0,
+   "box": [
+    0.21604,
+    0.08512,
+    0.27988,
+    0.09549
+   ]
+  },
+  "received_date": {
+   "value": "2026-12-21",
+   "page": 0,
+   "box": [
+    0.21578,
+    0.10301,
+    0.30235,
+    0.11338
+   ]
+  },
+  "vendor_name": {
+   "value": "Rosewater Engineering Works",
+   "page": 0,
+   "box": [
+    0.63599,
+    0.0888,
+    0.85443,
+    0.09917
+   ]
+  },
+  "po_reference": {
+   "value": "PO-073",
+   "page": 0,
+   "box": [
+    0.63573,
+    0.106,
+    0.68783,
+    0.11637
+   ]
+  }
+ },
+ "lines": [
+  {
+   "description": {
+    "value": "Machined flange 150 mm",
+    "page": 0,
+    "box": [
+     0.0888,
+     0.16891,
+     0.25855,
+     0.17928
+    ]
+   },
+   "unit": {
+    "value": "NOS",
+    "page": 0,
+    "box": [
+     0.44156,
+     0.17101,
+     0.47433,
+     0.18138
+    ]
+   },
+   "received": {
+    "value": "40",
+    "page": 0,
+    "box": [
+     0.60953,
+     0.1722,
+     0.62634,
+     0.18257
+    ]
+   },
+   "accepted": {
+    "value": "40",
+    "page": 0,
+    "box": [
+     0.74392,
+     0.17319,
+     0.76073,
+     0.18356
+    ]
+   },
+   "rejected": {
+    "value": "0",
+    "page": 0,
+    "box": [
+     0.91237,
+     0.17441,
+     0.92078,
+     0.18478
+    ]
+   }
+  },
+  {
+   "description": {
+    "value": "Foundation bolt set",
+    "page": 0,
+    "box": [
+     0.0885,
+     0.18894,
+     0.21709,
+     0.19931
+    ]
+   },
+   "unit": {
+    "value": "NOS",
+    "page": 0,
+    "box": [
+     0.44126,
+     0.1912,
+     0.47403,
+     0.20157
+    ]
+   },
+   "received": {
+    "value": "25",
+    "page": 0,
+    "box": [
+     0.60924,
+     0.19238,
+     0.62605,
+     0.20275
+    ]
+   },
+   "accepted": {
+    "value": "25",
+    "page": 0,
+    "box": [
+     0.74362,
+     0.19338,
+     0.76043,
+     0.20375
+    ]
+   },
+   "rejected": {
+    "value": "0",
+    "page": 0,
+    "box": [
+     0.91207,
+     0.1946,
+     0.92048,
+     0.20497
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "file": "42-delivery-note-short-scanned.pdf",
+ "synthetic": true,
+ "seed": 20261223,
+ "source": "scan",
+ "cohort": "dev",
+ "document_type": "delivery_note",
+ "expected_issues": [
+  "DELIVERY_DIFFERENCE"
+ ],
+ "layout": "M",
+ "page_count": 1,
+ "fields": {
+  "delivery_number": {
+   "value": "DN-88163",
+   "page": 0,
+   "box": [
+    0.23079,
+    0.10354,
+    0.29969,
+    0.11391
+   ]
+  },
+  "shipment_reference": {
+   "value": "SHP-2057",
+   "page": 0,
+   "box": [
+    0.23117,
+    0.12254,
+    0.30092,
+    0.1329
+   ]
+  },
+  "delivery_date": {
+   "value": "2026-12-18",
+   "page": 0,
+   "box": [
+    0.23154,
+    0.14146,
+    0.31812,
+    0.15183
+   ]
+  },
+  "vendor_name": {
+   "value": "Oakhaven Pumps",
+   "page": 0,
+   "box": [
+    0.68432,
+    0.09878,
+    0.8112,
+    0.10915
+   ]
+  },
+  "receiver_name": {
+   "value": "Lindmark Stores",
+   "page": 0,
+   "box": [
+    0.6847,
+    0.11782,
+    0.804,
+    0.12818
+   ]
+  },
+  "remarks": {
+   "value": "3 boxes of gate valves damaged by water",
+   "page": 0,
+   "box": [
+    0.18084,
+    0.29543,
+    0.45985,
+    0.3058
+   ]
+  }
+ },
+ "lines": [
+  {
+   "sku": {
+    "value": "PMP-20",
+    "page": 0,
+    "box": [
+     0.07839,
+     0.21322,
+     0.133,
+     0.22359
+    ]
+   },
+   "description": {
+    "value": "Centrifugal pump",
+    "page": 0,
+    "box": [
+     0.20438,
+     0.21167,
+     0.31949,
+     0.22204
+    ]
+   },
+   "unit": {
+    "value": "CRATE",
+    "page": 0,
+    "box": [
+     0.56551,
+     0.20842,
+     0.61675,
+     0.21879
+    ]
+   },
+   "dispatched": {
+    "value": "6",
+    "page": 0,
+    "box": [
+     0.74189,
+     0.20689,
+     0.75029,
+     0.21726
+    ]
+   },
+   "delivered": {
+    "value": "6",
+    "page": 0,
+    "box": [
+     0.90192,
+     0.20531,
+     0.91033,
+     0.21568
+    ]
+   }
+  },
+  {
+   "sku": {
+    "value": "VLV-08",
+    "page": 0,
+    "box": [
+     0.07879,
+     0.23342,
+     0.12922,
+     0.24379
+    ]
+   },
+   "description": {
+    "value": "Gate valve 80 mm",
+    "page": 0,
+    "box": [
+     0.20477,
+     0.23182,
+     0.32744,
+     0.24219
+    ]
+   },
+   "unit": {
+    "value": "BOX",
+    "page": 0,
+    "box": [
+     0.56591,
+     0.22871,
+     0.59785,
+     0.23908
+    ]
+   },
+   "dispatched": {
+    "value": "24",
+    "page": 0,
+    "box": [
+     0.73388,
+     0.22712,
+     0.75069,
+     0.23749
+    ]
+   },
+   "delivered": {
+    "value": "21",
+    "page": 0,
+    "box": [
+     0.89391,
+     0.22554,
+     0.91073,
+     0.23591
+    ]
+   }
+  },
+  {
+   "sku": {
+    "value": "GSK-11",
+    "page": 0,
+    "box": [
+     0.07919,
+     0.25361,
+     0.13297,
+     0.26398
+    ]
+   },
+   "description": {
+    "value": "Gasket set",
+    "page": 0,
+    "box": [
+     0.20518,
+     0.25227,
+     0.27745,
+     0.26264
+    ]
+   },
+   "unit": {
+    "value": "CARTON",
+    "page": 0,
+    "box": [
+     0.56631,
+     0.24875,
+     0.63015,
+     0.25912
+    ]
+   },
+   "dispatched": {
+    "value": "40",
+    "page": 0,
+    "box": [
+     0.73428,
+     0.24732,
+     0.75109,
+     0.25769
+    ]
+   },
+   "delivered": {
+    "value": "40",
+    "page": 0,
+    "box": [
+     0.89431,
+     0.24574,
+     0.91113,
+     0.25611
+    ]
+   }
+  }
+ ]
+}

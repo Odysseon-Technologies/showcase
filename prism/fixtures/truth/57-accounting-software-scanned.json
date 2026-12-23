@@ -1,0 +1,199 @@
+{
+ "file": "57-accounting-software-scanned.pdf",
+ "synthetic": true,
+ "seed": 20261223,
+ "source": "scan",
+ "cohort": "dev",
+ "document_type": "invoice",
+ "expected_issues": [],
+ "layout": "R",
+ "page_count": 1,
+ "fields": {
+  "vendor_name": {
+   "value": "Rosewater Engineering Works",
+   "page": 0,
+   "box": [
+    0.09247,
+    0.06193,
+    0.408,
+    0.07691
+   ]
+  },
+  "invoice_number": {
+   "value": "REW/1204",
+   "page": 0,
+   "box": [
+    0.54578,
+    0.07946,
+    0.61888,
+    0.08983
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-12-22",
+   "page": 0,
+   "box": [
+    0.74734,
+    0.08144,
+    0.81877,
+    0.09181
+   ]
+  },
+  "po_reference": {
+   "value": "PO-073",
+   "page": 0,
+   "box": [
+    0.54447,
+    0.14587,
+    0.59657,
+    0.15624
+   ]
+  },
+  "tax_cgst": {
+   "value": "2618.33",
+   "page": 0,
+   "box": [
+    0.87041,
+    0.25128,
+    0.92925,
+    0.26165
+   ]
+  },
+  "tax_sgst": {
+   "value": "2618.33",
+   "page": 0,
+   "box": [
+    0.87006,
+    0.2691,
+    0.9289,
+    0.27947
+   ]
+  },
+  "grand_total": {
+   "value": "34329.16",
+   "page": 0,
+   "box": [
+    0.82288,
+    0.29292,
+    0.92841,
+    0.30444
+   ]
+  },
+  "currency": {
+   "value": "INR",
+   "page": 0,
+   "box": [
+    0.82288,
+    0.29292,
+    0.92841,
+    0.30444
+   ]
+  }
+ },
+ "lines": [
+  {
+   "description": {
+    "value": "Machined flange 150 mm",
+    "page": 0,
+    "box": [
+     0.12676,
+     0.19934,
+     0.2965,
+     0.20971
+    ]
+   },
+   "quantity": {
+    "value": "40",
+    "page": 0,
+    "box": [
+     0.62394,
+     0.20368,
+     0.67772,
+     0.21405
+    ]
+   },
+   "unit_price": {
+    "value": "612.00",
+    "page": 0,
+    "box": [
+     0.72387,
+     0.20463,
+     0.7701,
+     0.215
+    ]
+   },
+   "unit": {
+    "value": "NOS",
+    "page": 0,
+    "box": [
+     0.7869,
+     0.20519,
+     0.81966,
+     0.21556
+    ]
+   },
+   "line_total": {
+    "value": "24480.00",
+    "page": 0,
+    "box": [
+     0.8629,
+     0.20611,
+     0.93014,
+     0.21648
+    ]
+   }
+  },
+  {
+   "description": {
+    "value": "Foundation bolt set",
+    "page": 0,
+    "box": [
+     0.12636,
+     0.21934,
+     0.25495,
+     0.22971
+    ]
+   },
+   "quantity": {
+    "value": "25",
+    "page": 0,
+    "box": [
+     0.62354,
+     0.22388,
+     0.67732,
+     0.23425
+    ]
+   },
+   "unit_price": {
+    "value": "184.50",
+    "page": 0,
+    "box": [
+     0.72347,
+     0.22483,
+     0.7697,
+     0.2352
+    ]
+   },
+   "unit": {
+    "value": "NOS",
+    "page": 0,
+    "box": [
+     0.7865,
+     0.22538,
+     0.81926,
+     0.23575
+    ]
+   },
+   "line_total": {
+    "value": "4612.50",
+    "page": 0,
+    "box": [
+     0.8709,
+     0.22635,
+     0.92974,
+     0.23672
+    ]
+   }
+  }
+ ]
+}

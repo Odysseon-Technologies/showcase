@@ -1,0 +1,161 @@
+{
+ "file": "62-delivery-challan.pdf",
+ "synthetic": true,
+ "seed": 20261223,
+ "source": "native",
+ "cohort": "dev",
+ "document_type": "delivery_note",
+ "expected_issues": [
+  "DELIVERY_DIFFERENCE"
+ ],
+ "layout": "V",
+ "page_count": 1,
+ "fields": {
+  "vendor_name": {
+   "value": "Fennimore Lubricants",
+   "page": 0,
+   "box": [
+    0.08399,
+    0.07632,
+    0.31334,
+    0.09129
+   ]
+  },
+  "delivery_number": {
+   "value": "DC-2290",
+   "page": 0,
+   "box": [
+    0.23519,
+    0.11076,
+    0.29568,
+    0.12113
+   ]
+  },
+  "delivery_date": {
+   "value": "2026-12-20",
+   "page": 0,
+   "box": [
+    0.23519,
+    0.12858,
+    0.32091,
+    0.13895
+   ]
+  },
+  "shipment_reference": {
+   "value": "SHP-2101",
+   "page": 0,
+   "box": [
+    0.65516,
+    0.11076,
+    0.7249,
+    0.12113
+   ]
+  },
+  "receiver_name": {
+   "value": "Lindmark Stores",
+   "page": 0,
+   "box": [
+    0.65516,
+    0.12858,
+    0.76523,
+    0.13895
+   ]
+  },
+  "remarks": {
+   "value": "2 boxes missing",
+   "page": 0,
+   "box": [
+    0.08399,
+    0.25211,
+    0.26127,
+    0.26248
+   ]
+  }
+ },
+ "lines": [
+  {
+   "description": {
+    "value": "Hydraulic oil 200 L",
+    "page": 0,
+    "box": [
+     0.15959,
+     0.19035,
+     0.28394,
+     0.20072
+    ]
+   },
+   "unit": {
+    "value": "DRUM",
+    "page": 0,
+    "box": [
+     0.47037,
+     0.19035,
+     0.51571,
+     0.20072
+    ]
+   },
+   "dispatched": {
+    "value": "14",
+    "page": 0,
+    "box": [
+     0.65515,
+     0.19035,
+     0.67196,
+     0.20072
+    ]
+   },
+   "delivered": {
+    "value": "14",
+    "page": 0,
+    "box": [
+     0.76434,
+     0.19035,
+     0.78115,
+     0.20072
+    ]
+   }
+  },
+  {
+   "description": {
+    "value": "Oil filter",
+    "page": 0,
+    "box": [
+     0.15959,
+     0.21054,
+     0.21083,
+     0.22091
+    ]
+   },
+   "unit": {
+    "value": "BOX",
+    "page": 0,
+    "box": [
+     0.47037,
+     0.21054,
+     0.5023,
+     0.22091
+    ]
+   },
+   "dispatched": {
+    "value": "30",
+    "page": 0,
+    "box": [
+     0.65515,
+     0.21054,
+     0.67196,
+     0.22091
+    ]
+   },
+   "delivered": {
+    "value": "28",
+    "page": 0,
+    "box": [
+     0.76434,
+     0.21054,
+     0.78115,
+     0.22091
+    ]
+   }
+  }
+ ]
+}

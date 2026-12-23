@@ -1,0 +1,159 @@
+{
+ "file": "75-bill-for-work.pdf",
+ "synthetic": true,
+ "seed": 20261223,
+ "source": "native",
+ "cohort": "held_out",
+ "document_type": "invoice",
+ "expected_issues": [],
+ "layout": "CC",
+ "page_count": 1,
+ "fields": {
+  "vendor_name": {
+   "value": "Greystone Maintenance",
+   "page": 0,
+   "box": [
+    0.08399,
+    0.07869,
+    0.33036,
+    0.09367
+   ]
+  },
+  "invoice_number": {
+   "value": "GM-118",
+   "page": 0,
+   "box": [
+    0.08399,
+    0.12457,
+    0.19662,
+    0.13552
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-12-21",
+   "page": 0,
+   "box": [
+    0.36958,
+    0.12457,
+    0.49201,
+    0.13552
+   ]
+  },
+  "po_reference": {
+   "value": "WO-083",
+   "page": 0,
+   "box": [
+    0.65516,
+    0.12457,
+    0.78463,
+    0.13552
+   ]
+  },
+  "grand_total": {
+   "value": "13380.00",
+   "page": 0,
+   "box": [
+    0.80769,
+    0.25597,
+    0.91601,
+    0.26749
+   ]
+  },
+  "currency": {
+   "value": "INR",
+   "page": 0,
+   "box": [
+    0.80769,
+    0.25597,
+    0.91601,
+    0.26749
+   ]
+  }
+ },
+ "lines": [
+  {
+   "description": {
+    "value": "Fitter for furnace repair",
+    "page": 0,
+    "box": [
+     0.13439,
+     0.19985,
+     0.28815,
+     0.21022
+    ]
+   },
+   "quantity": {
+    "value": "6",
+    "page": 0,
+    "box": [
+     0.57956,
+     0.19985,
+     0.58796,
+     0.21022
+    ]
+   },
+   "unit_price": {
+    "value": "1450.00",
+    "page": 0,
+    "box": [
+     0.68031,
+     0.19985,
+     0.73915,
+     0.21022
+    ]
+   },
+   "line_total": {
+    "value": "8700.00",
+    "page": 0,
+    "box": [
+     0.85716,
+     0.19985,
+     0.91601,
+     0.21022
+    ]
+   }
+  },
+  {
+   "description": {
+    "value": "Helper",
+    "page": 0,
+    "box": [
+     0.13439,
+     0.22004,
+     0.17892,
+     0.23041
+    ]
+   },
+   "quantity": {
+    "value": "6",
+    "page": 0,
+    "box": [
+     0.57956,
+     0.22004,
+     0.58796,
+     0.23041
+    ]
+   },
+   "unit_price": {
+    "value": "780.00",
+    "page": 0,
+    "box": [
+     0.69292,
+     0.22004,
+     0.73915,
+     0.23041
+    ]
+   },
+   "line_total": {
+    "value": "4680.00",
+    "page": 0,
+    "box": [
+     0.85716,
+     0.22004,
+     0.91601,
+     0.23041
+    ]
+   }
+  }
+ ]
+}
