@@ -231,14 +231,32 @@ def _passing_stretch(days: list[float], shortest: int = 5, longest: int = 35, be
     return best and best[1:]
 
 
+def _without_huge_days(series: Series, window: int = 77, min_days: int = 28, times: float = 3.0, at_most: int = 3) -> Series:
+    """The series without a few rare days that each sold more than `times` as much as every other recent day (ADR-022).
+
+    Those are single large orders. An average would spread them over all days as if they were usual sales.
+    More than `at_most` such days are part of the business and stay.
+    """
+    recorded = [(v, i) for i, v in enumerate(series.values) if v is not None][-window:]
+    if len(recorded) < min_days:
+        return series
+    ranked = sorted(recorded, reverse=True)
+    for count in range(at_most, 0, -1):
+        if ranked[count - 1][0] > times * ranked[count][0]:
+            huge = {i for _, i in ranked[:count]}
+            return Series(series.dates, [None if i in huge else v for i, v in enumerate(series.values)], series.promoted)
+    return series
+
+
 def usual_sales(series: Series, window: int = 77) -> Series:
-    """The series a forecast learns from: without marked campaigns, and without peaks or gaps that are over (ADR-020).
+    """The series a forecast learns from: without marked campaigns, a few huge days, and peaks or gaps that are over (ADR-020, ADR-022).
 
     A peak is only left out when sales have come back to where they were. One that still goes on can be a new level.
     """
     result = without_campaigns(series)
     if classify_intermittency(result) not in ("smooth", "erratic"):
         return result
+    result = _without_huge_days(result)
     for _ in range(3):
         base = weekday_average(result, 7)
         level = sum(base.point) / 7

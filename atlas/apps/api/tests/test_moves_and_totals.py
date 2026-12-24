@@ -238,3 +238,18 @@ def test_a_run_says_that_campaign_days_were_left_out(db, client, workspace):
     chosen = db.query(ModelSelection).filter_by(run_id=run["id"]).one()
     points = [float(p.p50) for p in db.query(ForecastPoint).filter_by(run_id=run["id"])]
     assert "15 of the last 56 days are marked as a promotion" in chosen.reason and max(points) < 30
+
+
+@pytest.mark.parametrize("huge", [{180}, {150, 180}, {150, 171, 199}])
+@pytest.mark.parametrize("size", [60, 600])
+def test_a_few_huge_orders_do_not_raise_the_forecast(huge, size):
+    usual = series(lambda i: 4 + i % 3)
+    known = usual_sales(Series(usual.dates, [float(size) if i in huge else v for i, v in enumerate(usual.values)]))
+    assert {i for i, v in enumerate(known.values) if v is None} == huge
+    with_them, without_them = (sum(CANDIDATES[select_model(s, 28).chosen](s, 28).point) for s in (known, usual))
+    assert with_them == pytest.approx(without_them, rel=0.1)
+
+
+def test_large_orders_that_keep_coming_stay():
+    often = series(lambda i: 600 if i in (130, 145, 160, 175, 190) else 4 + i % 3)
+    assert usual_sales(often).values == often.values

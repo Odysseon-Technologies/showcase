@@ -1,6 +1,6 @@
 # Status
 
-Version 0.8.1, 2026-12-24. "Checked" names the evidence. Everything ran on one Windows 11 computer with synthetic data.
+Version 0.8.2, 2026-12-24. "Checked" names the evidence. Everything ran on one Windows 11 computer with synthetic data, except the forecast check on two open real data sets (ADR-022).
 
 ## Built and checked
 

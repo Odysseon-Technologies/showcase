@@ -10,7 +10,7 @@ The last 28 days of each series were hidden. A model was chosen for each SKU and
 
 The models learn from days without a campaign (ADR-020). The hidden days keep their campaigns, which nothing told the models about, so the forecasts are somewhat too low in total and more days lie above P90 than below P10.
 
-The method was changed four times after results on this test period were known. The changes were developed on other generated data and checked on further data that nobody had looked at: see ADR-008, ADR-011, ADR-012, ADR-017 and ADR-020 in DECISIONS.md.
+The method was changed five times after results on this test period were known. The changes were developed on other data and checked on further data that nobody had looked at: see ADR-008, ADR-011, ADR-012, ADR-017, ADR-020 and ADR-022 in DECISIONS.md.
 
 - Period error: error in the total of the 28 days, divided by total sales. An order has to cover the total.
 - WAPE: total absolute error of the single days divided by total sales.
@@ -21,19 +21,19 @@ The method was changed four times after results on this test period were known. 
 
 | Tenant | Forecast | Period error | WAPE | Bias | MASE | Days scored |
 |---|---|---:|---:|---:|---:|---:|
-| northwind-distribution | Chosen models | 10.7% | 21.8% | -6.6% | 0.84 | 2959 |
+| northwind-distribution | Chosen models | 10.6% | 21.7% | -6.6% | 0.84 | 2959 |
 | northwind-distribution | Seasonal-naive baseline | 12.8% | 28.2% | -1.8% | 1.03 | 2959 |
-| saffron-kitchens | Chosen models | 9.2% | 20.5% | -4.3% | 0.81 | 2959 |
+| saffron-kitchens | Chosen models | 9.2% | 20.5% | -4.4% | 0.81 | 2959 |
 | saffron-kitchens | Seasonal-naive baseline | 13.0% | 29.0% | 2.3% | 1.08 | 2959 |
 
 Per series, by total absolute error of the days in the hidden period:
 
 | Tenant | Series | Chosen model better | Baseline better | Equal | Skipped |
 |---|---:|---:|---:|---:|---:|
-| northwind-distribution | 120 | 93 | 26 | 1 | 0 |
-| saffron-kitchens | 120 | 98 | 21 | 1 | 0 |
+| northwind-distribution | 120 | 94 | 26 | 0 | 0 |
+| saffron-kitchens | 120 | 98 | 22 | 0 | 0 |
 
-"Equal" is mostly series where the baseline itself was the chosen model.
+"Equal" means the same total of daily errors.
 
 ## By kind of demand
 
@@ -41,11 +41,11 @@ Slow sellers (intermittent and lumpy) sell on few days. No model can say on whic
 
 | Tenant | Demand | Series | Forecast | Period error | WAPE | Bias | MASE |
 |---|---|---:|---|---:|---:|---:|---:|
-| northwind-distribution | smooth | 90 | Chosen models | 10.4% | 20.4% | -6.7% | 0.81 |
+| northwind-distribution | smooth | 90 | Chosen models | 10.4% | 20.3% | -6.7% | 0.81 |
 | northwind-distribution | smooth | 90 | Seasonal-naive baseline | 12.3% | 26.9% | -1.8% | 1.06 |
 | northwind-distribution | intermittent | 30 | Chosen models | 40.9% | 165.9% | 4.7% | 0.91 |
 | northwind-distribution | intermittent | 30 | Seasonal-naive baseline | 68.2% | 167.7% | -5.1% | 0.95 |
-| saffron-kitchens | smooth | 90 | Chosen models | 8.9% | 19.1% | -4.5% | 0.75 |
+| saffron-kitchens | smooth | 90 | Chosen models | 8.9% | 19.1% | -4.6% | 0.75 |
 | saffron-kitchens | smooth | 90 | Seasonal-naive baseline | 12.3% | 27.4% | 2.0% | 1.06 |
 | saffron-kitchens | intermittent | 30 | Chosen models | 43.6% | 181.6% | 17.3% | 0.97 |
 | saffron-kitchens | intermittent | 30 | Seasonal-naive baseline | 91.9% | 208.6% | 35.1% | 1.12 |
@@ -56,28 +56,28 @@ The range should contain at least 80% of the days. For slow sellers it starts at
 
 | Tenant | Demand | Forecast | Days inside | Below P10 | Above P90 | Mean width | Pinball loss |
 |---|---|---|---:|---:|---:|---:|---:|
-| northwind-distribution | all | Chosen models | 81.0% | 5.5% | 13.5% | 18.03 | 2.12 |
+| northwind-distribution | all | Chosen models | 81.1% | 5.5% | 13.4% | 18.00 | 2.11 |
 | northwind-distribution | all | Seasonal-naive baseline | 86.6% | 6.4% | 7.1% | 32.28 | 2.81 |
-| northwind-distribution | smooth | Chosen models | 76.6% | 7.5% | 15.8% | 22.44 | 2.70 |
+| northwind-distribution | smooth | Chosen models | 76.8% | 7.5% | 15.7% | 22.40 | 2.69 |
 | northwind-distribution | smooth | Seasonal-naive baseline | 83.9% | 8.7% | 7.4% | 41.30 | 3.63 |
 | northwind-distribution | intermittent | Chosen models | 92.7% | 0.0% | 7.3% | 6.06 | 0.55 |
 | northwind-distribution | intermittent | Seasonal-naive baseline | 94.0% | 0.0% | 6.0% | 7.81 | 0.61 |
-| saffron-kitchens | all | Chosen models | 82.9% | 5.0% | 12.1% | 18.97 | 2.03 |
+| saffron-kitchens | all | Chosen models | 82.8% | 4.9% | 12.2% | 18.92 | 2.03 |
 | saffron-kitchens | all | Seasonal-naive baseline | 86.0% | 7.2% | 6.8% | 34.29 | 3.02 |
-| saffron-kitchens | smooth | Chosen models | 79.5% | 6.8% | 13.7% | 23.74 | 2.58 |
+| saffron-kitchens | smooth | Chosen models | 79.4% | 6.8% | 13.9% | 23.67 | 2.58 |
 | saffron-kitchens | smooth | Seasonal-naive baseline | 83.2% | 9.9% | 6.9% | 43.84 | 3.88 |
 | saffron-kitchens | intermittent | Chosen models | 92.2% | 0.0% | 7.8% | 6.17 | 0.56 |
 | saffron-kitchens | intermittent | Seasonal-naive baseline | 93.4% | 0.0% | 6.6% | 8.66 | 0.68 |
 
 ## Models chosen
 
-- northwind-distribution: weekday trend 73, croston sba 19, weekday average 16, moving average 6, ses 5, seasonal naive 1
-- saffron-kitchens: weekday trend 69, weekday average 20, croston sba 16, ses 9, moving average 5, seasonal naive 1
+- northwind-distribution: weekday trend 74, croston sba 19, weekday average 16, moving average 6, ses 5
+- saffron-kitchens: weekday trend 70, weekday average 20, croston sba 16, ses 9, moving average 5
 
 ## Reproduce
 
 - Test period: 2026-11-03 to 2026-11-30
 - Data: `fixtures/synthetic`, seed 42, {'days': 450, 'skus': 60}
-- ATLAS 0.8.0, Python 3.12.13, Windows-11-10.0.26300-SP0, AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD
-- Time: northwind-distribution 0.8 s, saffron-kitchens 0.7 s
+- ATLAS 0.8.2, Python 3.12.13, Windows-11-10.0.26300-SP0, AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD
+- Time: northwind-distribution 0.7 s, saffron-kitchens 0.7 s
 - Every series: `fixtures/eval/results.json`

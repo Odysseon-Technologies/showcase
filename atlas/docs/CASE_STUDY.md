@@ -9,7 +9,7 @@ A distributor with two warehouses and hundreds of products must decide each week
 ## Approach
 
 1. **Check the data first.** Files are checked row by row. A missing day is never read as zero demand, and a stockout day is not read as low demand.
-2. **Keep the simple method in the race.** Every model competes with "same weekday last week" on past weeks, for each SKU and location.
+2. **Measure against a simple method.** Every model is compared with "same weekday last week" on past weeks, for each SKU and location.
 3. **Show the arithmetic.** An order quantity comes with its lead time, safety stock, stock position, pack size and minimum order.
 4. **Respect limits.** With a budget, an exact search picks the lines that cover the most urgent need, and is compared with a simple most-urgent-first split.
 5. **Keep a person in charge.** Whoever made or changed a plan cannot approve it. Approved plans cannot be changed, only revised.
@@ -20,8 +20,8 @@ On 28 hidden days, 120 series in each workspace ([method and full numbers](EVALU
 
 | Workspace | Chosen models (WAPE) | Baseline (WAPE) | Chosen model better, of 120 | Baseline better |
 |---|---:|---:|---:|---:|
-| Distributor | 21.8% | 28.2% | 93 | 26 |
-| Restaurant group | 20.5% | 29.0% | 98 | 21 |
+| Distributor | 21.7% | 28.2% | 94 | 26 |
+| Restaurant group | 20.5% | 29.0% | 98 | 22 |
 
 ## What we learned
 

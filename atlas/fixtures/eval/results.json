@@ -8,7 +8,7 @@
   }
  },
  "environment": {
-  "atlas": "0.8.0",
+  "atlas": "0.8.2",
   "python": "3.12.13",
   "platform": "Windows-11-10.0.26300-SP0",
   "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD"
@@ -24,22 +24,22 @@
      "series": 120,
      "days": 2959,
      "actual": 87075.0,
-     "abs_error": 18953.050256780363,
-     "signed_error": -5777.06439277568,
-     "period_abs_error": 9325.908087108824,
-     "period_error": 0.10710201650426442,
-     "wape": 0.21766351141866624,
-     "bias": -0.06634584430405605,
-     "mae": 6.405221445346523,
-     "mase": 0.8378976599288208,
+     "abs_error": 18894.967138174983,
+     "signed_error": -5717.840512991371,
+     "period_abs_error": 9266.684207324517,
+     "period_error": 0.10642186858828041,
+     "wape": 0.21699646440625878,
+     "bias": -0.06566569638807201,
+     "mae": 6.385592138619461,
+     "mase": 0.836938100658919,
      "range": {
       "days": 2959,
-      "inside": 2396,
-      "below": 163,
-      "above": 400,
-      "coverage": 0.8097330179114566,
-      "width": 18.03084014869901,
-      "pinball": 2.1241645520322407
+      "inside": 2400,
+      "below": 162,
+      "above": 397,
+      "coverage": 0.8110848259547144,
+      "width": 18.000265968232636,
+      "pinball": 2.1145501035358243
      }
     },
     "seasonal_naive": {
@@ -71,22 +71,22 @@
       "series": 90,
       "days": 2162,
       "actual": 86257.0,
-      "abs_error": 17596.06606255878,
-      "signed_error": -5815.635686191695,
-      "period_abs_error": 8991.67767768702,
-      "period_error": 0.10424287510216004,
-      "wape": 0.20399580396441774,
-      "bias": -0.06742218818405109,
-      "mae": 8.13879096325568,
-      "mase": 0.8122424133763997,
+      "abs_error": 17537.9829439534,
+      "signed_error": -5756.4118064073855,
+      "period_abs_error": 8932.453797902712,
+      "period_error": 0.10355627714739339,
+      "wape": 0.2033224311528734,
+      "bias": -0.06673559022928441,
+      "mae": 8.111925505991398,
+      "mase": 0.8109630010165306,
       "range": {
        "days": 2162,
-       "inside": 1657,
-       "below": 163,
-       "above": 342,
-       "coverage": 0.7664199814986123,
-       "width": 22.44417113783536,
-       "pinball": 2.7043309946468406
+       "inside": 1661,
+       "below": 162,
+       "above": 339,
+       "coverage": 0.7682701202590194,
+       "width": 22.402326086956542,
+       "pinball": 2.69117227443366
       }
      },
      "seasonal_naive": {
@@ -160,17 +160,16 @@
     }
    },
    "outcomes": {
-    "selected_wins": 93,
+    "selected_wins": 94,
     "baseline_wins": 26,
-    "ties": 1
+    "ties": 0
    },
    "models": {
-    "weekday_trend": 73,
+    "weekday_trend": 74,
     "croston_sba": 19,
     "weekday_average": 16,
     "moving_average": 6,
-    "ses": 5,
-    "seasonal_naive": 1
+    "ses": 5
    },
    "series": [
     {
@@ -348,9 +347,9 @@
      "sku_code": "SKU-010",
      "location_code": "WH-02",
      "demand_class": "smooth",
-     "model": "seasonal_naive",
-     "validation_wape": 0.16446673706441395,
-     "test_abs_error": 264.0,
+     "model": "weekday_trend",
+     "validation_wape": 0.1715336178297308,
+     "test_abs_error": 205.91688139461823,
      "baseline_test_abs_error": 264.0
     },
     {
@@ -1255,7 +1254,7 @@
     }
    ],
    "skipped": [],
-   "runtime_seconds": 0.8
+   "runtime_seconds": 0.7
   },
   "saffron-kitchens": {
    "horizon": 28,
@@ -1267,22 +1266,22 @@
      "series": 120,
      "days": 2959,
      "actual": 88408.0,
-     "abs_error": 18126.145683454397,
-     "signed_error": -3811.608030038417,
-     "period_abs_error": 8108.6280026253235,
-     "period_error": 0.0917182608205742,
-     "wape": 0.20502834227054562,
-     "bias": -0.04311383619172945,
-     "mae": 6.125767382039337,
-     "mase": 0.8072864324873381,
+     "abs_error": 18132.53420776221,
+     "signed_error": -3875.0525003606976,
+     "period_abs_error": 8172.072472947605,
+     "period_error": 0.09243589350452001,
+     "wape": 0.20510060410553582,
+     "bias": -0.04383146887567525,
+     "mae": 6.127926396675299,
+     "mase": 0.8074441307765958,
      "range": {
       "days": 2959,
-      "inside": 2453,
-      "below": 147,
-      "above": 359,
-      "coverage": 0.828996282527881,
-      "width": 18.970541399121338,
-      "pinball": 2.0278677528136893
+      "inside": 2451,
+      "below": 146,
+      "above": 362,
+      "coverage": 0.8283203785062521,
+      "width": 18.920560324433925,
+      "pinball": 2.028304145981866
      }
     },
     "seasonal_naive": {
@@ -1314,22 +1313,22 @@
       "series": 90,
       "days": 2156,
       "actual": 87644.0,
-      "abs_error": 16738.4421202551,
-      "signed_error": -3943.4535866295905,
-      "period_abs_error": 7775.822393640287,
-      "period_error": 0.08872053299302049,
-      "wape": 0.19098217927359656,
-      "bias": -0.04499399373179671,
-      "mae": 7.763655899932791,
-      "mase": 0.7533343249238776,
+      "abs_error": 16744.830644562913,
+      "signed_error": -4006.8980569518712,
+      "period_abs_error": 7839.266863962567,
+      "period_error": 0.08944442134045191,
+      "wape": 0.19105507102098163,
+      "bias": -0.04571788207922814,
+      "mae": 7.7666190373668424,
+      "mase": 0.7535445893095546,
       "range": {
        "days": 2156,
-       "inside": 1713,
-       "below": 147,
-       "above": 296,
-       "coverage": 0.7945269016697588,
-       "width": 23.736717068645657,
-       "pinball": 2.5756880426913353
+       "inside": 1711,
+       "below": 146,
+       "above": 299,
+       "coverage": 0.7935992578849722,
+       "width": 23.66812059369204,
+       "pinball": 2.5762869700497006
       }
      },
      "seasonal_naive": {
@@ -1404,16 +1403,15 @@
    },
    "outcomes": {
     "selected_wins": 98,
-    "baseline_wins": 21,
-    "ties": 1
+    "baseline_wins": 22,
+    "ties": 0
    },
    "models": {
-    "weekday_trend": 69,
+    "weekday_trend": 70,
     "weekday_average": 20,
     "croston_sba": 16,
     "ses": 9,
-    "moving_average": 5,
-    "seasonal_naive": 1
+    "moving_average": 5
    },
    "series": [
     {
@@ -1753,9 +1751,9 @@
      "sku_code": "SKU-019",
      "location_code": "KT-02",
      "demand_class": "smooth",
-     "model": "seasonal_naive",
-     "validation_wape": 0.16060961313012895,
-     "test_abs_error": 165.0,
+     "model": "weekday_trend",
+     "validation_wape": 0.16253272204589958,
+     "test_abs_error": 171.38852430781526,
      "baseline_test_abs_error": 165.0
     },
     {

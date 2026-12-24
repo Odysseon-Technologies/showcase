@@ -6,6 +6,8 @@ A first-party demonstration by Odysseon Technologies. All companies, products an
 
 ![Replenishment planner](docs/images/planner.png)
 
+Watch the [1-minute demo](docs/demo/atlas-demo.mp4), or read the [case study](docs/CASE_STUDY.md).
+
 ## What it does
 
 | Step | What you get |
@@ -30,12 +32,14 @@ On 28 hidden days of synthetic data that were not used to choose the models:
 
 | Workspace | Forecast | Error of single days (WAPE) | Error of the 28-day total |
 |---|---|---:|---:|
-| northwind-distribution | Chosen models | 21.8% | 10.7% |
+| northwind-distribution | Chosen models | 21.7% | 10.6% |
 | northwind-distribution | Seasonal-naive baseline | 28.2% | 12.8% |
 | saffron-kitchens | Chosen models | 20.5% | 9.2% |
 | saffron-kitchens | Seasonal-naive baseline | 29.0% | 13.0% |
 
-The chosen models are better on single days and on the total of the period. They leave campaigns out, so the totals are 4% to 7% too low here. For slow sellers the total is much closer: 40.9% against 68.2%, and 43.6% against 91.9%. The P10 to P90 range contained 81% and 83% of days, with a target of 80%; for steady items alone it was 77% and 80%. Method, limits and how to reproduce: [docs/EVALUATION.md](docs/EVALUATION.md). These numbers say nothing about accuracy for a real business.
+The chosen models are better on single days and on the total of the period. They leave campaigns out, so the totals are 4% to 7% too low here. For slow sellers the total is much closer: 40.9% against 68.2%, and 43.6% against 91.9%. The P10 to P90 range contained 81% and 83% of days, with a target of 80%; for steady items alone it was 77% and 79%. Method, limits and how to reproduce: [docs/EVALUATION.md](docs/EVALUATION.md). These numbers say nothing about accuracy for a real business.
+
+On two open sets of real sales the forecasts were much less exact, and about as good as a plain average of the last 28 days: the error in the total was 43% to 69% for a UK online shop and 24% to 29% for fresh food shops. See ADR-022 in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Run it
 

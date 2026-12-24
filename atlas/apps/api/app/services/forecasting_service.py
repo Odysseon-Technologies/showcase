@@ -123,7 +123,7 @@ def run_forecast(db: Session, context: JobContext) -> None:
                 reason += (f" {marked} of the last 56 days are marked as a promotion and were left out, so this is the forecast without a campaign. "
                            "For a planned campaign, enter a demand change in the plan.")
             if len(gone) > marked:
-                reason += (f" {len(gone) - marked} of the last 56 days were left out, because sales changed for a while and then came back.")
+                reason += (f" {len(gone) - marked} of the last 56 days were left out, because sales were far from usual and then came back. Large orders that will return are not in this forecast.")
             db.add(ModelSelection(**key, model=chosen, status="ok", demand_class=demand_class, reason=reason))
             bands = forecast_ranges(result.point, folds[chosen])
             db.execute(insert(ForecastPoint), [

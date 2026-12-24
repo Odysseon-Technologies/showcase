@@ -485,3 +485,40 @@ The limits were chosen on development data and then measured once on data that h
 - The cost of a move is not known and not shown. The plan says so.
 - ATLAS assumes that every location can send to every other one.
 - Changing an order by hand does not change the moves.
+
+---
+
+## ADR-022: Check on real sales, no forecast that repeats one week, and huge days
+
+**Status**: Accepted
+**Date**: 2026-12-24
+
+### Context
+All earlier measurements used generated data. Two open sets of real sales (both CC BY 4.0) were used to check them: [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii), a UK online shop, and [FreshRetailNet-50K](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K), fresh food shops with stockouts and promotions. The rules of the test were written down before the first result.
+
+### Decision
+- **A model that repeats the last day or the last week is no longer chosen** while another model can forecast. It is still measured, as the comparison. One unusual day in that week would set the whole forecast.
+- **Up to three huge days are left out.** A model averages the last weeks, so a rare large order was spread over all days as if it were usual sales. Now days that each sold more than three times as much as every other of the last 77 recorded days are left out. More than three stay, because then they are part of the business. This does not apply to items that sell on few days. Leaving out only one day was tried first. It failed with two or three, and on periods of 2010 that nobody had looked at it was slightly worse (45.8% against 45.6%, average of three tests).
+- Two other ideas were rejected. Reading frequent promotions as usual sales made the forecast after a real campaign worse (13.9% to between 16.5% and 26.2%). A fixed model for short histories helped only in the fresh food data, where sales happened to rise.
+
+Error in the total of the period. The changes were developed on some products and periods. This table shows others that nobody had looked at:
+
+| Data | Days | Version 0.8.1 | Now | Average of the last 28 days |
+|---|---:|---:|---:|---:|
+| Online shop, 500 products, 4 periods | 28 | 69.2% | 69.2% | 75.0% |
+| The same with a history of 83 days | 14 | 74.7% | 74.5% | 72.8% |
+| Fresh food, 5000 products in shops | 14 | 26.4% | 26.2% | 26.4% |
+| Fresh food, 5000 products in shops | 28 | 28.6% | 28.6% | 26.3% |
+| Generated data | 28 | 10.2% | 10.2% | 11.5% |
+| Generated data with a history of 83 days | 14 | 11.1% | 10.9% | 12.9% |
+| Generated data with one huge day | 28 | 49.6% | 9.6% | 72.6% |
+
+In the online shop these are products that sell less often. For the 500 that sell most often, used to develop the changes, the error fell from 45.2% to 43.1%, against 43.8% for the average.
+
+### Consequences
+- **On real sales ATLAS is about as good as a plain average, not better.** The advantage in EVALUATION.md comes from data with clear weekly patterns. In the online shop, the total of a product typically changed by half from one period to the next, and past sales did not announce it.
+- On most items nothing changes. The gain is in single forecasts that were far off.
+- On generated steady sales with two or three days of ten times the usual amount, the error is 3% to 4%, against 32% and 38% in version 0.8.1. Days of about four times the usual amount are below the limit and still raise the forecast by 5% to 15%.
+- A real jump to more than three times the usual sales is noticed up to three days later, because its first days look like huge orders.
+- **A large order that returns once a month is left out too.** The reason beside the forecast says that days were left out. A person has to add such an order.
+- The data sets are not part of this repository. The forecasts were calculated with the code of ATLAS, not through its import.

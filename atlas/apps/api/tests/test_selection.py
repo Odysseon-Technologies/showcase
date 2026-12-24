@@ -12,6 +12,7 @@ from app.domain.selection import (
     CANDIDATES,
     select_model,
 )
+from app.domain.metrics import wape
 from app.domain.models_ets import ses
 
 
@@ -107,13 +108,22 @@ def test_select_model_strong_weekly(strong_weekly_series: Series):
     min_train = 56
     result = select_model(strong_weekly_series, horizon, folds=folds, min_train=min_train)
 
-    # The chosen model must be one of the weekly‑aware candidates
-    assert result.chosen in ("seasonal_naive", "weekday_average")
+    # Repeating last week is just as good here, but one odd week would set the whole forecast
+    assert result.chosen == "weekday_average"
 
     assert set(result.folds) == set(CANDIDATES)  # every model was tested
 
     # Reason should mention weekly pattern or similar
     assert "0.0%" in result.reason  # the measured error, not a claim about the pattern
+
+
+def test_repeating_the_last_week_is_measured_but_not_chosen():
+    """Sales that double every week: last week is the closest of all models, and still one odd week would set the forecast."""
+    values = [float(2 ** (i // 14)) * (1 + i % 7) for i in range(126)]
+    result = select_model(Series([date(2026, 1, 1) + timedelta(days=i) for i in range(126)], values), 14)
+    errors = {name: wape([a for f in folds for a in f.actual], [p for f in folds for p in f.forecast]) for name, folds in result.folds.items()}
+    assert min(errors, key=lambda name: errors[name]) in ("naive", "seasonal_naive")
+    assert result.chosen not in ("naive", "seasonal_naive")
 
 
 def test_select_model_flat_noisy(flat_noisy_series: Series):
