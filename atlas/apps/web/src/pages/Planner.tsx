@@ -240,6 +240,14 @@ function LineDetail({ line, plan, editable, onSaved, onClose }: LineDetailProps)
                 <p>ATLAS suggests no quantity here, for the reason above. Check the stock and the demand yourself before you enter one.</p>
               </div>
             ) : null}
+            {line.moves_in.length + line.moves_out.length > 0 ? (
+              <div className="notice notice-warn">
+                <p>
+                  This quantity counts on the stock moves above. A change here does not change or cancel them, and they stay in the export. To plan
+                  without moves, make a new plan and leave &quot;Days to move stock&quot; empty.
+                </p>
+              </div>
+            ) : null}
             {plan.status === "approved" ? <p>This plan is approved. Your change opens a new draft revision that needs approval.</p> : null}
             {error ? (
               <div className="notice notice-err" role="alert">

@@ -254,6 +254,8 @@ test("planned stock moves are listed with both ends and their day, and only in a
   expect(within(table).getByText("WH-02")).toBeInTheDocument();
   expect(within(table).getByText("15 unit")).toBeInTheDocument();
   expect(screen.getByText(/1 move to arrive by 03 Dec 2026/)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "SKU-001" }));
+  expect(within(screen.getByRole("dialog")).getByText(/does not change or cancel them/)).toBeInTheDocument();
 });
 
 test("a plan without stock moves does not mention them", async () => {
@@ -261,4 +263,6 @@ test("a plan without stock moves does not mention them", async () => {
   renderPage(<Planner />);
   await screen.findByRole("region", { name: "Plan lines" });
   expect(screen.queryByText("Stock moves")).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "SKU-001" }));
+  expect(screen.queryByText(/does not change or cancel them/)).not.toBeInTheDocument();
 });

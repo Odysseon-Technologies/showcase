@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import random
 from datetime import date, timedelta
@@ -112,6 +113,17 @@ def test_a_move_that_does_not_help_is_not_planned(db, client, shop):  # noqa: F8
     assert (line["order_qty"], line["moves_in"]) == (24, [])
 
 
+def test_spare_stock_goes_to_the_next_location_when_the_first_has_no_use_for_it(db, client, shop):  # noqa: F811
+    a = shop()
+    other_place(db, a, "WH-X", on_hand=11, daily=2)  # 1 spare: too little to make the order of the first location smaller
+    other_place(db, a, "WH-Y", on_hand=31, daily=9)  # runs out later, needs 13, so one unit saves a pack
+    found = by_place(client, a, make_plan(client, a, move_days=1).json()["id"])
+    before = by_place(client, a, make_plan(client, a).json()["id"])
+    assert found["WH-Y"]["moves_in"] == [{"location_code": "WH-X", "units": 1}]
+    assert (before["WH-Y"]["order_qty"], found["WH-Y"]["order_qty"]) == (18, 12)
+    assert [x["units"] for x in found["WH-X"]["moves_out"]] == [1]
+
+
 def test_moves_are_exported_after_approval_only(db, client, shop):  # noqa: F811
     a = shop()
     other_place(db, a, "WH-X", on_hand=25, daily=2)
@@ -119,12 +131,17 @@ def test_moves_are_exported_after_approval_only(db, client, shop):  # noqa: F811
     url, approver = f"{API}/recommendation-runs/{run['id']}", a.sign_in(Role.approver)
     assert client.get(f"{url}/moves.csv", headers=approver).status_code == 409
     assert approve(client, approver, url).status_code == 200
-    rows = list(csv.DictReader(io.StringIO(client.get(f"{url}/moves.csv", headers=approver).text)))
+    file = client.get(f"{url}/moves.csv", headers=approver)
+    rows = list(csv.DictReader(io.StringIO(file.text)))
     assert rows == [{"sku_code": "SKU-1", "from_location": "WH-X", "to_location": line["location_code"], "units": "15",
                      "arrive_by": str(CUTOFF + timedelta(days=2))}]
     assert client.get(f"{url}/moves.csv", headers=a.sign_in(Role.viewer)).status_code == 403
     assert client.get(f"{url}/moves.csv", headers=shop("b").headers).status_code == 404
-    assert client.get(f"{url}/history", headers=a.headers).json()[-1]["action"] == "plan.moves_exported"
+    event = client.get(f"{url}/history", headers=a.headers).json()[-1]
+    assert (event["action"], event["detail"]["sha256"]) == ("plan.moves_exported", hashlib.sha256(file.content).hexdigest())
+    plain = f"{API}/recommendation-runs/{make_plan(client, a).json()['id']}"
+    assert approve(client, approver, plain).status_code == 200
+    assert client.get(f"{plain}/moves.csv", headers=approver).status_code == 409  # made without moves
 
 
 def test_the_days_of_a_move_have_limits(client, shop):  # noqa: F811
@@ -196,6 +213,11 @@ def test_an_unmarked_peak_is_left_out_only_once_it_is_over():
     assert 9 <= len(left_out(series(lambda i: 0 if 160 <= i < 170 else 40))) <= 11  # an empty shelf nobody recorded
     for level in (lambda i: 40, lambda i: 72 if i >= 180 else 40, lambda i: 40 * (1 + i / 200), lambda i: 20 if i >= 179 else 40, lambda i: 0.2):
         assert left_out(series(level)) == []
+
+
+def test_a_peak_stays_when_it_holds_the_only_record_of_a_weekday():
+    known = series(lambda i: None if i > 140 and i % 7 == 5 and not 170 <= i < 197 else 80 if 170 <= i < 197 else 40)
+    assert usual_sales(known) is known
 
 
 def test_a_model_that_cannot_forecast_now_is_not_chosen():

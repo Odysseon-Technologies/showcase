@@ -478,7 +478,7 @@ The limits were chosen on development data and then measured once on data that h
 ### Decision
 - **A new plan can take the number of days a stock move takes.** Without it, spare stock stays a hint (ADR-019). ATLAS does not assume a time.
 - With it, spare stock goes to the locations that run short first. Both ends are then calculated again: the sender without the units, the receiver with them as an arrival. A sender always keeps its own target stock.
-- **A move is kept only if it makes the order smaller,** or covers part of a need that no order covers. A move that comes too late, or that leaves the supplier's minimum order as large as before, is dropped.
+- **A move is kept only if it makes the order smaller,** or covers part of a need that no order covers. A move that comes too late, or that leaves the supplier's minimum order as large as before, is dropped, and its units are offered to the next location that is short.
 - Moves are planned before the budget is applied. They are part of the approved plan and have their own export.
 
 ### Consequences

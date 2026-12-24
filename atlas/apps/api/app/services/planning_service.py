@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Collection, Iterable, Sequence
 from dataclasses import replace
 from datetime import UTC, date, datetime, time, timedelta
 from decimal import ROUND_CEILING, Decimal
@@ -188,7 +188,7 @@ def _listed(items: list[str]) -> str:
 Move = tuple[int, int, int]  # location it leaves, location it goes to, units
 
 
-def _spare_stock_moves(planned: list[Planned], free: dict[Key, int]) -> dict[int, list[Move]]:
+def _spare_stock_moves(planned: list[Planned], free: dict[Key, int], skip: Collection[Key] = ()) -> dict[int, list[Move]]:
     """For each SKU, moves from locations that hold more than their own target to locations that are short.
 
     Goods on their way do not count as spare. The line that runs short first is served first, and no unit is used twice.
@@ -200,7 +200,7 @@ def _spare_stock_moves(planned: list[Planned], free: dict[Key, int]) -> dict[int
     moves: dict[int, list[Move]] = defaultdict(list)
     for (sku_id, location_id), _, detail in sorted(
             planned, key=lambda x: (x[1].expected_shortage_date or date.max, -x[2]["need_units"], x[0])):
-        need = detail["need_units"]
+        need = 0 if (sku_id, location_id) in skip else detail["need_units"]
         for place, extra in sorted(spare[sku_id].items(), key=lambda x: (-x[1], x[0])):
             if need > 0 and extra > 0 and place != location_id:
                 moved = min(need, extra)
@@ -228,16 +228,37 @@ def _point_to_spare_stock(planned: list[Planned], free: dict[Key, int], location
 
 def _plan_moves(planned: list[Planned], free: dict[Key, int], locations: dict[int, Location], arrival: date,
                 line_for: Callable[..., tuple[PlanLine, dict[str, Any]]]) -> list[Planned]:
-    """Plan the moves and calculate both ends again. A line keeps its order when the moves would not make it smaller."""
+    """Plan the moves and calculate both ends again.
+
+    A location that a move would not help is left out, and its share is offered to the next one that is short.
+    """
+    result = {key: (line, detail) for key, line, detail in planned}
+    for sku_id in _spare_stock_moves(planned, free):  # one product at a time: a refused move concerns no other product
+        own = [x for x in planned if x[0][0] == sku_id]
+        no_use: set[Key] = set()
+        while True:
+            tried, dropped = _try_moves(own, _spare_stock_moves(own, free, no_use), locations, arrival, line_for)
+            if not dropped:
+                break
+            no_use |= dropped
+        result.update({key: (line, detail) for key, line, detail in tried})
+    return [(key, *result[key]) for key, _, _ in planned]
+
+
+def _try_moves(planned: list[Planned], wanted: dict[int, list[Move]], locations: dict[int, Location], arrival: date,
+               line_for: Callable[..., tuple[PlanLine, dict[str, Any]]]) -> tuple[list[Planned], set[Key]]:
+    """The plan with these moves, and the locations whose order they would not make smaller. Those keep their line."""
+    dropped: set[Key] = set()
     result = {key: (line, detail) for key, line, detail in planned}
     leaving: dict[Key, list[tuple[int, int]]] = defaultdict(list)
-    for sku_id, moves in _spare_stock_moves(planned, free).items():
+    for sku_id, moves in wanted.items():
         for target in dict.fromkeys(move[1] for move in moves):
             key = sku_id, target
             coming = [(source, units) for source, to, units in moves if to == target]
             old = result[key][0]
             line, detail = line_for(key, coming=[Inbound(units, arrival) for _, units in coming])
             if line.order_qty >= old.order_qty and (old.order_qty or detail["need_units"] >= result[key][1]["need_units"]):
+                dropped.add(key)
                 continue  # too late, or the supplier's minimum asks for as much as before
             text = _listed([f"{units} from {locations[source].code}" for source, units in coming])
             saves = f" The order falls from {old.order_qty} to {line.order_qty}." if old.order_qty else ""
@@ -251,7 +272,7 @@ def _plan_moves(planned: list[Planned], free: dict[Key, int], locations: dict[in
         text = _listed([f"{units} to {locations[target].code}" for target, units in going])
         line = replace(line, flags=[*line.flags, "stock_move_out"], reasons=[f"Move {text}. This location keeps its own target stock.", *line.reasons])
         result[key] = line, detail | {"moves_out": [{"location_code": locations[target].code, "units": units} for target, units in going]}
-    return [(key, *result[key]) for key, _, _ in planned]
+    return [(key, *result[key]) for key, _, _ in planned], dropped
 
 
 def _without_stale_advice(line: PlanLine) -> PlanLine:
@@ -322,7 +343,8 @@ def create_run(db: Session, tenant: Tenant, scenario: Scenario, user_id: int | N
             shelf, gone = _usable(snapshot, sold.get(key, Decimal(0)))
             shelf -= leaving
             detail["sold_since_count"] = gone
-            free[key] = shelf - snapshot.reserved
+            if not coming and not leaving:  # what is there before any move
+                free[key] = shelf - snapshot.reserved
             line = plan_item(
                 PlanItem(
                     sku_code=names[0], location_code=names[1], on_hand=shelf, sold_since_count=gone,
@@ -351,7 +373,7 @@ def create_run(db: Session, tenant: Tenant, scenario: Scenario, user_id: int | N
     keys = sorted(selections.keys() | stock.keys(), key=lambda k: (skus[k[0]].code, locations[k[1]].code))
     planned: list[Planned] = [(key, *line_for(key)) for key in keys]
     if params.get("move_days") is not None:
-        planned = _plan_moves(planned, dict(free), locations, planning_date + timedelta(days=params["move_days"]), line_for)
+        planned = _plan_moves(planned, free, locations, planning_date + timedelta(days=params["move_days"]), line_for)
 
     summary: dict[str, Any] = {
         "params": params, "data_revision": revision, "currency": tenant.currency,

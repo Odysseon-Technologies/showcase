@@ -1,6 +1,6 @@
 # Security
 
-What protects ATLAS today, how it was checked, and what is missing. Describes version 0.8.0.
+What protects ATLAS today, how it was checked, and what is missing. Describes version 0.8.1.
 
 ## What must be protected
 

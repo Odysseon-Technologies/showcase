@@ -1,6 +1,6 @@
 # Status
 
-Version 0.8.0, 2026-12-24. "Checked" names the evidence. Everything ran on one Windows 11 computer with synthetic data.
+Version 0.8.1, 2026-12-24. "Checked" names the evidence. Everything ran on one Windows 11 computer with synthetic data.
 
 ## Built and checked
 

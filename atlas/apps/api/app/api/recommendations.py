@@ -215,6 +215,8 @@ def _audit(db: Session, principal: Principal, action: str, run_id: int, **detail
 
 
 def _runs_out(db: Session, tenant_id: int, runs: list[RecommendationRun]) -> list[dict[str, Any]]:
+    if not runs:
+        return []
     ids = [r.id for r in runs]
     line = RecommendationLine
     home = db.scalar(select(Tenant.currency).where(Tenant.id == tenant_id))
@@ -528,15 +530,18 @@ def export_moves(run_id: int, principal: Principal = Depends(get_principal), db:
     run = _own_run(db, principal, run_id)
     if run.status is not RecommendationRunStatus.approved:
         raise HTTPException(409, "Only an approved plan can be exported")
+    if (days := run.scenario["params"].get("move_days")) is None or run.planning_date is None:
+        raise HTTPException(409, "This plan was made without stock moves")
     out = io.StringIO()
     writer = csv.writer(out, lineterminator="\r\n")
     writer.writerow(("sku_code", "from_location", "to_location", "units", "arrive_by"))
-    arrival = str(run.planning_date + timedelta(days=run.scenario["params"].get("move_days") or 0)) if run.planning_date else ""
+    arrival = str(run.planning_date + timedelta(days=days))
     rows = [(x["sku_code"], move["location_code"], x["location_code"], move["units"])
             for x in _lines_out(db, RecommendationLine.run_id == run.id) for move in x["moves_in"]]
     for sku, source, target, units in rows:
         writer.writerow([neutralise_for_export(sku), neutralise_for_export(source), neutralise_for_export(target), units, arrival])
-    _audit(db, principal, "plan.moves_exported", run.id, revision=run.revision, rows=len(rows))
+    content = out.getvalue().encode("utf-8")
+    _audit(db, principal, "plan.moves_exported", run.id, revision=run.revision, rows=len(rows), sha256=hashlib.sha256(content).hexdigest())
     db.commit()
     name = f"stock-moves-{run.id}-rev{run.revision}.csv"
-    return Response(out.getvalue().encode("utf-8"), media_type="text/csv; charset=utf-8", headers={"Content-Disposition": f'attachment; filename="{name}"'})
+    return Response(content, media_type="text/csv; charset=utf-8", headers={"Content-Disposition": f'attachment; filename="{name}"'})

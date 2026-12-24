@@ -194,8 +194,13 @@ def without_campaigns(series: Series, window: int = 56, min_days: int = 21) -> S
     if not series.promoted:
         return series
     values = [None if day in series.promoted else value for day, value in zip(series.dates, series.values)]
-    left = [day.weekday() for day, value in zip(series.dates[-window:], values[-window:]) if value is not None]
-    return Series(series.dates, values) if len(left) >= min_days and len(set(left)) == 7 else series
+    return Series(series.dates, values) if _enough_left(series.dates, values, window, min_days) else series
+
+
+def _enough_left(dates: list[date], values: list[float | None], window: int = 56, min_days: int = 21) -> bool:
+    """Whether the last weeks still hold enough recorded days, and at least one of every weekday."""
+    left = [day.weekday() for day, value in zip(dates[-window:], values[-window:]) if value is not None]
+    return len(left) >= min_days and len(set(left)) == 7
 
 
 def _passing_stretch(days: list[float], shortest: int = 5, longest: int = 35, before_days: int = 14, after_days: int = 3, around: int = 21,
@@ -226,7 +231,7 @@ def _passing_stretch(days: list[float], shortest: int = 5, longest: int = 35, be
     return best and best[1:]
 
 
-def usual_sales(series: Series, window: int = 77, min_days: int = 21) -> Series:
+def usual_sales(series: Series, window: int = 77) -> Series:
     """The series a forecast learns from: without marked campaigns, and without peaks or gaps that are over (ADR-020).
 
     A peak is only left out when sales have come back to where they were. One that still goes on can be a new level.
@@ -247,7 +252,7 @@ def usual_sales(series: Series, window: int = 77, min_days: int = 21) -> Series:
             break
         left_out = {i for i, _ in found[stretch[0]:stretch[1]]}
         values = [None if i in left_out else v for i, v in enumerate(result.values)]
-        if sum(v is not None for v in values[-56:]) < min_days:
+        if not _enough_left(result.dates, values):
             break
         result = Series(result.dates, values)
     return result

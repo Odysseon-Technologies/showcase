@@ -60,10 +60,10 @@ export function ForecastTotals({ runId }: { runId: number }) {
           </select>
         </Field>
       </div>
-      <DataTable label={group === "by_location" ? "Totals by location" : "Totals by category"} columns={columns} data={rows} rowKey={(row) => `${row.name}-${row.unit}`} />
+      <DataTable label={group === "by_location" ? "Totals by location" : "Totals by category"} columns={columns} data={rows} rowKey={(row) => JSON.stringify([row.name, row.unit])} />
       <p className="field-hint">
         Different units are never added up. Days out of stock are counted per product and location; sales on those days were lower than demand, so the
-        change can look too high.
+        change can look too high. Sales during a campaign count as sold, but the forecast leaves campaigns out, so after one the change can look too low.
       </p>
     </Panel>
   );
