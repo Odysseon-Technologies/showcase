@@ -94,7 +94,20 @@ body {
 .rail a:hover { color: var(--text-primary); background-color: var(--bg-secondary); }
 .rail a[aria-current="page"] { padding-left: 1.875rem; font-weight: 700; color: var(--ivory); background-color: var(--cobalt); }
 .rail a[aria-current="page"]::before { transform: none; }
-.rail-group { margin: var(--space-4) var(--space-6) var(--space-1); font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); }
+/* A heading, not a page: a line above it, its own colour and capitals. The pages below it are indented. */
+.rail-group {
+  margin: var(--space-4) var(--space-6) var(--space-1);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-color);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--link);
+}
+.rail-group ~ a { padding-left: var(--space-9); }
+.rail-group ~ a[aria-current="page"] { padding-left: 2.625rem; }
 
 /* Page heading with the linework */
 .band {
