@@ -65,6 +65,7 @@ def main():
             page.get_by_role("button", name="Staff", exact=True).click()
             page.get_by_label("Password").fill(os.environ["DEMO_STAFF_PASSWORD"])
             page.get_by_role("button", name="Sign in").click()
+            page.get_by_role("navigation", name="Staff workspace views").get_by_role("button", name="Schedule").click()
             with page.expect_response(lambda response: response.url.endswith("/bookings?status=cancelled")) as filtered:
                 page.get_by_label("Booking status").select_option("cancelled")
             results = filtered.value.json()

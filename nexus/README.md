@@ -14,7 +14,7 @@ python scripts/nexus.py demo
 
 Open the [local demo](http://127.0.0.1:5173). The demo command applies migrations, seeds synthetic records and runs the API and Vite. For separate processes use the migrate, seed, dev and web commands. With native PostgreSQL, create fresh nexus_demo and nexus_test databases and point the two environment URLs at them. This installation needs the PostgreSQL btree_gist extension for the overlapping booking constraint. Use dedicated credentials and databases when connecting to an existing cluster.
 
-Choose a demo workspace and book an appointment with an example.test address. Switch to **Staff**, sign in using admin.auto@example.test or admin.hospitality@example.test and the local seed password. Use **Refresh bookings** to read current database records. A full page reload requires signing in again because the staff credential is held in browser memory.
+Choose a demo workspace and book an appointment with an example.test address. Switch to **Staff**, sign in using admin.auto@example.test or admin.hospitality@example.test and the local seed password. Use **Refresh bookings** to read current database records. Staff sign-in, the open page and a booking in progress survive a page reload. Closing the tab or signing out removes them from the browser, and the server ends a staff session after eight hours.
 
 ## Verification
 

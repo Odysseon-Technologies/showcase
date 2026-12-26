@@ -15,6 +15,16 @@ export type PublicSession = { id: string; access_token: string; workspace: Works
 export type Identity = Workspace & { role: string; user_id: string };
 export type Hold = { confirmation_token: string; expires_at: string; slot: Slot };
 
+const sessionEnded = "nexus:session-ended";
+
+export function onSessionEnded(token: string, ended: () => void) {
+  function listen(event: Event) {
+    if ((event as CustomEvent<string>).detail === token) ended();
+  }
+  window.addEventListener(sessionEnded, listen);
+  return () => window.removeEventListener(sessionEnded, listen);
+}
+
 export async function api<T>(path: string, authorization?: string, body?: unknown, method?: "PATCH"): Promise<T> {
   const response = await fetch("/api/v1" + path, {
     credentials: "omit",
@@ -27,6 +37,9 @@ export async function api<T>(path: string, authorization?: string, body?: unknow
   });
   if (!response.ok) {
     const error = await response.json().catch(() => null);
+    if (response.status === 401 && authorization) {
+      window.dispatchEvent(new CustomEvent(sessionEnded, { detail: authorization }));
+    }
     throw new Error(typeof error?.detail === "string" ? error.detail : "The request could not be completed.");
   }
   return (response.status === 204 ? undefined : await response.json()) as T;

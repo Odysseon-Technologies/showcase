@@ -20,6 +20,7 @@ PACKS = (
 def verify(page, base, password, screenshots):
     for slug, workspace, timezone, service in PACKS:
         page.goto(base)
+        page.get_by_role("button", name="Customer", exact=True).click()
         expect(page.get_by_label("Demo workspace")).to_be_visible()
         page.get_by_label("Demo workspace").select_option(slug)
         expect(page.get_by_role("heading", name=workspace, exact=True)).to_be_visible()
@@ -49,6 +50,7 @@ def verify(page, base, password, screenshots):
         page.get_by_role("button", name="Staff", exact=True).click()
         page.get_by_label("Password").fill(password)
         page.get_by_role("button", name="Sign in").click()
+        page.get_by_role("navigation", name="Staff workspace views").get_by_role("button", name="Schedule").click()
         with page.expect_response(lambda response: response.url.endswith("/bookings")) as refreshed:
             page.get_by_role("button", name="Refresh bookings").click()
         assert result["id"] in {booking["id"] for booking in refreshed.value.json()}

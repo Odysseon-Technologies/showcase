@@ -6,7 +6,7 @@ FastAPI owns identity, scheduling and subsequent conversation services. PostgreS
 
 ## 002 · Tenant-bound staff sessions
 
-Use opaque credentials with server-side expiration. Each staff token maps to a tenant and user and resolves the current role on every request. Store only token digests and Argon2 password hashes. Use request authorization headers and in-memory browser credentials, with no authentication cookies. A tenant is selected by a successful login against its membership. Tenant-owned relations use tenant-qualified foreign keys.
+Use opaque credentials with server-side expiration. Each staff token maps to a tenant and user and resolves the current role on every request. Store only token digests and Argon2 password hashes. Use request authorization headers and per-tab session storage for browser credentials, with no authentication cookies. In-memory credentials were replaced because browsers reload discarded background tabs, which signed staff out. A tenant is selected by a successful login against its membership. Tenant-owned relations use tenant-qualified foreign keys.
 
 ## 003 · Scheduling writes
 

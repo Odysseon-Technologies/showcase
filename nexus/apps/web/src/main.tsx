@@ -1,10 +1,10 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { api, availabilityPath, formatDateTime, formatTime, localDate, publicPreview } from "./api";
+import { api, availabilityPath, formatDateTime, formatTime, localDate, onSessionEnded, publicPreview } from "./api";
 import type { Booking, BookingDetail, Hold, Identity, PublicSession, Service, Slot, Workspace } from "./api";
 import { Chat } from "./chat";
-import { BookingRecovery } from "./recovery";
+import { BookingRecovery, savedRecovery } from "./recovery";
 import { AppointmentReminder } from "./reminder";
 import type { ReminderLink } from "./reminder";
 import { StaffWaitlist, WaitlistOffer } from "./waitlist";
@@ -17,6 +17,7 @@ import { CobaltLinework } from "./cobalt-linework";
 import type { ReplyTarget } from "./today";
 import { Analytics } from "./analytics";
 import { Memberships, Records, Settings } from "./records";
+import { forget, readSaved, save } from "./saved";
 import { EmptyState, Icon, IconTile } from "./ui";
 import type { IconName } from "./ui";
 import "@fontsource/manrope/latin-400.css";
@@ -40,6 +41,12 @@ const staffPages = [
   { key: "knowledge", name: "Knowledge", icon: "book" },
   { key: "settings", name: "Settings", icon: "settings" },
 ] as const satisfies readonly { key: string; name: string; icon: IconName }[];
+type StaffPage = (typeof staffPages)[number]["key"];
+
+type Screen = "customer" | "staff";
+type SavedView = { slug: string; screen: Screen };
+type SavedCustomer = { session: PublicSession; service: string; day: string; hold: Hold | null };
+type SavedStaff = { token: string; page: StaffPage };
 
 function useOperation() {
   const [busy, setBusy] = useState(false);
@@ -125,6 +132,7 @@ function Slots({ slots, timezone, action }: {
 }
 
 function Customer({ workspace }: { workspace: Workspace }) {
+  const savedKey = "customer." + workspace.slug;
   const [session, setSession] = useState<PublicSession | null>(null);
   const [services, setServices] = useState<Service[]>([]);
   const [service, setService] = useState("");
@@ -136,16 +144,54 @@ function Customer({ workspace }: { workspace: Workspace }) {
   const op = useOperation();
   const timezone = workspace.timezone;
 
-  const [recoveryOpen, setRecoveryOpen] = useState<"bookings" | "waitlist" | null>(null);
+  const [recoveryOpen, setRecoveryOpen] = useState<"bookings" | "waitlist" | null>(
+    () => savedRecovery(workspace.slug)?.purpose ?? null);
   const recoveryButton = useRef<HTMLButtonElement>(null);
   const waitlistButton = useRef<HTMLButtonElement>(null);
-  const focusTarget = useRef<"booking-form" | "chat-heading">("booking-form");
+  const focusTarget = useRef<"booking-form" | "chat-heading" | null>(null);
+  const [ended, setEnded] = useState(false);
 
   useEffect(() => {
-    if (session) document.getElementById(focusTarget.current)?.focus();
+    if (session && focusTarget.current) document.getElementById(focusTarget.current)?.focus();
   }, [session]);
 
-  function openSession(target: typeof focusTarget.current) {
+  useEffect(() => {
+    const saved = readSaved<SavedCustomer>(savedKey);
+    if (saved) void op.run(() => resume(saved));
+  }, []);
+
+  useEffect(() => {
+    if (!session) return;
+    save(savedKey, { session, service, day, hold } satisfies SavedCustomer);
+    return onSessionEnded(session.access_token, endSession);
+  }, [savedKey, session, service, day, hold]);
+
+  function endSession() {
+    forget(savedKey);
+    setSession(null);
+    setSlots(null);
+    setSelected(null);
+    setHold(null);
+    setBooking(null);
+    setEnded(true);
+  }
+
+  async function resume(saved: SavedCustomer) {
+    const stopListening = onSessionEnded(saved.session.access_token, endSession);
+    try {
+      const catalogue = await api<Service[]>(publicPath(saved.session) + "/services", saved.session.access_token);
+      const today = localDate(timezone);
+      setServices(catalogue);
+      setService(catalogue.some((item) => item.id === saved.service) ? saved.service : catalogue[0]?.id ?? "");
+      setDay(saved.day < today ? today : saved.day);
+      setHold(saved.hold && Date.parse(saved.hold.expires_at) > Date.now() ? saved.hold : null);
+      setSession(saved.session);
+    } finally {
+      stopListening();
+    }
+  }
+
+  function openSession(target: "booking-form" | "chat-heading") {
     if (session) {
       document.getElementById(target)?.focus();
       return;
@@ -155,6 +201,9 @@ function Customer({ workspace }: { workspace: Workspace }) {
   }
 
   async function start() {
+    setEnded(false);
+    const saved = readSaved<SavedCustomer>(savedKey);
+    if (saved) return resume(saved);
     const publicSession = await api<PublicSession>("/public/sessions", undefined, { workspace: workspace.slug });
     const catalogue = await api<Service[]>(publicPath(publicSession) + "/services", publicSession.access_token);
     setServices(catalogue);
@@ -205,7 +254,8 @@ function Customer({ workspace }: { workspace: Workspace }) {
         <p>Book an appointment at a time that works for you.</p>
         <button className="primary customer-book" disabled={op.busy && !session}
           onClick={() => openSession("booking-form")}>{session ? "Go to booking" : "Start booking"}<Icon name="arrow" /></button>
-        {!session && <Feedback {...op} />}
+        {!session && (ended ? <p className="error" role="alert">Your booking session has ended. Start booking to open a new one.</p> :
+          <Feedback {...op} />)}
       </div>
     </section>
     {booking && !publicPreview && <div className="customer-current-booking" role="status">
@@ -287,9 +337,13 @@ function Customer({ workspace }: { workspace: Workspace }) {
 }
 
 function Staff({ workspace }: { workspace: Workspace }) {
-  const [staffView, setStaffView] = useState<(typeof staffPages)[number]["key"]>("today");
+  const savedKey = "staff." + workspace.slug;
+  const [restored] = useState(() => readSaved<SavedStaff>(savedKey));
+  const [staffView, setStaffView] = useState<StaffPage>(
+    staffPages.find((page) => page.key === restored?.page)?.key ?? "today");
   const [inboxTarget, setInboxTarget] = useState<ReplyTarget | null>(null);
-  const [token, setToken] = useState("");
+  const [token, setToken] = useState(restored?.token ?? "");
+  const [ended, setEnded] = useState(false);
   const [identity, setIdentity] = useState<Identity | null>(null);
   const [services, setServices] = useState<Service[]>([]);
   const [service, setService] = useState("");
@@ -302,22 +356,55 @@ function Staff({ workspace }: { workspace: Workspace }) {
   const [cancelTarget, setCancelTarget] = useState<Booking | null>(null);
   const op = useOperation();
 
+  useEffect(() => {
+    if (token && !identity) resume();
+  }, []);
+
+  useEffect(() => {
+    if (token) return onSessionEnded(token, () => { clearSession(); setEnded(true); });
+  }, [token]);
+
+  useEffect(() => {
+    if (token) save(savedKey, { token, page: staffView } satisfies SavedStaff);
+  }, [savedKey, token, staffView]);
+
+  async function openWorkspace(credential: string) {
+    const [me, catalogue, existing] = await Promise.all([
+      api<Identity>("/staff/me", credential), api<Service[]>("/services", credential),
+      api<Booking[]>("/bookings", credential),
+    ]);
+    setIdentity(me);
+    setServices(catalogue);
+    setService(catalogue[0]?.id ?? "");
+    setBookings(existing);
+    setToken(credential);
+  }
+
+  function resume() {
+    void op.run(() => openWorkspace(token));
+  }
+
+  function clearSession() {
+    forget(savedKey);
+    setIdentity(null);
+    setToken("");
+    setSlots(null);
+    setBookings([]);
+    setAppointment(null);
+    setBookingStatus("");
+    setCancelTarget(null);
+    setInboxTarget(null);
+  }
+
   function signIn(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    setEnded(false);
     void op.run(async () => {
       const signed = await api<{ access_token: string }>("/auth/login", undefined, {
         workspace: workspace.slug, email: data.get("email"), password: data.get("password"),
       });
-      const [me, catalogue, existing] = await Promise.all([
-        api<Identity>("/staff/me", signed.access_token), api<Service[]>("/services", signed.access_token),
-        api<Booking[]>("/bookings", signed.access_token),
-      ]);
-      setIdentity(me);
-      setServices(catalogue);
-      setService(catalogue[0]?.id ?? "");
-      setBookings(existing);
-      setToken(signed.access_token);
+      await openWorkspace(signed.access_token);
     });
   }
 
@@ -345,17 +432,18 @@ function Staff({ workspace }: { workspace: Workspace }) {
   function signOut() {
     void op.run(async () => {
       await api<void>("/auth/logout", token, {});
-      setIdentity(null);
-      setToken("");
-      setSlots(null);
-      setBookings([]);
-      setAppointment(null);
-      setBookingStatus("");
-      setCancelTarget(null);
+      clearSession();
       setStaffView("today");
-      setInboxTarget(null);
     });
   }
+
+  if (!identity && token) return <section className="panel" aria-label="Staff sign-in">
+    {op.error ? <>
+      <p className="error" role="alert">Your staff workspace could not be reopened. {op.error}</p>
+      <div className="actions"><button className="primary" onClick={resume}>Try again</button>
+        <button onClick={clearSession}>Use another sign-in</button></div>
+    </> : <p role="status" className="progress"><span aria-hidden="true" />Reopening your staff workspace…</p>}
+  </section>;
 
   if (!identity) return <section className="staff-login panel" aria-labelledby="staff-login-heading">
     <div className="staff-login-copy">
@@ -368,7 +456,7 @@ function Staff({ workspace }: { workspace: Workspace }) {
         <label>Password<input name="password" type="password" autoComplete="current-password" required /></label>
         <button className="primary" disabled={op.busy}>Sign in<Icon name="arrow" /></button>
       </form>
-      <Feedback {...op} />
+      {ended ? <p className="error" role="alert">Your sign-in has ended. Sign in again to continue.</p> : <Feedback {...op} />}
     </div>
   </section>;
 
@@ -479,16 +567,23 @@ function readWaitlistLink() {
 }
 
 function App() {
-  const [reminder, setReminder] = useState(readReminderLink);
-  const [offer, setOffer] = useState(readWaitlistLink);
+  const [openedLink] = useState(() => Boolean(readReminderLink() ?? readWaitlistLink()));
+  const [reminder, setReminder] = useState(
+    () => openedLink ? readReminderLink() : readSaved<ReturnType<typeof readReminderLink>>("reminder"));
+  const [offer, setOffer] = useState(
+    () => openedLink ? readWaitlistLink() : readSaved<ReturnType<typeof readWaitlistLink>>("offer"));
   useEffect(() => {
+    if (reminder) save("reminder", reminder); else forget("reminder");
+    if (offer) save("offer", offer); else forget("offer");
     if ((offer || reminder) && window.location.hash) {
       window.history.replaceState(null, "", window.location.pathname + window.location.search);
     }
   }, [offer, reminder]);
   const [workspaces, setWorkspaces] = useState<Workspace[]>([]);
   const [slug, setSlug] = useState("");
-  const [screen, setScreen] = useState<"customer" | "staff">("customer");
+  const [savedView] = useState(() => readSaved<SavedView>("view"));
+  const [screen, setScreen] = useState<Screen>(
+    savedView?.screen === "staff" && !publicPreview && !openedLink ? "staff" : "customer");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   useEffect(() => {
@@ -510,7 +605,7 @@ function App() {
     api<Workspace[]>("/demo/workspaces").then((available) => {
       if (!active) return;
       setWorkspaces(available);
-      setSlug(available[0]?.slug ?? "");
+      setSlug((available.find((entry) => entry.slug === savedView?.slug) ?? available[0])?.slug ?? "");
     }).catch((failure: Error) => { if (active) setError(failure.message); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
@@ -521,6 +616,9 @@ function App() {
       setSlug(linkedWorkspace);
     }
   }, [workspaces, reminder, offer]);
+  useEffect(() => {
+    if (slug) save("view", { slug, screen } satisfies SavedView);
+  }, [slug, screen]);
   const workspace = workspaces.find((entry) => entry.slug === slug);
   const reminderWorkspace = workspaces.find((entry) => entry.slug === reminder?.workspace);
 

@@ -1,19 +1,30 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { api } from "./api";
+import { api, onSessionEnded } from "./api";
 import type { PublicSession, Workspace } from "./api";
 import { Appointments } from "./appointments";
 import { CustomerWaitlist } from "./waitlist";
+import { forget, readSaved, save } from "./saved";
 import { IconTile } from "./ui";
+
+type SavedRecovery = { purpose: "bookings" | "waitlist"; session: PublicSession };
+
+export function savedRecovery(slug: string) {
+  return readSaved<SavedRecovery>("recovery." + slug);
+}
 
 const recoveryPath = "/public/booking-recovery";
 
-export function BookingRecovery({ workspace, onClose, purpose }: {
+export function BookingRecovery({ workspace, onClose: close, purpose }: {
   workspace: Workspace; onClose: () => void; purpose: "bookings" | "waitlist";
 }) {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
-  const [session, setSession] = useState<PublicSession | null>(null);
+  const savedKey = "recovery." + workspace.slug;
+  const [session, setSession] = useState<PublicSession | null>(() => {
+    const saved = savedRecovery(workspace.slug);
+    return saved?.purpose === purpose ? saved.session : null;
+  });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
@@ -23,6 +34,22 @@ export function BookingRecovery({ workspace, onClose, purpose }: {
     if (sent) codeField.current?.focus();
     else heading.current?.focus();
   }, [sent]);
+
+  useEffect(() => {
+    if (!session) return;
+    save(savedKey, { purpose, session } satisfies SavedRecovery);
+    return onSessionEnded(session.access_token, () => {
+      forget(savedKey);
+      setSession(null);
+      setSent(false);
+      setError("Your verified session has ended. Request a new code to continue.");
+    });
+  }, [savedKey, purpose, session]);
+
+  function onClose() {
+    forget(savedKey);
+    close();
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
